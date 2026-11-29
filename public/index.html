@@ -585,12 +585,12 @@ if(im.complete&&im.naturalWidth)lit();else im.addEventListener('load',lit);})()<
     <figure class="gl">
     
       <figcaption><span class="label">Grew up</span><b>Fukuoka, Japan</b></figcaption>
-      <div class="media clip"><img decoding="async" data-src="img/globe-japan.webp" data-srcset="img/globe-japan-540.webp 540w, img/globe-japan.webp 900w" sizes="(max-width:900px) 46vw, 632px" alt="Map pin on Fukuoka, Japan" width="900" height="1125" loading="lazy"></div>
+      <div class="media clip"><img decoding="async" data-src="img/globe-japan.webp" data-srcset="img/globe-japan-360.webp 360w, img/globe-japan-540.webp 540w, img/globe-japan.webp 900w" sizes="(max-width:900px) 46vw, 632px" alt="Map pin on Fukuoka, Japan" width="900" height="1125" loading="lazy"></div>
     </figure>
     <figure class="gl d2">
     
       <figcaption><span class="label">Building now</span><b>Tashkent, Uzbekistan</b></figcaption>
-      <div class="media clip" style="transition-delay:.15s"><img decoding="async" data-src="img/globe-tashkent.webp" data-srcset="img/globe-tashkent-540.webp 540w, img/globe-tashkent.webp 900w" sizes="(max-width:900px) 46vw, 632px" alt="Map pin on Tashkent, Uzbekistan" width="900" height="1125" loading="lazy"></div>
+      <div class="media clip" style="transition-delay:.15s"><img decoding="async" data-src="img/globe-tashkent.webp" data-srcset="img/globe-tashkent-360.webp 360w, img/globe-tashkent-540.webp 540w, img/globe-tashkent.webp 900w" sizes="(max-width:900px) 46vw, 632px" alt="Map pin on Tashkent, Uzbekistan" width="900" height="1125" loading="lazy"></div>
     </figure>
   </div>
 </section>
@@ -799,6 +799,12 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // clip-path hides the box from IntersectionObserver, so watch its parent instead
 const ioc=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(':scope > .clip').forEach(c=>c.classList.add('in'));ioc.unobserve(e.target);}}),{threshold:.1});
 document.querySelectorAll('.clip').forEach(el=>ioc.observe(el.parentElement));
+// safety net: a fast flick or a jump from the menu can skip past a block between two frames,
+// so once scrolling settles, anything already passed or on screen is shown and its photos start loading
+let catchT=0;const catchUp=()=>{const vh=innerHeight;
+  document.querySelectorAll('.rv:not(.in),.clip:not(.in),h2.sr:not(.in)').forEach(e=>{const r=(e.classList.contains('clip')?e.parentElement:e).getBoundingClientRect();if(r.top<vh&&r.height)e.classList.add('in');});
+  document.querySelectorAll('img[data-src]').forEach(i=>{const r=(i.closest('.strip')||i).getBoundingClientRect();if(r.top<vh*1.5)startImg(i);});};
+addEventListener('scroll',()=>{clearTimeout(catchT);catchT=setTimeout(catchUp,160);},{passive:true});
 
 const reel=document.getElementById('early'),strip=document.getElementById('strip'),bar=document.getElementById('bar');
 const mobile=matchMedia('(max-width:900px)');
@@ -1018,6 +1024,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('
 kick();
 }
 </script>
-<!-- Cloudflare Web Analytics: privacy-friendly visitor counts, no cookies --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a356fd92b1814708aa1839c79d531f68"}'></script>
+<!-- Cloudflare Web Analytics: privacy-friendly visitor counts, no cookies --><script>addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "a356fd92b1814708aa1839c79d531f68"}');document.body.appendChild(s);},{timeout:2500});});</script>
 </body>
 </html>
