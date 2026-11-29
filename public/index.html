@@ -216,8 +216,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:
 @media (max-width:900px){
   .feat-media,.feat-txt{grid-column:1/-1}
 }
+@media (max-width:380px){#contact .btns .btn:not(.fill){gap:8px!important;padding:0 8px!important;letter-spacing:.12em!important}}
 @media (max-width:600px){
-  .btns{gap:10px}
+  #contact .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #contact .btns .btn{justify-content:center;padding:0 12px;letter-spacing:.18em}
+  .btns .btn.fill{grid-column:1/-1}
   .btns .btn.fill{width:100%;justify-content:center;padding:0 14px;font-size:clamp(12px,3.6vw,14px)!important;letter-spacing:.02em!important}
   .next{font-size:22px;gap:12px;white-space:nowrap}
   .next-dots{display:none}
@@ -722,6 +725,8 @@ if(im.complete&&im.naturalWidth)lit();else im.addEventListener('load',lit);})()<
       <a class="btn" href="https://t.me/tllfvv" target="_blank" rel="noopener">Telegram
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       <a class="btn" href="https://www.linkedin.com/in/bekhzodbek-turgunboev/" target="_blank" rel="noopener">LinkedIn
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a class="btn" href="https://instagram.com/tllfvv" target="_blank" rel="noopener">Instagram
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
