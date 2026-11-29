@@ -28,6 +28,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070707'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='28' fill='%23F3F1EC'%3EB.T.%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#070707">
 <meta name="color-scheme" content="dark">
+<meta name="author" content="Turgunboev Bekhzod">
 <link rel="preload" as="image" href="img/hero-900.webp" fetchpriority="high">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -145,7 +146,7 @@ nav.solid{background:rgba(7,7,7,.75);backdrop-filter:blur(14px)}
 .hero .kb{position:absolute;inset:0;animation:kb 26s ease-in-out 3s infinite alternate;will-change:transform}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate3d(-1%,-1%,0)}}
 body.ready .hero .bg{transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.22) 0%,rgba(7,7,7,0) 26%,rgba(7,7,7,0) 40%,rgba(7,7,7,.06) 50%,rgba(7,7,7,.16) 60%,rgba(7,7,7,.3) 70%,rgba(7,7,7,.46) 80%,rgba(7,7,7,.62) 90%,rgba(7,7,7,.74) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.36) 0%,rgba(7,7,7,.16) 9%,rgba(7,7,7,.04) 18%,rgba(7,7,7,0) 26%,rgba(7,7,7,0) 40%,rgba(7,7,7,.06) 50%,rgba(7,7,7,.16) 60%,rgba(7,7,7,.3) 70%,rgba(7,7,7,.46) 80%,rgba(7,7,7,.62) 90%,rgba(7,7,7,.74) 100%)}
 .hero .txt{position:absolute;left:0;right:0;bottom:clamp(28px,calc(var(--H,100vh)*0.06),64px);z-index:2}
 .hero h1{font-size:clamp(52px,10.2vw,184px)}
 .line{display:block;overflow:hidden}
@@ -259,7 +260,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:
 #prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:var(--fg);transform-origin:left;transform:scaleX(0);pointer-events:none;opacity:.85}
 .links a.on{color:var(--fg)}
 .links a.on::after{transform:scaleX(1);transform-origin:left}
-.links a{color:rgba(243,241,236,.72);transition:color .4s}
+.links a{color:rgba(243,241,236,.86);text-shadow:0 1px 12px rgba(0,0,0,.28);transition:color .4s}
 .links a:hover{color:var(--fg)}
 .big-name{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(56px,16.5vw,300px);line-height:.85;letter-spacing:-.005em;white-space:nowrap;color:var(--fg);padding:clamp(40px,6vw,80px) 0 clamp(10px,2vw,24px);overflow:hidden}
 .big-name span{display:inline-block;transform:translateY(100%);transition:transform 1.4s var(--ease)}
@@ -295,21 +296,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .btn{will-change:transform}
 
 
-.burger{display:none;position:relative;width:44px;height:44px;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:var(--fg);transition:transform .5s var(--ease),top .5s var(--ease)}
-.burger i:first-child{top:17px}.burger i:last-child{top:26px}
-body.menu .burger i:first-child{top:21px;transform:rotate(45deg)}
-body.menu .burger i:last-child{top:21px;transform:rotate(-45deg)}
-.mnav{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;align-items:flex-end;padding-bottom:max(40px,env(safe-area-inset-bottom));clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease);pointer-events:none}
-body.menu .mnav{clip-path:inset(0 0 0 0);pointer-events:auto}
-.mnav-in{width:100%;display:flex;flex-direction:column}
-.mnav-in>a{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(44px,13vw,72px);line-height:1.08;display:flex;align-items:baseline;gap:14px;opacity:0;transform:translateY(40px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
-.mnav-in>a span{font:500 12px Inter,sans-serif;letter-spacing:.2em;color:var(--mut)}
-body.menu .mnav-in>a{opacity:1;transform:none}
-body.menu .mnav-in>a:nth-child(2){transition-delay:.05s}body.menu .mnav-in>a:nth-child(3){transition-delay:.1s}body.menu .mnav-in>a:nth-child(4){transition-delay:.15s}body.menu .mnav-in>a:nth-child(5){transition-delay:.2s}
-body.menu .mnav-in>a:nth-child(1){transition-delay:0s}
-.mnav-foot{display:flex;gap:28px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-body.menu{overflow:hidden}
 
 @media (max-width:900px){
   section{padding:72px 0}
@@ -394,7 +380,6 @@ footer a:hover{color:var(--fg)}
   nav,nav.solid{background:linear-gradient(180deg,rgba(7,7,7,.55),rgba(7,7,7,0));backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
   nav::before{content:"";position:absolute;inset:0;background:#070707;opacity:var(--nb,0);border-bottom:1px solid rgba(243,241,236,calc(var(--nb,0)*.08));pointer-events:none}
   nav .wrap{position:relative}
-  body.menu nav{background:transparent}
   nav.hide{transform:none}
   .media,.hero .bg{-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0)}
   body.ready .hero .bg{transform:translateZ(0)}
@@ -498,6 +483,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 ::selection{background:#f4a877;color:#0a0a0a}
 .ulink{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .5s var(--ease)}
 .ulink:hover{background-size:0 1px;background-position:100% 100%}
+a,button,[tabindex]{scroll-margin-block:110px}
+.strip:focus{outline:none}.strip:focus-visible{outline:1px solid rgba(243,241,236,.5);outline-offset:8px}
 
 </style>
 </head>
@@ -520,7 +507,7 @@ function place(){var W=innerWidth;if(W===w0)return;w0=W;var H=Math.max(620,parse
 y=(H-2560*sc)*0.72+1668*sc,x=(W-1437*sc)*0.5+1330*sc;d.style.setProperty('--hy',Math.max(H*.2,Math.min(H*.8,y))+'px');d.style.setProperty('--sx',x+'px');}
 place();addEventListener('resize',place);})()</script>
 
-<nav id="nav">
+<nav id="nav" aria-label="Main">
   <div class="wrap">
     <div class="right">
       <div class="links">
@@ -530,21 +517,9 @@ place();addEventListener('resize',place);})()</script>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </div>
-      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
     </div>
   </div>
 </nav>
-<div class="mnav" id="mnav" aria-hidden="true">
-  <div class="wrap mnav-in">
-    <a href="#about"><span>01</span>About</a>
-    <a href="#early"><span>02</span>Early Life</a>
-    <a href="#now"><span>03</span>Now</a>
-    <a href="#projects"><span>04</span>Projects</a>
-    <a href="#contact"><span>05</span>Contact</a>
-    <div class="mnav-foot"><a href="https://instagram.com/tllfvv" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/tllfvv" target="_blank" rel="noopener">Telegram</a><a href="https://www.linkedin.com/in/bekhzodbek-turgunboev/" target="_blank" rel="noopener">LinkedIn</a></div>
-  </div>
-</div>
-
 <header class="hero" id="top">
   <div class="bg"><div class="kb" style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAA5ACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCcJUix1YWL2qVYq6nI57FVYqkEVWli9qkEXtUuRXKOWGpFh9qsqi1JhFGSQBXM6puoFYQ04RVYQowypBFPCiodZFKmzmV1c+hrH1zxPLFayRxqVY8Zrn21ac8g4rOvLuS5TEh707RFzyOz8N+IJpbLbLyVrWbW5h90V55YXsltGAhrSj11xw6A1Dpwb2KVWVrXMEvxxTeT1oFA71ojEevApc03tSjrQM//2Q==)"><img class="mid" src="img/hero-900.webp" alt="" aria-hidden="true" fetchpriority="high"><picture><source media="(min-width:1000px) and (min-aspect-ratio:5/4)" data-srcset="img/hero-wide.webp"><img data-src="img/hero.webp" data-srcset="img/hero-900.webp 900w, img/hero.webp 1437w" sizes="max(100vw, 56.14vh)" alt="Bekhzod at sunset by the sea in Japan" fetchpriority="high"></picture></div></div>
   <div class="shade" id="heroShade" aria-hidden="true"></div>
@@ -571,6 +546,7 @@ if(im.complete&&im.naturalWidth)lit();else im.addEventListener('load',lit);})()<
 
 
 
+<main id="main">
 <section id="about">
   <div class="wrap split">
     <div style="grid-column:span 5">
@@ -613,7 +589,7 @@ if(im.complete&&im.naturalWidth)lit();else im.addEventListener('load',lit);})()<
       </div>
       <div class="bar" aria-hidden="true"><i id="bar"></i></div>
     </div>
-    <div class="strip" id="strip">
+    <div class="strip" id="strip" tabindex="0" role="region" aria-label="Early life photos, scroll sideways">
       <figure class="shot">
         <div class="media"><img loading="lazy" decoding="async" width="887" height="1162" data-src="img/g1-baby.webp" data-srcset="img/g1-baby-640.webp 640w, img/g1-baby.webp 887w" sizes="(max-width:900px) 92vw, 50vw" alt="Bekhzod as a baby"></div>
         <span class="age">Born 2008 · Namangan → Tashkent</span>
@@ -704,11 +680,12 @@ if(im.complete&&im.naturalWidth)lit();else im.addEventListener('load',lit);})()<
     <p class="rv d2" style="margin-top:20px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)">Brick by brick.</p>
     <div class="feat rv">
       <a class="feat-media" href="https://japanuniversal.com" target="_blank" rel="noopener" aria-label="Visit japanuniversal.com">
-        <div class="media"><img data-src="img/jus-autumn.webp" data-srcset="img/jus-autumn-900.webp 900w, img/jus-autumn.webp 2000w" sizes="(max-width:900px) 92vw, 56vw" alt="Japan Universal Store website on a computer and a phone" width="2000" height="2500" loading="lazy" decoding="async"></div><script>(function(){/* the store changes with the seasons, so this picture does too (same months as japanuniversal.com) */
+        <div class="media"><img data-src="img/jus-autumn.webp" data-srcset="img/jus-autumn-900.webp 900w, img/jus-autumn.webp 2000w" sizes="(max-width:900px) 92vw, 56vw" alt="Japan Universal Store website on a computer and a phone" width="2000" height="2500" loading="lazy" decoding="async"></div>
+      </a>
+      <script>(function(){/* the store changes with the seasons, so this picture does too (same months as japanuniversal.com) */
 var m=new Date().getMonth()+1,s=m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter',
 J={spring:['img/jus-spring.webp','img/jus-spring-900.webp'],summer:['img/jus-summer.webp','img/jus-summer-900.webp'],autumn:['img/jus-autumn.webp','img/jus-autumn-900.webp'],winter:['img/jus-winter.webp','img/jus-winter-900.webp']},
-i=document.currentScript.previousElementSibling.querySelector('img');i.dataset.src=J[s][0];i.dataset.srcset=J[s][1]+' 900w, '+J[s][0]+' 2000w';})()</script>
-      </a>
+i=document.querySelector('.feat-media img');i.dataset.src=J[s][0];i.dataset.srcset=J[s][1]+' 900w, '+J[s][0]+' 2000w';})()</script>
       <div class="feat-txt">
         <span class="now-n">01 · Live</span>
         <h3>Japan Universal Store</h3>
@@ -743,6 +720,7 @@ i=document.currentScript.previousElementSibling.querySelector('img');i.dataset.s
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -874,11 +852,6 @@ placeName();
 sizeReel();placeName();
 
 // mobile menu
-const burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
-function setMenu(o){document.body.classList.toggle('menu',o);burger.setAttribute('aria-expanded',String(o));burger.setAttribute('aria-label',o?'Close menu':'Open menu');mnav.setAttribute('aria-hidden',String(!o));}
-burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu')));
-mnav.querySelectorAll('.mnav-in>a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 // ---- motion v2 ----
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
