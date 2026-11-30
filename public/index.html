@@ -853,7 +853,7 @@ if(window.Lenis&&!RM&&FINE){
   const loop=t=>{lenis.raf(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
     const id=a.getAttribute('href');const el=id==='#top'?0:document.querySelector(id);
-    if(el!==null){e.preventDefault();if(id==='#top'){hideMeta();lenis.scrollTo(0,{duration:1.6,onComplete:riseMeta});setTimeout(()=>{if(metaKids[0].style.opacity==='0')riseMeta();},2200);return;}
+    if(el!==null){e.preventDefault();if(id==='#top'){hideMeta();lenis.scrollTo(0,{duration:1.6,onComplete:()=>riseMeta(120)});setTimeout(()=>{if(metaKids.some(k=>k.style.opacity==='0'))riseMeta();},2400);return;}
       lenis.scrollTo(el,{duration:1.6,offset:-10});}
   }));
 }
@@ -863,7 +863,7 @@ const heroMeta=document.querySelector('.hero .meta');
 // back to top: hide the subtitle + scroll cue on the way up, then raise them from below on arrival (Web Animations: reliable in in-app browsers)
 const metaKids=[...heroMeta.children];let metaAnims=[];
 function hideMeta(){if(RM)return;metaAnims.forEach(a=>a.cancel());metaAnims=[];metaKids.forEach(k=>{k.style.opacity='0';k.style.transform='translate3d(0,44px,0)';});}
-function riseMeta(d0=60){if(RM)return;metaAnims.forEach(a=>a.cancel());
+function riseMeta(d0){if(RM)return;d0=typeof d0==='number'?d0:60;metaAnims.forEach(a=>a.cancel());
   metaAnims=metaKids.map((k,i)=>{k.style.opacity='';k.style.transform='';
     return k.animate([{opacity:0,transform:'translate3d(0,44px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:1300,delay:d0+i*180,easing:'cubic-bezier(.3,.05,.2,1)',fill:'backwards'});});}
 function glideTop(){const y0=scrollY;hideMeta();if(RM||y0<2){scrollTo({top:0,behavior:'instant'});riseMeta();return;}
