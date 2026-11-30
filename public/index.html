@@ -133,7 +133,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:transform .6s var(
 nav .wrap{display:flex;justify-content:flex-end;align-items:center;height:76px;gap:20px}
 nav.hide{transform:translateY(-100%)}
 nav.solid{background:rgba(7,7,7,.75);backdrop-filter:blur(14px)}
-.logo{font-family:Anton,sans-serif;font-size:22px;letter-spacing:.1em}
+
 .right{display:flex;align-items:center;gap:clamp(18px,3vw,40px)}
 .links{display:flex;gap:clamp(18px,3vw,40px)}
 .links a{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;position:relative;padding:8px 0}
@@ -161,11 +161,6 @@ body.ready .hero .meta{opacity:1;transform:none}
 .scroll i{width:1px;height:44px;background:var(--fg);transform-origin:top;animation:drip 2s var(--ease) infinite}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:30px 0}
-.track{display:flex;gap:80px;width:max-content;animation:mq 30s linear infinite}
-.track span{font-family:Anton,sans-serif;font-size:clamp(28px,3.4vw,44px);text-transform:uppercase;color:#C9C5BC;white-space:nowrap;display:flex;align-items:center;gap:80px}
-.track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--mut)}
-@keyframes mq{to{transform:translateX(-50%)}}
 
 section{padding:clamp(90px,14vw,180px) 0}
 .split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
@@ -270,7 +265,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:
 .totop svg{transition:transform .5s var(--ease)}
 .totop:hover svg{transform:translateY(-4px)}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
-.scr{display:inline-block}
+
 /* motion v2 */
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -289,9 +284,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 #cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:95;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),opacity .3s;opacity:0}
 #cur.on{opacity:1}
 #cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
-#cur.view{width:96px;height:96px;margin:-48px 0 0 -48px}
-#cur span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 10px Inter,sans-serif;letter-spacing:.2em;color:#000;opacity:0;transition:opacity .3s}
-#cur.view span{opacity:1}
+
+
 @media (hover:none),(pointer:coarse){#cur{display:none}}
 .btn{will-change:transform}
 
@@ -315,7 +309,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 @keyframes spin{to{transform:rotate(360deg)}}
 .rv{opacity:0;transform:translate3d(0,32px,0);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
 .rv.in{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
 
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px;border-top:1px solid var(--line);padding-top:32px}
 .stats b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1}
@@ -350,11 +344,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .shot h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;line-height:1}
 .shot p{font-size:14px;line-height:1.6;color:#B8B4AB;max-width:340px}
 
-.bleed{position:relative;padding:clamp(40px,6vw,90px) 0}
-.bleed .frame{position:relative;width:min(100%,1080px);margin:0 auto;aspect-ratio:1080/940;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 50% 45%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 75% 80% at 50% 45%,#000 60%,transparent 100%)}
-.bleed .frame .media{position:absolute;inset:0;background-color:transparent}
-.bleed .frame .media img{transform:none!important}
-.bleed .cap{position:relative;margin-top:calc(-1 * clamp(120px,16vw,220px));z-index:2}
 
 
 .btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:56px}
@@ -376,7 +365,6 @@ footer a:hover{color:var(--fg)}
   .links{display:flex;gap:clamp(8px,2.6vw,16px)}
   .links a{font-size:clamp(8.5px,2.45vw,11px);letter-spacing:.1em;padding:14px 0;white-space:nowrap}
   .right{gap:0}
-  .logo{font-size:20px}
   nav,nav.solid{background:linear-gradient(180deg,rgba(7,7,7,.55),rgba(7,7,7,0));backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
   nav::before{content:"";position:absolute;inset:0;background:#070707;opacity:var(--nb,0);border-bottom:1px solid rgba(243,241,236,calc(var(--nb,0)*.08));pointer-events:none}
   nav .wrap{position:relative}
@@ -440,10 +428,6 @@ footer a:hover{color:var(--fg)}
 
 /* back to top: the subtitle and scroll cue rise into place as you arrive */
 .hero .meta.pre>*{opacity:0;transform:translate3d(0,26px,0);transition:none}
-.hero .meta.rise>*{animation:metaRise .95s cubic-bezier(.22,1,.36,1) both}
-.hero .meta.rise>*:nth-child(2){animation-delay:.12s}
-@keyframes metaRise{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.hero .meta.rise>*{animation:none}}
 
 /* curtain edges: no hard white lines, a soft light leaking out of the opening horizon */
 #loader .top::after,#loader .bot::before{content:"";position:absolute;left:0;right:0;height:auto;opacity:0;transition:none;pointer-events:none}
@@ -492,7 +476,7 @@ a,button,[tabindex]{scroll-margin-block:110px}
 <a class="skip" href="#about">Skip to content</a>
 
 <div id="prog" aria-hidden="true"></div>
-<div id="cur" aria-hidden="true"><span>VIEW</span></div>
+<div id="cur" aria-hidden="true"></div>
 <script>(function(){var d=document.documentElement,y=0,n=null;try{history.scrollRestoration='manual';}catch(e){}
 try{n=(performance.getEntriesByType('navigation')[0]||{}).type;}catch(e){}
 try{if(n==='reload'||n==='back_forward')y=+sessionStorage.getItem('tb_y')||0;}catch(e){}
