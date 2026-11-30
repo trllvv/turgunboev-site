@@ -862,16 +862,16 @@ if(window.Lenis&&!RM&&FINE){
 const heroMeta=document.querySelector('.hero .meta');
 // back to top: hide the subtitle + scroll cue on the way up, then raise them from below on arrival (Web Animations: reliable in in-app browsers)
 const metaKids=[...heroMeta.children];let metaAnims=[];
-function hideMeta(){if(RM)return;metaAnims.forEach(a=>a.cancel());metaAnims=[];metaKids.forEach(k=>{k.style.opacity='0';k.style.transform='translate3d(0,28px,0)';});}
-function riseMeta(){if(RM)return;metaAnims.forEach(a=>a.cancel());
+function hideMeta(){if(RM)return;metaAnims.forEach(a=>a.cancel());metaAnims=[];metaKids.forEach(k=>{k.style.opacity='0';k.style.transform='translate3d(0,44px,0)';});}
+function riseMeta(d0=60){if(RM)return;metaAnims.forEach(a=>a.cancel());
   metaAnims=metaKids.map((k,i)=>{k.style.opacity='';k.style.transform='';
-    return k.animate([{opacity:0,transform:'translate3d(0,28px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:1000,delay:60+i*140,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});});}
+    return k.animate([{opacity:0,transform:'translate3d(0,44px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:1300,delay:d0+i*180,easing:'cubic-bezier(.3,.05,.2,1)',fill:'backwards'});});}
 function glideTop(){const y0=scrollY;hideMeta();if(RM||y0<2){scrollTo({top:0,behavior:'instant'});riseMeta();return;}
   // Phones (Telegram, Safari): moving the page frame by frame from script fights the in-app toolbar,
   // which can freeze the trip halfway. So: a short dip to black, ONE instant jump to the top while hidden,
   // fade back in on the hero, then raise the subtitle. A few checks re-land at 0 if the toolbar nudged us.
   veilIn(()=>{scrollTo({top:0,behavior:'instant'});
-    requestAnimationFrame(()=>{if(scrollY>1)scrollTo({top:0,behavior:'instant'});veilOut();riseMeta();});
+    requestAnimationFrame(()=>{if(scrollY>1)scrollTo({top:0,behavior:'instant'});veilOut();riseMeta(380);});
     let user=false;const u=()=>{user=true;};addEventListener('touchstart',u,{once:true,passive:true});
     [120,360,800].forEach(t=>setTimeout(()=>{if(!user&&scrollY>1&&scrollY<SVH*1.2)scrollTo({top:0,behavior:'instant'});},t));});}
 let veil=null;
