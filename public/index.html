@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var d=document.documentElement,w=innerWidth,f=matchMedia('(pointer:fine)').matches;function s(){w=innerWidth;d.style.setProperty('--H',innerHeight+'px')}s();addEventListener('DOMContentLoaded',s);addEventListener('resize',function(){if(f||innerWidth!==w)s()});addEventListener('orientationchange',function(){setTimeout(s,350)});})()</script>
+<script>(function(){var d=document.documentElement,w=innerWidth,f=matchMedia('(pointer:fine)').matches;function s(){w=innerWidth;d.style.setProperty('--H',innerHeight+'px')}s();addEventListener('DOMContentLoaded',s);addEventListener('resize',function(){if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(f||innerWidth!==w)s()});addEventListener('orientationchange',function(){setTimeout(s,350)});})()</script>
 
 <title>Turgunboev Bekhzod</title>
 <meta name="description" content="Turgunboev Bekhzod. CIFS student of WIUT, aspiring entrepreneur. Tashkent, Uzbekistan.">
@@ -500,7 +500,7 @@ addEventListener('pagehide',function(){try{sessionStorage.setItem('tb_y',String(
 // photo 1437x2560 shown as cover at 50% 72%: sea horizon y=1668, sunset glow centre x=1330
 function place(){var W=innerWidth;if(W===w0)return;w0=W;var H=Math.max(620,parseFloat(getComputedStyle(d).getPropertyValue('--H'))||innerHeight),sc=Math.max(W/1437,H/2560),
 y=(H-2560*sc)*0.72+1668*sc,x=(W-1437*sc)*0.5+1330*sc;d.style.setProperty('--hy',Math.max(H*.2,Math.min(H*.8,y))+'px');d.style.setProperty('--sx',x+'px');}
-place();addEventListener('resize',place);})()</script>
+place();addEventListener('resize',function(){if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;place();});})()</script>
 
 <nav id="nav" aria-label="Main">
   <div class="wrap">
@@ -516,7 +516,7 @@ place();addEventListener('resize',place);})()</script>
   </div>
 </nav>
 <header class="hero" id="top">
-  <div class="bg"><div class="kb" style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAA5ACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCcJUix1YWL2qVYq6nI57FVYqkEVWli9qkEXtUuRXKOWGpFh9qsqi1JhFGSQBXM6puoFYQ04RVYQowypBFPCiodZFKmzmV1c+hrH1zxPLFayRxqVY8Zrn21ac8g4rOvLuS5TEh707RFzyOz8N+IJpbLbLyVrWbW5h90V55YXsltGAhrSj11xw6A1Dpwb2KVWVrXMEvxxTeT1oFA71ojEevApc03tSjrQM//2Q==)"><img class="mid" src="img/hero-900.webp" alt="" aria-hidden="true" fetchpriority="high"><picture><source media="(min-width:1000px) and (min-aspect-ratio:5/4)" data-srcset="img/hero-wide.webp"><img data-src="img/hero.webp" data-srcset="img/hero-900.webp 900w, img/hero.webp 1437w" sizes="max(100vw, 56.14vh)" alt="Bekhzod at sunset by the sea in Japan" fetchpriority="high"></picture></div></div>
+  <div class="bg"><div class="kb" style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAA5ACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCcJUix1YWL2qVYq6nI57FVYqkEVWli9qkEXtUuRXKOWGpFh9qsqi1JhFGSQBXM6puoFYQ04RVYQowypBFPCiodZFKmzmV1c+hrH1zxPLFayRxqVY8Zrn21ac8g4rOvLuS5TEh707RFzyOz8N+IJpbLbLyVrWbW5h90V55YXsltGAhrSj11xw6A1Dpwb2KVWVrXMEvxxTeT1oFA71ojEevApc03tSjrQM//2Q==)"><img class="mid" src="img/hero-900.webp" alt="" aria-hidden="true" fetchpriority="high"><picture><img data-src="img/hero.webp" data-wide="img/hero-wide.webp" data-srcset="img/hero-900.webp 900w, img/hero.webp 1437w" sizes="max(100vw, 56.14vh)" alt="Bekhzod at sunset by the sea in Japan" fetchpriority="high"></picture></div></div>
   <div class="shade" id="heroShade" aria-hidden="true"></div>
   <div class="txt wrap" id="heroTxt">
     <h1 class="disp" id="name"><span class="line"><span>Turgunboev</span></span><span class="line"><span>Bekhzod</span></span></h1>
@@ -532,9 +532,15 @@ function open(){if(!b.classList.contains('loading'))return;b.classList.remove('l
   if(l){l.classList.add('done');setTimeout(function(){l.style.display='none'},dp?600:1400)}}
 window.__deep?(document.readyState==='loading'?addEventListener('DOMContentLoaded',function(){setTimeout(open,60)}):setTimeout(open,60)):setTimeout(open,matchMedia('(prefers-reduced-motion: reduce)').matches?0:850);
 var mid=document.querySelector('.hero .mid');function md(){mid.classList.add('on')}if(mid.complete&&mid.naturalWidth)md();else mid.addEventListener('load',md);
-var im=document.querySelector('.hero .bg picture img'),src=document.querySelector('.hero picture source'),go=0;
+var im=document.querySelector('.hero .bg picture img'),go=0,
+// wide screens get the wider crop of the same photo. The switch is made here instead of by a <picture> source,
+// because a source swap during browser zoom blanks the photo for a few frames; this way the new file is decoded first.
+WIDE=matchMedia('(min-width:1000px) and (min-aspect-ratio:5/4)'),PSET={s:im.dataset.srcset,u:im.dataset.src},WSET={s:im.dataset.wide+' 2874w',u:im.dataset.wide};
+function put(v){im.srcset=v.s;im.src=v.u}
+WIDE.addEventListener&&WIDE.addEventListener('change',function(){if(!go)return;var v=WIDE.matches?WSET:PSET,t=new Image();t.sizes=im.sizes;t.srcset=v.s;t.src=v.u;
+  (t.decode?t.decode():new Promise(function(r,j){t.onload=r;t.onerror=j})).then(function(){put(v)},function(){put(v)});});
 // full HD starts only after the light photo is on screen, so a slow connection never shows black
-function hd(){if(go)return;go=1;src.srcset=src.dataset.srcset;if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src}
+function hd(){if(go)return;go=1;put(WIDE.matches?WSET:PSET);delete im.dataset.src;delete im.dataset.srcset;delete im.dataset.wide}
 if(mid.complete&&mid.naturalWidth)hd();else{mid.addEventListener('load',hd);mid.addEventListener('error',hd);setTimeout(hd,4000)}
 var kb=document.querySelector('.hero .kb');function lit(){im.classList.add('ok');kb.classList.add('lit')}
 if(im.complete&&im.naturalWidth)lit();else im.addEventListener('load',lit);})()</script>
@@ -778,7 +784,7 @@ let opened=false;
 function openIntro(){if(opened)return;opened=true;ld.classList.add('done');body.classList.remove('loading');body.classList.add('ready');if(lenis)lenis.start();setTimeout(()=>{ld.style.display='none'},1400);}
 setTimeout(openIntro,(RMQ||window.__deep)?120:850);
 heroReady.then(()=>{});
-let SVH=innerHeight,SVW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==SVW||Math.abs(innerHeight-SVH)>160){SVW=innerWidth;SVH=innerHeight;}});
+let SVH=innerHeight,SVW=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth!==SVW||Math.abs(innerHeight-SVH)>160){SVW=innerWidth;SVH=innerHeight;}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // clip-path hides the box from IntersectionObserver, so watch its parent instead
@@ -828,7 +834,7 @@ function frame(y,sy){
   const nb=STL?navNb:Math.min(1,Math.max(0,(y-vh*0.55)/(vh*0.35))).toFixed(3);if(nb!==navNb){navNb=nb;nav.style.setProperty('--nb',nb);}
   last=y;
 }
-let lastW=innerWidth;addEventListener('resize',()=>{if(mobile.matches&&innerWidth===lastW)return;lastW=innerWidth;sizeReel();measure();kick();});
+let lastW=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(mobile.matches&&innerWidth===lastW)return;lastW=innerWidth;sizeReel();measure();kick();});
 strip.querySelectorAll('img').forEach(i=>i.addEventListener('load',()=>{sizeReel();measure();kick();}));
 
 const hero=document.getElementById('top'),htxt=document.getElementById('heroTxt'),hname=document.getElementById('name');
@@ -841,7 +847,7 @@ function placeName(){
   top=Math.max(90,Math.min(top,H-htxt.offsetHeight-24));
   htxt.style.top=top+'px';htxt.style.bottom='auto';
 }
-let lastW2=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW2&&matchMedia('(pointer:coarse)').matches)return;lastW2=innerWidth;placeName();});
+let lastW2=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth===lastW2&&matchMedia('(pointer:coarse)').matches)return;lastW2=innerWidth;placeName();});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeName);
 placeName();
 sizeReel();placeName();
@@ -867,6 +873,28 @@ if(window.Lenis&&!RM&&FINE){
     if(el!==null){e.preventDefault();if(id==='#top'){hideMeta();lenis.scrollTo(0,{duration:1.6,onComplete:()=>riseMeta(120)});setTimeout(()=>{if(metaKids.some(k=>k.style.opacity==='0'))riseMeta();},2400);return;}
       lenis.scrollTo(el,{duration:1.6,offset:-10});}
   }));
+}
+// Keep the reader in the same place when the layout width changes (browser zoom, window resize, phone rotation).
+// Section heights depend on the width (the Early Life strip especially), so the same scrollY would land somewhere else.
+// The position is stored as "section + how far through it", and put back after the new layout is measured.
+// Pinch-zoom on phones is ignored: it changes only the visual viewport, never the layout.
+{
+  const parts=[document.getElementById('top'),...document.querySelectorAll('main>section'),document.querySelector('footer')].filter(Boolean);
+  let held=null,lastLW=document.documentElement.clientWidth,clearT=0;
+  const where=()=>{const y=scrollY;for(let i=parts.length-1;i>=0;i--){const e=parts[i],t=e.getBoundingClientRect().top+y;if(y>=t-1){const h=Math.max(1,e.offsetHeight);return {i,f:Math.min(1,(y-t)/h)};}}return {i:0,f:0};};
+  let saved=where();
+  addEventListener('scroll',()=>{if(!held)saved=where();},{passive:true});
+  addEventListener('resize',()=>{
+    const lw=document.documentElement.clientWidth;
+    if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;
+    if(lw===lastLW&&!held)return;
+    lastLW=lw;if(!held)held=saved;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!held)return;
+      measure();const e=parts[held.i],t=e.getBoundingClientRect().top+scrollY,y=Math.round(t+held.f*e.offsetHeight);
+      if(lenis&&lenis.resize)lenis.resize();if(Math.abs(scrollY-y)>1){if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'});}
+      kick();}));
+    clearTimeout(clearT);clearT=setTimeout(()=>{held=null;saved=where();},500);
+  });
 }
 // phones: our own glide to the top. iPhone's built-in smooth scroll crawls through the last few hundred pixels,
 // which is exactly where the hero subtitle sits under About, so it showed up late. This curve lands crisply.
@@ -932,7 +960,7 @@ if(FINE&&!RM){
 const wr=document.querySelector('.wr');let wrWords=[];
 if(wr){const txt=wr.textContent.trim();wr.textContent='';txt.split(/\s+/).forEach((w,i,arr)=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w;wr.appendChild(sp);if(i<arr.length-1)wr.appendChild(document.createTextNode(' '));});wrWords=[...wr.querySelectorAll('.w')];}
 let wrQ=false;
-let wrVH=innerHeight,wrW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wrW){wrW=innerWidth;wrVH=innerHeight;}});
+let wrVH=innerHeight,wrW=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth!==wrW){wrW=innerWidth;wrVH=innerHeight;}});
 let wrN=-1;function wrFx(y){if(!wr)return;const vh=wrVH,top=M.wrTop-y;
   const p=Math.min(1,Math.max(0,(vh*0.95-top)/(vh*0.32)));const n=Math.round(p*wrWords.length);
   if(n===wrN)return;wrN=n;wrWords.forEach((w,i)=>w.classList.toggle('on',i<n));}
