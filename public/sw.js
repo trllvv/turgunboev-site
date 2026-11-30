@@ -1,11 +1,13 @@
 // Turgunboev site: works on slow internet and offline.
 // Pages: always the newest from the network; the saved copy is used only when there is no connection.
-// Photos, fonts, scripts: served instantly from the saved copy; each deploy starts a fresh copy.
-const V='tb-__BUILD__',CORE=['/','/offline','/js/lenis.min.js','/img/hero.webp',
+// If the network is very slow (over 3.5 s) and a saved copy of the home page exists, that copy is shown and refreshed in the background.
+// Photos, fonts, scripts: every file name carries its own version (?v=hash), so they live in a media cache that
+// survives deploys; only changed files are downloaded again. The media cache is trimmed to the newest entries.
+const V='tb-__BUILD__',M='tb-media',MAX=160,CORE=['/','/offline','/js/lenis.min.js','/img/hero.webp',
 '/fonts/anton-latin-400-normal.woff2','/fonts/inter-latin-300-normal.woff2','/fonts/inter-latin-400-normal.woff2',
 '/fonts/inter-latin-500-normal.woff2','/fonts/inter-latin-600-normal.woff2','/apple-touch-icon.png','/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==M).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 const timeout=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('slow')),ms);p.then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)});});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
@@ -13,13 +15,16 @@ self.addEventListener('fetch',e=>{
   if(r.mode==='navigate'){
     const home=u.pathname==='/'||u.pathname==='/index.html';
     const net=fetch(r).then(res=>{if(res.ok&&home){const cp=res.clone();caches.open(V).then(c=>c.put('/',cp));}return res;});
-    e.respondWith(net.catch(()=>(home?caches.match('/'):Promise.resolve()).then(m=>m||caches.match('/offline'))));
+    const saved=()=>(home?caches.match('/'):Promise.resolve()).then(m=>m||caches.match('/offline'));
+    e.respondWith(home?timeout(net,3500).catch(()=>caches.match('/').then(m=>m||net.catch(()=>caches.match('/offline')))):net.catch(saved));
     e.waitUntil(net.catch(()=>{}));return;
   }
   if(/^\/(img|fonts|js)\//.test(u.pathname)||/\.(png|webp|jpg|woff2)$/.test(u.pathname)){
-    e.respondWith(caches.open(V).then(c=>c.match(r).then(hit=>{
+    e.respondWith(caches.open(M).then(c=>c.match(r).then(hit=>hit||caches.match(r)).then(hit=>{
       if(hit)return hit;
-      return fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res;});
+      return fetch(r).then(res=>{if(res.ok){c.put(r,res.clone()).then(()=>trim(c));}return res;});
     })));
   }
 });
+let trimming=false;
+function trim(c){if(trimming)return;trimming=true;c.keys().then(ks=>Promise.all(ks.slice(0,Math.max(0,ks.length-MAX)).map(k=>c.delete(k)))).finally(()=>{trimming=false;});}
