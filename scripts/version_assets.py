@@ -15,9 +15,9 @@ PAGES = ["index.html", "404.html", "offline.html", "sw.js"] + [f"{l}/index.html"
 
 hashes = {}
 for folder in ("img", "fonts", "js"):
-    for f in (ROOT / folder).iterdir():
+    for f in (ROOT / folder).rglob("*"):
         if f.is_file():
-            hashes[f"{folder}/{f.name}"] = hashlib.md5(f.read_bytes()).hexdigest()[:8]
+            hashes[f.relative_to(ROOT).as_posix()] = hashlib.md5(f.read_bytes()).hexdigest()[:8]
 
 total = 0
 for page in PAGES:
