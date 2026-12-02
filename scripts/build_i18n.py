@@ -20,7 +20,7 @@ ENT = json.load(open(os.path.join(ROOT, 'i18n', 'strings.json'), encoding='utf-8
 
 LANGS = {
     'ja': dict(name='日本語', code='JA', locale='ja_JP', dir='ltr'),
-    'uz': dict(name="O'zbek tili", code='UZ', locale='uz_UZ', dir='ltr'),
+    'uz': dict(name="Oʻzbek tili", code='UZ', locale='uz_UZ', dir='ltr'),
     'ru': dict(name='Русский', code='RU', locale='ru_RU', dir='ltr'),
     'fr': dict(name='Français', code='FR', locale='fr_FR', dir='ltr'),
     'de': dict(name='Deutsch', code='DE', locale='de_DE', dir='ltr'),
