@@ -508,6 +508,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button,[tabindex]{scroll-margin-block:110px}
 /* language menu: top left, quiet like the links, opens a small dark list */
 nav .wrap{justify-content:space-between}
+img,video,picture{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .lang{position:relative}
 .lang-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 2px;background:none;border:0;color:rgba(243,241,236,.86);font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;text-shadow:0 1px 12px rgba(0,0,0,.28)}
 .lang-btn svg{transition:transform .4s var(--ease)}
@@ -1062,6 +1063,9 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     const sec=[...document.querySelectorAll('main>section')].filter(x=>x.getBoundingClientRect().top<innerHeight*0.4).pop();
     if(sec&&scrollY>innerHeight*0.6)a.href=a.getAttribute('href').split('#')[0]+'#'+sec.id;}));
  }}
+// Discourage casual saving of photos (long-press / right-click / drag). Screenshots can't be blocked by any website.
+document.addEventListener('contextmenu',e=>{const t=e.target;if(!t||!t.closest)return;if(t.tagName!=='IMG'&&(t.closest('a,button,input,textarea')||(getSelection()+'')))return;if(t.closest('img,video,picture,.hero,.media,figure'))e.preventDefault();});
+document.addEventListener('dragstart',e=>{const t=e.target;if(t&&t.tagName==='IMG')e.preventDefault();});
 const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 
 // ---- polish v3 ----
