@@ -398,6 +398,7 @@ footer a:hover{color:var(--fg)}
 
 @media (max-width:900px){
   .split>*{grid-column:1/-1!important}
+  .split{grid-template-columns:minmax(0,1fr)}
   .hero .kb{animation:none}
   .links{display:flex;gap:clamp(8px,2.6vw,16px)}
   .links a{font-size:clamp(7.2px,calc(2.45vw * var(--nf,1)),11px);letter-spacing:var(--nls,.1em);padding:14px 0;white-space:nowrap}
