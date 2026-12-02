@@ -8,6 +8,17 @@
 <meta name="theme-color" content="#070707">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070707'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='28' fill='%23F3F1EC'%3EB.T.%3C/text%3E%3C/svg%3E">
 <style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/oswald-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/notojp-900-sub.woff2) format('woff2');unicode-range:U+3000-30FF,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/inter-cyrillic-300-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cairo-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
 @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/fonts/anton-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
@@ -38,11 +49,16 @@ main{flex:1;position:relative;display:flex;align-items:center;justify-content:ce
   <i class="hz" aria-hidden="true"></i>
   <div class="big" aria-hidden="true">404</div>
   <div class="copy">
-    <h1>Lost at sea.</h1>
-    <p>This page drifted past the horizon.</p>
-    <a class="btn" href="/">Back home →</a>
+    <h1 data-t="h1">Lost at sea.</h1>
+    <p data-t="p">This page drifted past the horizon.</p>
+    <a class="btn" href="/" data-t="a">Back home →</a>
   </div>
 </main>
+<script>(function(){var D={"ja": {"h1": "迷子になりました。", "p": "このページは水平線の向こうへ流されてしまいました。", "a": "ホームへ戻る →"}, "uz": {"h1": "Dengizda adashdik.", "p": "Bu sahifa ufqdan nariga suzib ketdi.", "a": "Bosh sahifaga →"}, "ru": {"h1": "Потерялись в море.", "p": "Эта страница уплыла за горизонт.", "a": "На главную →"}, "fr": {"h1": "Perdu en mer.", "p": "Cette page a dérivé au‑delà de l'horizon.", "a": "Retour à l'accueil →"}, "de": {"h1": "Auf See verloren.", "p": "Diese Seite ist hinter den Horizont getrieben.", "a": "Zur Startseite →"}, "es": {"h1": "Perdido en el mar.", "p": "Esta página se fue más allá del horizonte.", "a": "Volver al inicio →"}, "ar": {"h1": "ضائع في البحر.", "p": "انجرفت هذه الصفحة إلى ما وراء الأفق.", "a": "العودة إلى الرئيسية ←"}},m=location.pathname.match(/^\/(ja|uz|ru|fr|de|es|ar)(\/|$)/),l=m?m[1]:null;
+try{if(!l){var s=localStorage.getItem('tb_lang');if(s&&D[s])l=s}}catch(e){}
+var home=l?'/'+l+'/':'/';window.HOME=home;document.querySelectorAll('a[href="/"]').forEach(function(a){a.href=home});
+if(!l||!D[l])return;var t=D[l],h=document.documentElement;h.lang=l;if(l==='ar')h.dir='rtl';
+document.querySelectorAll('[data-t]').forEach(function(e){var k=e.getAttribute('data-t');if(t[k])e.textContent=t[k]});})()</script>
 <!-- Cloudflare Web Analytics: privacy-friendly visitor counts, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a356fd92b1814708aa1839c79d531f68"}'></script>
 </body>
 </html>
