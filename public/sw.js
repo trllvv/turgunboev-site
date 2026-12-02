@@ -1,6 +1,6 @@
 // Turgunboev site: works on slow internet and offline.
 // Pages: always the newest from the network; the saved copy is used only when there is no connection.
-// If the network is very slow (over 3.5 s) and a saved copy of the home page exists, that copy is shown and refreshed in the background.
+// If the network is very slow (over 3.5 s) and a saved copy of that home page (any language) exists, that copy is shown and refreshed in the background.
 // Photos, fonts, scripts: every file name carries its own version (?v=hash), so they live in a media cache that
 // survives deploys; only changed files are downloaded again. The media cache is trimmed to the newest entries.
 const V='tb-__BUILD__',M='tb-media',MAX=160,CORE=['/','/offline','/js/lenis.min.js','/img/hero.webp',
@@ -13,10 +13,12 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);if(u.origin!==location.origin)return;
   if(r.mode==='navigate'){
-    const home=u.pathname==='/'||u.pathname==='/index.html';
-    const net=fetch(r).then(res=>{if(res.ok&&home){const cp=res.clone();caches.open(V).then(c=>c.put('/',cp));}return res;});
-    const saved=()=>(home?caches.match('/'):Promise.resolve()).then(m=>m||caches.match('/offline'));
-    e.respondWith(home?timeout(net,3500).catch(()=>caches.match('/').then(m=>m||net.catch(()=>caches.match('/offline')))):net.catch(saved));
+    // the home page in every language (/, /ja/, /uz/ ...) is kept the same way
+    const lm=u.pathname.match(/^\/(?:(ja|uz|ru|fr|de|es|ar)(?:\/(?:index\.html)?)?|index\.html)?$/);
+    const key=lm?(lm[1]?'/'+lm[1]+'/':'/'):null,home=!!key;
+    const net=fetch(r).then(res=>{if(res.ok&&home){const cp=res.clone();caches.open(V).then(c=>c.put(key,cp));}return res;});
+    const saved=()=>(home?caches.match(key):Promise.resolve()).then(m=>m||caches.match('/offline'));
+    e.respondWith(home?timeout(net,3500).catch(()=>caches.match(key).then(m=>m||net.catch(()=>caches.match('/offline')))):net.catch(saved));
     e.waitUntil(net.catch(()=>{}));return;
   }
   if(/^\/(img|fonts|js)\//.test(u.pathname)||/\.(png|webp|jpg|woff2)$/.test(u.pathname)){
