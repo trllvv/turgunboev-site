@@ -514,12 +514,19 @@ nav .wrap{justify-content:space-between}
 .lang-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
 .lang-btn:hover{color:var(--fg)}
 .lang-btn:focus-visible{outline:1px solid rgba(243,241,236,.6);outline-offset:4px}
-.lang-list{position:absolute;top:calc(100% + 6px);left:0;margin:0;padding:8px 0;list-style:none;min-width:190px;background:rgba(10,10,10,.94);border:1px solid rgba(243,241,236,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(-6px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.lang-list{position:absolute;top:calc(100% + 6px);left:0;margin:0;padding:8px 0;list-style:none;min-width:200px;background:#0d0d0d;border:1px solid rgba(243,241,236,.12);box-shadow:0 24px 60px -20px rgba(0,0,0,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(-6px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .lang-list.open{opacity:1;transform:none}
-.lang-list a{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 18px;font-size:15px;color:rgba(243,241,236,.6);transition:color .3s}
-.lang-list a:hover,.lang-list a:focus-visible{color:var(--fg);outline:none}
+.lang-list a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;padding:0 18px 0 26px;font:400 15px/1.2 Inter,system-ui,sans-serif;letter-spacing:.005em;color:rgba(243,241,236,.58);transition:color .3s var(--ease),background-color .3s var(--ease);-webkit-tap-highlight-color:transparent}
+.lang-list .nm{transition:transform .45s var(--ease)}
+.lang-list .cd{font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;color:rgba(243,241,236,.28);transition:color .3s var(--ease)}
+.lang-list a[lang=ja] .nm{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;font-weight:400;letter-spacing:.08em;font-size:14.5px}
+.lang-list a[lang=ar] .nm{font-weight:500;font-size:16.5px;line-height:1}
+.lang-list a:hover,.lang-list a:focus-visible{color:var(--fg);background:rgba(243,241,236,.04);outline:none}
+.lang-list a:hover .cd,.lang-list a:focus-visible .cd{color:rgba(243,241,236,.5)}
+@media (hover:hover){.lang-list a:hover .nm{transform:translateX(3px)}}
 .lang-list a[aria-current]{color:var(--fg)}
-.lang-list a[aria-current]::before{content:"";width:6px;height:6px;border-radius:50%;background:#f4a877;margin-left:-16px;margin-right:10px}
+.lang-list a[aria-current] .cd{color:#f4a877}
+.lang-list a[aria-current]::before{content:"";position:absolute;left:12px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#f4a877}
 @media (max-width:900px){.lang-btn{font-size:clamp(8.5px,2.45vw,11px);letter-spacing:.1em;gap:5px}.lang-list{min-width:170px}}
 @media (prefers-reduced-motion:reduce){.lang-list{transition:none}}
 /* scripts that are wider than Anton: big headings are set smaller so each line keeps its words together */
@@ -529,7 +536,7 @@ html[lang=ru] .disp .ln{font-size:.9em}
 /* Japanese: the wide tracking made for Latin capitals splits kana apart, so it is reduced (Latin buttons keep theirs) */
 html[lang=ja] body :not(.btn):not(.btn *):not(.disp):not(.disp *){letter-spacing:.05em}
 html[dir=rtl] .lang-list{left:auto;right:0}
-html[dir=rtl] .lang-list a[aria-current]::before{margin-left:10px;margin-right:-16px}
+html[dir=rtl] .lang-list a{padding:0 26px 0 18px}html[dir=rtl] .lang-list a[aria-current]::before{left:auto;right:12px}@media (hover:hover){html[dir=rtl] .lang-list a:hover .nm{transform:translateX(-3px)}}
 /* phone menu: longer words in some languages get a slightly smaller, tighter label so all five fit beside the language button */
 html[lang=fr]{--nf:.84;--nls:.06em}html[lang=es]{--nf:.88;--nls:.07em}html[lang=ru]{--nf:.9;--nls:.07em}html[lang=uz]{--nf:.91;--nls:.07em}html[lang=de]{--nf:.93;--nls:.08em}
 /* right to left (Arabic): numbers, the email and the copyright keep their left to right order */
@@ -562,7 +569,7 @@ place();addEventListener('resize',function(){if(window.visualViewport&&Math.abs(
   <div class="wrap">
     <div class="lang" id="lang">
       <button type="button" class="lang-btn" id="langBtn" aria-expanded="false" aria-controls="langList" aria-label="EN, Language: English"><span class="cur">EN</span><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button>
-      <ul class="lang-list" id="langList" hidden><li><a href="/" hreflang="en" lang="en" data-l="en" aria-current="true">English</a></li><li><a href="/uz/" hreflang="uz" lang="uz" data-l="uz">O'zbek tili</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-l="ja">日本語</a></li><li><a href="/ru/" hreflang="ru" lang="ru" data-l="ru">Русский</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-l="fr">Français</a></li><li><a href="/de/" hreflang="de" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es" data-l="es">Español</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-l="ar">العربية</a></li></ul>
+      <ul class="lang-list" id="langList" hidden><li><a href="/" hreflang="en" lang="en" data-l="en" aria-current="true"><span class="nm">English</span><span class="cd" aria-hidden="true">EN</span></a></li><li><a href="/uz/" hreflang="uz" lang="uz" data-l="uz"><span class="nm">Oʻzbek tili</span><span class="cd" aria-hidden="true">UZ</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-l="ja"><span class="nm">日本語</span><span class="cd" aria-hidden="true">JA</span></a></li><li><a href="/ru/" hreflang="ru" lang="ru" data-l="ru"><span class="nm">Русский</span><span class="cd" aria-hidden="true">RU</span></a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-l="fr"><span class="nm">Français</span><span class="cd" aria-hidden="true">FR</span></a></li><li><a href="/de/" hreflang="de" lang="de" data-l="de"><span class="nm">Deutsch</span><span class="cd" aria-hidden="true">DE</span></a></li><li><a href="/es/" hreflang="es" lang="es" data-l="es"><span class="nm">Español</span><span class="cd" aria-hidden="true">ES</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-l="ar"><span class="nm">العربية</span><span class="cd" aria-hidden="true">AR</span></a></li></ul>
     </div>
     <div class="right">
       <div class="links">
