@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script id="langGo">try{var l=localStorage.getItem('tb_lang');if(l&&l!=='en'&&/^(ja|uz|ru|fr|de|es|ar)$/.test(l)&&location.pathname==='/')location.replace('/'+l+'/'+location.hash)}catch(e){}</script>
+<script id="langGo">try{var l=localStorage.getItem('tb_lang'),n=(performance.getEntriesByType('navigation')[0]||{}).type;if(n!=='back_forward'&&l&&l!=='en'&&/^(ja|uz|ru|fr|de|es|ar)$/.test(l)&&location.pathname==='/')location.replace('/'+l+'/'+location.hash)}catch(e){}</script>
 <script>(function(){var d=document.documentElement,w=innerWidth,f=matchMedia('(pointer:fine)').matches;function s(){w=innerWidth;d.style.setProperty('--H',innerHeight+'px')}s();addEventListener('DOMContentLoaded',s);addEventListener('resize',function(){if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(f||innerWidth!==w)s()});addEventListener('orientationchange',function(){setTimeout(s,350)});})()</script>
 
 <title>Turgunboev Bekhzod</title>
@@ -479,6 +479,12 @@ footer a:hover{color:var(--fg)}
 @media (prefers-reduced-motion:reduce){#loader.done .top::after,#loader.done .bot::before{animation:none}}
 
 /* reload inside a section: the sunrise belongs to the main page only, here the page simply fades in where you were */
+html.cut #loader{transition:transform .7s cubic-bezier(.76,0,.24,1);will-change:transform}
+html.cut #loader.done{opacity:1;transform:translate3d(0,-101%,0)}
+html.cut #loader::after,#lcut b{content:var(--cutname);position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:400 clamp(40px,9vw,92px)/1.1 Anton,sans-serif;color:var(--fg)}
+html.cut #loader::before,#lcut i{content:var(--cutcode);position:absolute;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));text-align:center;font:500 10px/1 Inter,sans-serif;letter-spacing:.3em;color:rgba(243,241,236,.5);font-style:normal}
+#lcut{position:fixed;inset:0;z-index:1000;background:#070707;transform:translate3d(0,101%,0);will-change:transform;backface-visibility:hidden;pointer-events:none}
+#lcut b{opacity:0}
 html.deep #loader .lh,html.deep #loader .hz{display:none}
 html.deep #loader{background:#070707;transition:opacity .5s cubic-bezier(.4,0,.2,1)}
 html.deep #loader.done{opacity:0}
@@ -515,7 +521,7 @@ img,video,picture{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:no
 .lang-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
 .lang-btn:hover{color:var(--fg)}
 .lang-btn:focus-visible{outline:1px solid rgba(243,241,236,.6);outline-offset:4px}
-.lang-list{position:absolute;top:calc(100% + 6px);left:0;margin:0;padding:8px 0;list-style:none;min-width:200px;background:#0d0d0d;border:1px solid rgba(243,241,236,.12);box-shadow:0 24px 60px -20px rgba(0,0,0,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(-6px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.lang-list{position:absolute;top:calc(100% + 6px);left:0;margin:0;padding:8px 0;list-style:none;min-width:200px;background:#0d0d0d;border:1px solid rgba(243,241,236,.12);box-shadow:0 24px 60px -20px rgba(0,0,0,.6);opacity:0;transform:translateY(-6px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .lang-list.open{opacity:1;transform:none}
 .lang-list a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;padding:0 18px 0 26px;font:400 15px/1.2 Inter,system-ui,sans-serif;letter-spacing:.005em;color:rgba(243,241,236,.58);transition:color .3s var(--ease),background-color .3s var(--ease);-webkit-tap-highlight-color:transparent}
 .lang-list .nm{transition:transform .45s var(--ease)}
@@ -558,6 +564,8 @@ try{if(n==='reload'||n==='back_forward')y=+sessionStorage.getItem('tb_y')||0;}ca
 var h=location.hash&&location.hash!=='#top'?location.hash:'';
 // not at the top (a reload inside About/Early life/Now/Projects/Contact, or a link to a section): no sunrise, a quick fade instead
 if(h||y>innerHeight*0.5){d.classList.add('deep');window.__deep={y:y,h:h};}
+// arrived by switching language: the dark loader carries the language name and rises away like a curtain
+try{var c=JSON.parse(sessionStorage.getItem('tb_cut')||'null');sessionStorage.removeItem('tb_cut');if(c&&Date.now()-c.t<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('deep','cut');d.style.setProperty('--cutname',JSON.stringify(c.n));d.style.setProperty('--cutcode',JSON.stringify(c.c));if(!window.__deep)window.__deep={y:0,h:h};}}catch(e){}
 addEventListener('pagehide',function(){try{sessionStorage.setItem('tb_y',String(Math.round(scrollY)));}catch(e){}});})()</script>
 <div id="loader" aria-hidden="true"><div class="lh top"><i class="sun"></i></div><div class="lh bot"><i class="sea"></i></div><i class="hz" id="hz"></i></div>
 <script>(function(){var d=document.documentElement,w0=-1;
@@ -597,7 +605,9 @@ place();addEventListener('resize',function(){if(window.visualViewport&&Math.abs(
 <script>(function(){var b=document.body,l=document.getElementById('loader');
 function open(){if(!b.classList.contains('loading'))return;b.classList.remove('loading');b.classList.add('ready');
   var dp=window.__deep;if(dp){var t=dp.h&&document.querySelector(dp.h);if(t)t.scrollIntoView({behavior:'instant'});else scrollTo({top:dp.y,behavior:'instant'});}
-  if(l){l.classList.add('done');setTimeout(function(){l.style.display='none'},dp?600:1400)}}
+  if(l){var cut=document.documentElement.classList.contains('cut'),lift=function(){l.classList.add('done');setTimeout(function(){l.style.display='none'},dp?(cut?820:600):1400)};
+    // language curtain: wait until the new page has finished its start-up work, then lift it, so it never stutters
+    if(cut){var once=0,go=function(){if(once++)return;var ri=window.requestIdleCallback||function(f){setTimeout(f,120)};ri(function(){requestAnimationFrame(function(){requestAnimationFrame(lift)})},{timeout:450})};if(document.readyState==='complete')go();else{addEventListener('load',go);setTimeout(go,1000)}}else lift();}}
 window.__deep?(document.readyState==='loading'?addEventListener('DOMContentLoaded',function(){setTimeout(open,60)}):setTimeout(open,60)):setTimeout(open,matchMedia('(prefers-reduced-motion: reduce)').matches?0:850);
 var mid=document.querySelector('.hero .mid');function md(){mid.classList.add('on')}if(mid.complete&&mid.naturalWidth)md();else mid.addEventListener('load',md);
 var im=document.querySelector('.hero .bg picture img'),go=0,
@@ -1062,6 +1072,23 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
   list.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('tb_lang',a.dataset.l);}catch(_){}
     const sec=[...document.querySelectorAll('main>section')].filter(x=>x.getBoundingClientRect().top<innerHeight*0.4).pop();
     if(sec&&scrollY>innerHeight*0.6)a.href=a.getAttribute('href').split('#')[0]+'#'+sec.id;}));
+  // language "scene cut": a dark curtain rises with the new language's name, then the page changes.
+  // Only transform/opacity are animated, so it stays smooth on slow phones.
+  const RMc=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const warm=a=>{if(a.dataset.pf)return;a.dataset.pf=1;const l=document.createElement('link');l.rel='prefetch';l.href=a.getAttribute('href').split('#')[0];document.head.appendChild(l);};
+  btn.addEventListener('click',()=>{if(document.fonts&&document.fonts.load)['Oʻzbek tili Русский','日本語','العربية'].forEach(t=>document.fonts.load('400 60px Anton',t).catch(()=>{}));},{once:true});
+  list.querySelectorAll('a').forEach(a=>{a.addEventListener('pointerenter',()=>warm(a));a.addEventListener('touchstart',()=>warm(a),{passive:true});a.addEventListener('focus',()=>warm(a));
+   a.addEventListener('click',e=>{if(RMc||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.hasAttribute('aria-current'))return;
+    e.preventDefault();const href=a.href,n=a.querySelector('.nm').textContent,c=a.dataset.l.toUpperCase();
+    try{sessionStorage.setItem('tb_cut',JSON.stringify({n:n,c:c,t:Date.now()}));}catch(_){}
+    let v=document.getElementById('lcut');if(!v){v=document.createElement('div');v.id='lcut';v.setAttribute('aria-hidden','true');v.innerHTML='<b></b><i></i>';document.body.appendChild(v);}
+    v.style.setProperty('--cutname',JSON.stringify(n));v.style.setProperty('--cutcode',JSON.stringify(c));v.querySelector('b').lang=a.dataset.l;
+    let gone=false;const leave=()=>{if(gone)return;gone=true;open=false;btn.setAttribute('aria-expanded','false');list.classList.remove('open');list.hidden=true;location.href=href;};
+    const up=v.animate([{transform:'translate3d(0,101%,0)'},{transform:'translate3d(0,0,0)'}],{duration:520,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'});
+    v.querySelector('b').animate([{opacity:0,transform:'translate3d(0,calc(-50% + 22px),0)'},{opacity:1,transform:'translate3d(0,-50%,0)'}],{duration:460,delay:240,easing:'cubic-bezier(.3,.05,.2,1)',fill:'forwards'});
+    up.finished.then(()=>setTimeout(leave,140),leave);setTimeout(leave,1200);});});
+  // coming back with the browser's back button restores this page from memory: lift the curtain again
+  addEventListener('pageshow',e=>{const v=document.getElementById('lcut');if(e.persisted&&v){v.getAnimations().forEach(x=>x.cancel());v.remove();}});
  }}
 // Discourage casual saving of photos (long-press / right-click / drag). Screenshots can't be blocked by any website.
 document.addEventListener('contextmenu',e=>{const t=e.target;if(!t||!t.closest)return;if(t.tagName!=='IMG'&&(t.closest('a,button,input,textarea')||(getSelection()+'')))return;if(t.closest('img,video,picture,.hero,.media,figure'))e.preventDefault();});
