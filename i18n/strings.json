@@ -110,14 +110,14 @@
   "ar": "أدرس في جامعة وستمنستر الدولية في طشقند، وأنشأت المتجر الإلكتروني لعملنا العائلي Japan Universal Store."
  },
  {
-  "en": "I grew up between two cultures, know three languages, and I'm the eldest of 6 brothers. I'm working toward becoming an entrepreneur.",
-  "ja": "ふたつの文化の中で育ち、3か国語を話します。6人兄弟の長男です。起業家になるという目標に向かって努力しています。",
-  "uz": "Ikki madaniyat orasida ulg'ayganman, uch tilni bilaman va oiladagi 6 o'g'ilning to'ng'ichiman. Tadbirkor bo'lish yo'lida ishlamoqdaman.",
-  "ru": "Я вырос между двумя культурами и владею тремя языками. Я старший из шести братьев. Иду к тому, чтобы стать предпринимателем.",
-  "fr": "J'ai grandi entre deux cultures, je parle trois langues et je suis l'aîné de six frères. Je travaille pour devenir entrepreneur.",
-  "de": "Ich bin zwischen zwei Kulturen aufgewachsen, spreche drei Sprachen und bin der Älteste von sechs Brüdern. Ich arbeite darauf hin, Unternehmer zu werden.",
-  "es": "Crecí entre dos culturas, hablo tres idiomas y soy el mayor de seis hermanos. Trabajo para convertirme en emprendedor.",
-  "ar": "نشأت بين ثقافتين، وأتحدث ثلاث لغات، وأنا الأكبر بين ستة إخوة. أعمل لأصبح رائد أعمال."
+  "en": "I grew up between two cultures, and I'm the eldest of 6 brothers. I'm working toward becoming an entrepreneur.",
+  "ja": "ふたつの文化の中で育った、6人兄弟の長男。起業家になるという目標に向かって努力しています。",
+  "uz": "Ikki madaniyat orasida ulg'ayganman va oilamizdagi olti o'g'ilning to'ng'ichiman. Tadbirkor bo'lish yo'lida ishlamoqdaman.",
+  "ru": "Я вырос между двумя культурами. Я старший из шести братьев. Иду к тому, чтобы стать предпринимателем.",
+  "fr": "J'ai grandi entre deux cultures et je suis l'aîné de six frères. Je travaille pour devenir entrepreneur.",
+  "de": "Ich bin zwischen zwei Kulturen aufgewachsen und der Älteste von sechs Brüdern. Ich arbeite darauf hin, Unternehmer zu werden.",
+  "es": "Crecí entre dos culturas y soy el mayor de seis hermanos. Trabajo para convertirme en emprendedor.",
+  "ar": "نشأت بين ثقافتين، وأنا الأكبر بين ستة إخوة. أعمل لأصبح رائد أعمال."
  },
  {
   "en": "Highest level of the JLPT",
@@ -281,7 +281,7 @@
  },
  {
   "en": "My first day of 1st grade, age 6.",
-  "ja": "6歳、小学1年生になった最初の日です。",
+  "ja": "6歳、小学1年生になった最初の日。",
   "uz": "Birinchi sinfdagi ilk kunim, 6 yoshda.",
   "ru": "Мой первый день в первом классе, мне 6 лет.",
   "fr": "Mon premier jour de CP, à 6 ans.",
@@ -311,7 +311,7 @@
  },
  {
   "en": "Class time in Fukuoka. That's me in red.",
-  "ja": "福岡での授業中。赤い服を着ているのが僕です。",
+  "ja": "福岡での授業中。赤い服を着ているのが僕。",
   "uz": "Fukuokada dars payti. Qizil kiyimdagisi menman.",
   "ru": "Урок в Фукуоке. Я в красном.",
   "fr": "En classe à Fukuoka. C'est moi, en rouge.",
@@ -341,7 +341,7 @@
  },
  {
   "en": "Training at Shigenjuku dojo, where discipline started.",
-  "ja": "示現塾での稽古。規律を学んだ原点です。",
+  "ja": "示現塾での稽古。規律を学んだ原点。",
   "uz": "Shigenjuku dojosidagi mashg'ulotlar. Intizom aynan shu yerdan boshlangan.",
   "ru": "Тренировки в додзё Shigenjuku, где началась моя дисциплина.",
   "fr": "Entraînement au dojo Shigenjuku, là où la discipline a commencé.",
@@ -471,7 +471,7 @@
  },
  {
   "en": "Certificate of International Foundation Studies (CIFS), year 1 at Westminster International University in Tashkent.",
-  "ja": "タシケントのウェストミンスター国際大学で、国際ファウンデーション課程（CIFS）の1年目です。",
+  "ja": "タシケントのウェストミンスター国際大学で、国際ファウンデーション課程（CIFS）の1年目。",
   "uz": "Toshkentdagi Westminster xalqaro universiteti, xalqaro tayyorlov dasturi (CIFS), birinchi kurs.",
   "ru": "Подготовительная программа CIFS (Certificate of International Foundation Studies), первый курс в Международном Вестминстерском университете в Ташкенте.",
   "fr": "Certificate of International Foundation Studies (CIFS), première année à la Westminster International University de Tachkent.",
@@ -551,7 +551,7 @@
  },
  {
   "en": "Seeing the world is part of my plan.",
-  "ja": "世界を見ることも、僕の計画の一部です。",
+  "ja": "世界を見ることも、僕の計画の一部。",
   "uz": "Dunyoni ko'rish rejamning bir qismi.",
   "ru": "Увидеть мир входит в мои планы.",
   "fr": "Découvrir le monde fait partie de mon plan.",
@@ -751,7 +751,7 @@
  },
  {
   "en": "You're offline · showing the saved version",
-  "ja": "オフラインです · 保存済みのページを表示しています",
+  "ja": "オフライン · 保存済みのページを表示しています",
   "uz": "Internet yo'q · saqlangan nusxa ko'rsatilmoqda",
   "ru": "Нет сети · показана сохранённая версия",
   "fr": "Hors ligne · version enregistrée affichée",
@@ -801,7 +801,7 @@
  },
  {
   "en": "You're offline. The site will come back the moment you reconnect.",
-  "ja": "オフラインです。接続が戻れば、すぐに表示されます。",
+  "ja": "オフライン。接続が戻れば、すぐに表示されます。",
   "uz": "Internet yo'q. Ulanishingiz bilan sayt qaytadi.",
   "ru": "Вы офлайн. Сайт вернётся, как только появится связь.",
   "fr": "Vous êtes hors ligne. Le site reviendra dès que vous serez reconnecté.",
