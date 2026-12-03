@@ -556,11 +556,18 @@ html[dir=rtl] footer span:has(#yr){direction:ltr;unicode-bidi:isolate}
 <div id="cur" aria-hidden="true"></div>
 <script>(function(){var d=document.documentElement,y=0,n=null;try{history.scrollRestoration='manual';}catch(e){}
 try{n=(performance.getEntriesByType('navigation')[0]||{}).type;}catch(e){}
-try{if(n==='reload'||n==='back_forward')y=+sessionStorage.getItem('tb_y')||0;}catch(e){}
+var K='tb_y:'+location.pathname,sv=null;
+try{if(n==='reload'||n==='back_forward'){sv=sessionStorage.getItem(K);y=+sv||0;}}catch(e){}
 var h=location.hash&&location.hash!=='#top'?location.hash:'';
+// reload / back: return to exactly where the visitor was, not to a #section left in the address
+// (the #section is removed before the browser can jump to it on its own)
+if(sv!==null&&location.hash){h='';try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}}
+// arrived from the language menu: open at the same point inside the same section
+// (passed quietly, not as a #section in the address, so the browser never scrolls on its own)
+var f=null;try{var q=JSON.parse(sessionStorage.getItem('tb_pos')||'null');sessionStorage.removeItem('tb_pos');if(q&&!h&&n!=='reload'&&n!=='back_forward'&&q.p===location.pathname&&Date.now()-q.t<15000&&/^[a-z]+$/.test(q.s)){h='#'+q.s;f=q.f;}}catch(e){}
 // not at the top (a reload inside About/Early life/Now/Projects/Contact, or a link to a section): no sunrise, a quick fade instead
-if(h||y>innerHeight*0.5){d.classList.add('deep');window.__deep={y:y,h:h};}
-addEventListener('pagehide',function(){try{sessionStorage.setItem('tb_y',String(Math.round(scrollY)));}catch(e){}});})()</script>
+if(h||y>innerHeight*0.5){d.classList.add('deep');window.__deep={y:y,h:h,f:f};}
+addEventListener('pagehide',function(){try{sessionStorage.setItem(K,String(Math.round(scrollY)));}catch(e){}});})()</script>
 <div id="loader" aria-hidden="true"><div class="lh top"><i class="sun"></i></div><div class="lh bot"><i class="sea"></i></div><i class="hz" id="hz"></i></div>
 <script>(function(){var d=document.documentElement,w0=-1;
 // photo 1437x2560 shown as cover at 50% 72%: sea horizon y=1668, sunset glow centre x=1330
@@ -598,8 +605,9 @@ place();addEventListener('resize',function(){if(window.visualViewport&&Math.abs(
 </header>
 <script>(function(){var b=document.body,l=document.getElementById('loader');
 function open(){if(!b.classList.contains('loading'))return;b.classList.remove('loading');b.classList.add('ready');
-  var dp=window.__deep;if(dp){var t=dp.h&&document.querySelector(dp.h);if(t)t.scrollIntoView({behavior:'instant'});else scrollTo({top:dp.y,behavior:'instant'});}
+  var dp=window.__deep;if(dp){var t=dp.h&&document.querySelector(dp.h);if(t){if(dp.f!=null)scrollTo({top:Math.round(t.getBoundingClientRect().top+scrollY+dp.f*t.offsetHeight),behavior:'instant'});else t.scrollIntoView({behavior:'instant'});}else scrollTo({top:dp.y,behavior:'instant'});}
   if(l){l.classList.add('done');setTimeout(function(){l.style.display='none'},dp?600:1400)}}
+window.__open=open; // the main script's opener calls this too, so the saved position is restored whichever runs first
 window.__deep?(document.readyState==='loading'?addEventListener('DOMContentLoaded',function(){setTimeout(open,60)}):setTimeout(open,60)):setTimeout(open,matchMedia('(prefers-reduced-motion: reduce)').matches?0:850);
 var mid=document.querySelector('.hero .mid');function md(){mid.classList.add('on')}if(mid.complete&&mid.naturalWidth)md();else mid.addEventListener('load',md);
 var im=document.querySelector('.hero .bg picture img'),go=0,
@@ -850,7 +858,7 @@ const RMQ=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const body=document.body,hz=document.getElementById('hz'),ld=document.getElementById('loader');
 // horizon and sun position are set once, before the first paint (see the script next to #loader)
 let opened=false;
-function openIntro(){if(opened)return;opened=true;ld.classList.add('done');body.classList.remove('loading');body.classList.add('ready');if(lenis)lenis.start();setTimeout(()=>{ld.style.display='none'},1400);}
+function openIntro(){if(opened)return;opened=true;if(window.__open)window.__open();ld.classList.add('done');body.classList.remove('loading');body.classList.add('ready');if(lenis)lenis.start();setTimeout(()=>{ld.style.display='none'},1400);}
 setTimeout(openIntro,(RMQ||window.__deep)?120:850);
 heroReady.then(()=>{});
 let SVH=innerHeight,SVW=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth!==SVW||Math.abs(innerHeight-SVH)>160){SVW=innerWidth;SVH=innerHeight;}});
@@ -1062,8 +1070,11 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
   addEventListener('scroll',()=>{if(open)set(false);},{passive:true});
   list.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const a=[...list.querySelectorAll('a')],i=a.indexOf(document.activeElement);a[(i+(e.key==='ArrowDown'?1:a.length-1))%a.length].focus();});
   list.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('tb_lang',a.dataset.l);}catch(_){}
+    const base=a.getAttribute('href').split('#')[0];
     const sec=[...document.querySelectorAll('main>section')].filter(x=>x.getBoundingClientRect().top<innerHeight*0.4).pop();
-    if(sec&&scrollY>innerHeight*0.6)a.href=a.getAttribute('href').split('#')[0]+'#'+sec.id;}));
+    if(sec&&scrollY>innerHeight*0.6){const r=sec.getBoundingClientRect(),fr=Math.min(0.999,Math.max(0,-r.top/sec.offsetHeight));
+      a.href=base;try{sessionStorage.setItem('tb_pos',JSON.stringify({p:new URL(base,location.href).pathname,s:sec.id,f:fr,t:Date.now()}));}catch(_){}}
+    else a.href=base;}));
   // load the other language's page in the background as soon as a finger or cursor reaches it, so switching is instant
   const warm=a=>{if(a.dataset.pf)return;a.dataset.pf=1;const l=document.createElement('link');l.rel='prefetch';l.href=a.getAttribute('href').split('#')[0];document.head.appendChild(l);};
   list.querySelectorAll('a').forEach(a=>{a.addEventListener('pointerenter',()=>warm(a));a.addEventListener('touchstart',()=>warm(a),{passive:true});a.addEventListener('focus',()=>warm(a));});
