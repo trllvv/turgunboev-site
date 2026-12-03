@@ -91,8 +91,8 @@
  },
  {
   "en": "I'm Bekhzod. I was born in Uzbekistan, grew up in Japan, and now I'm building in Tashkent.",
-  "ja": "僕の名前はベグゾドです。ウズベキスタンで生まれ、日本で育ち、いまはタシケントで自分の道を築いています。",
-  "uz": "Men Behzodman. Oʻzbekistonda tugʻilganman, Yaponiyada oʻsganman, hozir esa Toshkentda oʻz yoʻlimni qurmoqdaman.",
+  "ja": "僕の名前はベグゾド。ウズベキスタンで生まれ、日本で育ち、いまはタシケントで自分の道を築いています。",
+  "uz": "Ismim Behzod. Oʻzbekistonda tugʻilganman, Yaponiyada oʻsganman, hozir esa Toshkentda oʻz yoʻlimni qurmoqdaman.",
   "ru": "Я Бехзод. Родился в Узбекистане, вырос в Японии, а сейчас строю своё дело в Ташкенте.",
   "fr": "Je m'appelle Bekhzod. Je suis né en Ouzbékistan, j'ai grandi au Japon et aujourd'hui, je construis à Tachkent.",
   "de": "Ich bin Bekhzod. Geboren in Usbekistan, aufgewachsen in Japan, und heute baue ich in Taschkent etwas auf.",
@@ -112,7 +112,7 @@
  {
   "en": "I grew up between two cultures, and I'm the eldest of 6 brothers. I'm working toward becoming an entrepreneur.",
   "ja": "ふたつの文化の中で育った、6人兄弟の長男。起業家になるという目標に向かって努力しています。",
-  "uz": "Ikki madaniyat orasida ulgʻayganman va besh ukamning akasiman. Tadbirkor boʻlish yoʻlida ishlamoqdaman.",
+  "uz": "Ikki madaniyat orasida ulgʻayganman va besh ukamning akasiman. Tadbirkor boʻlish yoʻlida oʻz ustimda ishlab kelmoqdaman.",
   "ru": "Я вырос между двумя культурами. Я старший из шести братьев. Иду к тому, чтобы стать предпринимателем.",
   "fr": "J'ai grandi entre deux cultures et je suis l'aîné de six frères. Je travaille pour devenir entrepreneur.",
   "de": "Ich bin zwischen zwei Kulturen aufgewachsen und der Älteste von sechs Brüdern. Ich arbeite darauf hin, Unternehmer zu werden.",
@@ -252,7 +252,7 @@
  {
   "en": "At 2, my family decided to move to Fukuoka, Japan.",
   "ja": "2歳のとき、家族で日本の福岡へ移ることになりました。",
-  "uz": "2 yoshimda oilamiz Yaponiyaning Fukuoka shahriga koʻchishga qaror qildi.",
+  "uz": "2 yoshimda oilamiz Yaponiyaning Fukuoka shahriga koʻchishga qaror qilgan.",
   "ru": "Когда мне было 2 года, семья решила переехать в Фукуоку, в Японию.",
   "fr": "À 2 ans, ma famille a décidé de s'installer à Fukuoka, au Japon.",
   "de": "Mit zwei Jahren beschloss meine Familie, nach Fukuoka in Japan zu ziehen.",
@@ -312,7 +312,7 @@
  {
   "en": "Class time in Fukuoka. That's me in red.",
   "ja": "福岡での授業中。赤い服を着ているのが僕。",
-  "uz": "Fukuokada dars payti. Qizil kiyimdagisi menman.",
+  "uz": "Fukuokada dars payti. Qizil kiyimdagi men.",
   "ru": "Урок в Фукуоке. Я в красном.",
   "fr": "En classe à Fukuoka. C'est moi, en rouge.",
   "de": "Unterricht in Fukuoka. Ich bin der in Rot.",
@@ -370,14 +370,14 @@
   "ar": "يوم وُلد أخي الثالث"
  },
  {
-  "en": "I'm the eldest son of 6 boys, I have 5 younger brothers.",
-  "ja": "6人兄弟の長男で、弟が5人います。",
-  "uz": "Oiladagi 6 oʻgʻilning toʻngʻichiman, 5 ta ukam bor.",
-  "ru": "Я старший из шести сыновей, у меня пятеро младших братьев.",
-  "fr": "Je suis l'aîné de six garçons, j'ai cinq petits frères.",
-  "de": "Ich bin der Älteste von sechs Söhnen und habe fünf jüngere Brüder.",
-  "es": "Soy el mayor de seis hijos, tengo cinco hermanos menores.",
-  "ar": "أنا الابن الأكبر بين ستة أولاد، ولي خمسة إخوة أصغر مني."
+  "en": "I'm the eldest son of 6 boys.",
+  "ja": "6人兄弟の長男。",
+  "uz": "6 oʻgʻilning eng katta akasiman.",
+  "ru": "Я старший из шести сыновей.",
+  "fr": "Je suis l'aîné de six garçons.",
+  "de": "Ich bin der Älteste von sechs Söhnen.",
+  "es": "Soy el mayor de seis hijos.",
+  "ar": "أنا الابن الأكبر بين ستة أولاد."
  },
  {
   "en": "Fukuoka",
@@ -492,7 +492,7 @@
  {
   "en": "I want to build something of my own. Still figuring it out, one project at a time.",
   "ja": "自分の手で何かを築きたい。ひとつずつ形にしながら、答えを探しています。",
-  "uz": "Oʻzimga tegishli nimadir qurmoqchiman. Hali izlanmoqdaman, har safar bitta loyiha bilan.",
+  "uz": "Oʻzimga tegishli biror loyiha qurmoqchiman. Hali izlanish jarayonidaman, har safar bitta loyiha bilan.",
   "ru": "Хочу построить что‑то своё. Пока ищу свой путь, проект за проектом.",
   "fr": "Je veux bâtir quelque chose à moi. Je cherche encore, un projet à la fois.",
   "de": "Ich will etwas Eigenes aufbauen. Ich finde es gerade heraus, ein Projekt nach dem anderen.",
@@ -512,7 +512,7 @@
  {
   "en": "Building my body the same way I build everything else.",
   "ja": "何かを築くのと同じように、体も鍛えています。",
-  "uz": "Tanamni ham boshqa hamma narsani qurganimdek qurmoqdaman.",
+  "uz": "Tanamni ham boshqa hamma narsani qurganimdek quryapman.",
   "ru": "Строю своё тело так же, как строю всё остальное.",
   "fr": "Je construis mon corps comme je construis tout le reste.",
   "de": "Ich baue meinen Körper so auf wie alles andere auch.",
@@ -592,7 +592,7 @@
  {
   "en": "Our family business has sold original Japanese products through Telegram since 2019. I designed and built its own online store, so customers across Uzbekistan can order in a few taps.",
   "ja": "僕たちの家業は2019年から、Telegramで日本の正規品を販売してきました。そのオンラインストアを僕が設計・構築し、ウズベキスタン全国のお客様が数タップで注文できるようにしました。",
-  "uz": "Biznesimiz 2019 yildan beri Telegram orqali Yaponiyaning original mahsulotlarini sotib keladi. Men uning onlayn doʻkonini loyihalab qurdim, endi butun Oʻzbekiston boʻylab mijozlar bir necha bosishda buyurtma bera oladi.",
+  "uz": "Biznesimiz 2019 yildan beri Telegram orqali Yaponiyaning original mahsulotlarini sotib keladi. Men uning onlayn doʻkonini loyihaladim, endi butun Oʻzbekiston boʻylab mijozlar bir necha bosishda buyurtma bera oladi.",
   "ru": "Наш семейный бизнес с 2019 года продаёт оригинальную японскую продукцию через Telegram. Я спроектировал и создал для него собственный интернет‑магазин, чтобы покупатели по всему Узбекистану могли сделать заказ в пару касаний.",
   "fr": "Notre entreprise familiale vend des produits japonais authentiques sur Telegram depuis 2019. J'ai conçu et développé sa propre boutique en ligne, pour que les clients de tout l'Ouzbékistan puissent commander en quelques clics.",
   "de": "Unser Familienunternehmen verkauft seit 2019 originale japanische Produkte über Telegram. Ich habe einen eigenen Onlineshop dafür entworfen und gebaut, damit Kunden in ganz Usbekistan mit wenigen Klicks bestellen können.",
