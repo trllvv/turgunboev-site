@@ -26,6 +26,10 @@ LANGS = {
     'de': dict(name='Deutsch', code='DE', locale='de_DE', dir='ltr'),
     'es': dict(name='Español', code='ES', locale='es_ES', dir='ltr'),
     'ar': dict(name='العربية', code='AR', locale='ar_AR', dir='rtl'),
+    'zh': dict(name='中文', code='ZH', locale='zh_CN', dir='ltr', hl='zh-Hans'),
+    'ko': dict(name='한국어', code='KO', locale='ko_KR', dir='ltr'),
+    'it': dict(name='Italiano', code='IT', locale='it_IT', dir='ltr'),
+    'pt': dict(name='Português', code='PT', locale='pt_PT', dir='ltr'),
 }
 MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 UPDATED = {
@@ -35,10 +39,14 @@ UPDATED = {
     'fr': lambda m, y: f"Mis à jour : {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][m-1]} {y}",
     'de': lambda m, y: f"Aktualisiert: {['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][m-1]} {y}",
     'es': lambda m, y: f"Actualizado: {['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m-1]} de {y}",
+    'zh': lambda m, y: f'{y} 年 {m} 月更新',
+    'ko': lambda m, y: f'{y}년 {m}월 업데이트',
+    'it': lambda m, y: f"Aggiornato: {['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][m-1]} {y}",
+    'pt': lambda m, y: f"Atualizado: {['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][m-1]} de {y}",
     'ar': lambda m, y: f"آخر تحديث: {['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m-1]} {y}",
 }
 BY_EN = {e['en']: e for e in ENT}
-SWIPE = {'ja': 'スワイプ →', 'uz': 'Suring →', 'ru': 'Листайте →', 'fr': 'Faites glisser →', 'de': 'Wischen →', 'es': 'Deslice →', 'ar': 'اسحب ←'}
+SWIPE = {'ja': 'スワイプ →', 'uz': 'Suring →', 'ru': 'Листайте →', 'fr': 'Faites glisser →', 'de': 'Wischen →', 'es': 'Deslice →', 'ar': 'اسحب ←', 'zh': '滑动查看 →', 'ko': '옆으로 넘기기 →', 'it': 'Scorra →', 'pt': 'Deslize →'}
 
 # strings handled outside the plain text swap
 SCRIPT_KEYS = {  # window.T keys used by the page's script
@@ -102,7 +110,15 @@ def build(lang, src):
 
     # page identity
     url = f'https://turgunboev.com/{lang}/'
-    out = out.replace('<html lang="en">', f'<html lang="{lang}" dir="{cfg["dir"]}">', 1)
+    out = out.replace('<html lang="en">', f'<html lang="{cfg.get("hl", lang)}" dir="{cfg["dir"]}">', 1)
+    # CJK headings: each page loads only the heavy font for its own script
+    if lang in ('zh', 'ko'):
+        f = {'zh': 'notosc-900-sub.woff2', 'ko': 'notokr-900-sub.woff2'}[lang]
+        rng = {'zh': 'U+3000-30FF,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF',
+               'ko': 'U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7AF,U+FF00-FFEF'}[lang]
+        out, n = re.subn(r"src:url\(fonts/notojp-900-sub\.woff2\) format\('woff2'\);unicode-range:[^}]*}",
+                         f"src:url(fonts/{f}) format('woff2');unicode-range:{rng}}}", out)
+        assert n == 1, 'cjk font'
     out = out.replace('<link rel="canonical" href="https://turgunboev.com/">', f'<link rel="canonical" href="{url}">', 1)
     out = out.replace('<meta property="og:url" content="https://turgunboev.com/">',
                       f'<meta property="og:url" content="{url}">\n<meta property="og:locale" content="{cfg["locale"]}">', 1)

@@ -1,0 +1,32 @@
+name: Preview (does not change turgunboev.com)
+
+# Push a branch named preview/<name> to get a private preview link.
+# "versions upload" stores a new version with its own preview URL;
+# the live site keeps serving the deployed version until main is deployed.
+on:
+  push:
+    branches: ['preview/**']
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stamp offline cache with this version
+        run: sed -i "s/__BUILD__/p${GITHUB_SHA::7}/" public/sw.js
+      - name: Stamp the Now section with this month (Tashkent time)
+        run: sed -i -E "s/Updated [A-Z][a-z]+ [0-9]{4}/Updated $(TZ=Asia/Tashkent date +'%B %Y')/" public/index.html
+      - name: Build the translated pages
+        run: python3 scripts/build_i18n.py
+      - name: Version images, fonts and scripts
+        run: python3 scripts/version_assets.py
+      - name: Upload preview version (not deployed)
+        if: ${{ env.CF_TOKEN != '' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 7c34c932379b8c11bdb54280856f159a
+          command: versions upload --preview-alias site12 --message "Preview ${{ github.sha }}"
+          wranglerVersion: "4.168.0"

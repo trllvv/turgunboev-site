@@ -18,7 +18,7 @@ jobs:
         run: sed -i -E "s/Updated [A-Z][a-z]+ [0-9]{4}/Updated $(TZ=Asia/Tashkent date +'%B %Y')/" public/index.html
       - name: Stamp sitemap with today's date
         run: sed -i -E "s#<lastmod>[0-9-]+</lastmod>#<lastmod>$(TZ=Asia/Tashkent date +%F)</lastmod>#" public/sitemap.xml
-      - name: Build the translated pages (/ja/ /uz/ /ru/ /fr/ /de/ /es/ /ar/)
+      - name: Build the translated pages (11 languages besides English)
         run: python3 scripts/build_i18n.py
       - name: Version images, fonts and scripts (long browser caching, always fresh after changes)
         run: python3 scripts/version_assets.py

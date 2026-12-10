@@ -11,7 +11,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
-PAGES = ["index.html", "404.html", "offline.html", "sw.js"] + [f"{l}/index.html" for l in ("ja", "uz", "ru", "fr", "de", "es", "ar")]
+PAGES = ["index.html", "404.html", "offline.html", "sw.js"] + [f"{l}/index.html" for l in ("ja", "uz", "ru", "fr", "de", "es", "ar", "zh", "ko", "it", "pt")]
 
 hashes = {}
 for folder in ("img", "fonts", "js"):

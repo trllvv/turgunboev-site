@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url);if(u.origin!==location.origin)return;
   if(r.mode==='navigate'){
     // the home page in every language (/, /ja/, /uz/ ...) is kept the same way
-    const lm=u.pathname.match(/^\/(?:(ja|uz|ru|fr|de|es|ar)(?:\/(?:index\.html)?)?|index\.html)?$/);
+    const lm=u.pathname.match(/^\/(?:(ja|uz|ru|fr|de|es|ar|zh|ko|it|pt)(?:\/(?:index\.html)?)?|index\.html)?$/);
     const key=lm?(lm[1]?'/'+lm[1]+'/':'/'):null,home=!!key;
     const net=fetch(r).then(res=>{if(res.ok&&home){const cp=res.clone();caches.open(V).then(c=>c.put(key,cp));}return res;});
     const saved=()=>(home?caches.match(key):Promise.resolve()).then(m=>m||caches.match('/offline'));

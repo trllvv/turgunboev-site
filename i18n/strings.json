@@ -7,7 +7,11 @@
   "fr": "Aller au contenu",
   "de": "Zum Inhalt springen",
   "es": "Saltar al contenido",
-  "ar": "تخطَّ إلى المحتوى"
+  "ar": "تخطَّ إلى المحتوى",
+  "zh": "跳至正文",
+  "ko": "본문으로 건너뛰기",
+  "it": "Vai al contenuto",
+  "pt": "Saltar para o conteúdo"
  },
  {
   "en": "About",
@@ -17,7 +21,11 @@
   "fr": "À propos",
   "de": "Über mich",
   "es": "Sobre mí",
-  "ar": "عنّي"
+  "ar": "عنّي",
+  "zh": "关于我",
+  "ko": "소개",
+  "it": "Chi sono",
+  "pt": "Sobre mim"
  },
  {
   "en": "Early Life",
@@ -27,7 +35,11 @@
   "fr": "Enfance",
   "de": "Kindheit",
   "es": "Infancia",
-  "ar": "النشأة"
+  "ar": "النشأة",
+  "zh": "成长经历",
+  "ko": "어린 시절",
+  "it": "Infanzia",
+  "pt": "Infância"
  },
  {
   "en": "Now",
@@ -37,7 +49,11 @@
   "fr": "Aujourd'hui",
   "de": "Jetzt",
   "es": "Ahora",
-  "ar": "الآن"
+  "ar": "الآن",
+  "zh": "现在",
+  "ko": "지금",
+  "it": "Ora",
+  "pt": "Agora"
  },
  {
   "en": "Projects",
@@ -47,7 +63,11 @@
   "fr": "Projets",
   "de": "Projekte",
   "es": "Proyectos",
-  "ar": "المشاريع"
+  "ar": "المشاريع",
+  "zh": "项目",
+  "ko": "프로젝트",
+  "it": "Progetti",
+  "pt": "Projetos"
  },
  {
   "en": "Contact",
@@ -57,7 +77,11 @@
   "fr": "Contact",
   "de": "Kontakt",
   "es": "Contacto",
-  "ar": "تواصل"
+  "ar": "تواصل",
+  "zh": "联系",
+  "ko": "연락처",
+  "it": "Contatti",
+  "pt": "Contacto"
  },
  {
   "en": "CIFS student of WIUT. Aspiring entrepreneur. Tashkent, Uzbekistan.",
@@ -67,7 +91,11 @@
   "fr": "Étudiant en CIFS à la WIUT. Futur entrepreneur. Tachkent, Ouzbékistan.",
   "de": "CIFS Student an der WIUT. Angehender Unternehmer. Taschkent, Usbekistan.",
   "es": "Estudiante de CIFS en la WIUT. Aspirante a emprendedor. Taskent, Uzbekistán.",
-  "ar": "طالب CIFS في جامعة WIUT. رائد أعمال طموح. طشقند، أوزبكستان."
+  "ar": "طالب CIFS في جامعة WIUT. رائد أعمال طموح. طشقند، أوزبكستان.",
+  "zh": "WIUT CIFS 学生。立志创业。乌兹别克斯坦，塔什干。",
+  "ko": "WIUT CIFS 학생. 예비 창업가. 우즈베키스탄 타슈켄트.",
+  "it": "Studente CIFS alla WIUT. Aspirante imprenditore. Tashkent, Uzbekistan.",
+  "pt": "Estudante de CIFS na WIUT. Aspirante a empreendedor. Tashkent, Usbequistão."
  },
  {
   "en": "Scroll",
@@ -77,7 +105,11 @@
   "fr": "Défiler",
   "de": "Scrollen",
   "es": "Deslice",
-  "ar": "مرّر للأسفل"
+  "ar": "مرّر للأسفل",
+  "zh": "向下滚动",
+  "ko": "스크롤",
+  "it": "Scorra",
+  "pt": "Deslize"
  },
  {
   "en": "Two places. / One goal.",
@@ -87,7 +119,11 @@
   "fr": "Deux lieux. / Un seul but.",
   "de": "Zwei Orte. / Ein Ziel.",
   "es": "Dos lugares. / Una meta.",
-  "ar": "مكانان. / هدف واحد."
+  "ar": "مكانان. / هدف واحد.",
+  "zh": "两个地方。 / 一个目标。",
+  "ko": "두 개의 터전. / 하나의 목표.",
+  "it": "Due luoghi. / Un obiettivo.",
+  "pt": "Dois lugares. / Um objetivo."
  },
  {
   "en": "I'm Bekhzod. I was born in Uzbekistan, grew up in Japan, and now I'm building my future in Tashkent.",
@@ -97,7 +133,11 @@
   "fr": "Je m'appelle Bekhzod. Je suis né en Ouzbékistan, j'ai grandi au Japon et aujourd'hui, je construis mon avenir à Tachkent.",
   "de": "Ich bin Bekhzod. Geboren in Usbekistan, aufgewachsen in Japan, und heute baue ich in Taschkent meine Zukunft auf.",
   "es": "Soy Bekhzod. Nací en Uzbekistán, crecí en Japón y ahora estoy construyendo mi futuro en Taskent.",
-  "ar": "أنا بهزود. وُلدت في أوزبكستان، ونشأت في اليابان، وأبني الآن مستقبلي في طشقند."
+  "ar": "أنا بهزود. وُلدت في أوزبكستان، ونشأت في اليابان، وأبني الآن مستقبلي في طشقند.",
+  "zh": "我叫 Bekhzod。我出生在乌兹别克斯坦，在日本长大，如今在塔什干打造自己的未来。",
+  "ko": "제 이름은 Bekhzod입니다. 우즈베키스탄에서 태어나 일본에서 자랐고, 지금은 타슈켄트에서 저의 미래를 만들어 가고 있습니다.",
+  "it": "Sono Bekhzod. Sono nato in Uzbekistan, cresciuto in Giappone, e ora sto costruendo il mio futuro a Tashkent.",
+  "pt": "Sou o Bekhzod. Nasci no Usbequistão, cresci no Japão e agora estou a construir o meu futuro em Tashkent."
  },
  {
   "en": "I study at Westminster International University in Tashkent and I'm responsible for the technical side of our family business, Japan Universal Store.",
@@ -107,7 +147,11 @@
   "fr": "J'étudie à la Westminster International University de Tachkent et je suis responsable de la partie technique de notre entreprise familiale, Japan Universal Store.",
   "de": "Ich studiere an der Westminster International University in Taschkent und bin für die technische Seite unseres Familienunternehmens Japan Universal Store verantwortlich.",
   "es": "Estudio en la Westminster International University de Taskent y soy responsable de la parte técnica de nuestro negocio familiar, Japan Universal Store.",
-  "ar": "أدرس في جامعة وستمنستر الدولية في طشقند، وأنا مسؤول عن الجانب التقني لعملنا العائلي Japan Universal Store."
+  "ar": "أدرس في جامعة وستمنستر الدولية في طشقند، وأنا مسؤول عن الجانب التقني لعملنا العائلي Japan Universal Store.",
+  "zh": "我在塔什干威斯敏斯特国际大学学习，同时负责家族企业 Japan Universal Store 的技术工作。",
+  "ko": "타슈켄트 웨스트민스터 국제대학교에서 공부하며, 가족 사업인 Japan Universal Store의 기술 부문을 맡고 있습니다.",
+  "it": "Studio alla Westminster International University di Tashkent e mi occupo della parte tecnica della nostra azienda di famiglia, Japan Universal Store.",
+  "pt": "Estudo na Westminster International University, em Tashkent, e sou responsável pela parte técnica do nosso negócio familiar, a Japan Universal Store."
  },
  {
   "en": "I grew up between two cultures, and I'm the eldest of 6 brothers. I'm working toward becoming an entrepreneur.",
@@ -117,7 +161,11 @@
   "fr": "J'ai grandi entre deux cultures et je suis l'aîné de six frères. Je travaille pour devenir entrepreneur.",
   "de": "Ich bin zwischen zwei Kulturen aufgewachsen und der Älteste von sechs Brüdern. Ich arbeite darauf hin, Unternehmer zu werden.",
   "es": "Crecí entre dos culturas y soy el mayor de seis hermanos. Trabajo para convertirme en emprendedor.",
-  "ar": "نشأت بين ثقافتين، وأنا الأكبر بين ستة إخوة. أعمل لأصبح رائد أعمال."
+  "ar": "نشأت بين ثقافتين، وأنا الأكبر بين ستة إخوة. أعمل لأصبح رائد أعمال.",
+  "zh": "我在两种文化之间长大，是六兄弟中的老大。我正努力成为一名企业家。",
+  "ko": "두 문화 사이에서 자랐고, 6형제 중 맏이입니다. 기업가가 되기 위해 노력하고 있습니다.",
+  "it": "Sono cresciuto tra due culture e sono il maggiore di sei fratelli. Lavoro per diventare un imprenditore.",
+  "pt": "Cresci entre duas culturas e sou o mais velho de seis irmãos. Estou a trabalhar para me tornar empreendedor."
  },
  {
   "en": "Highest level of the JLPT",
@@ -127,7 +175,11 @@
   "fr": "Niveau le plus élevé du JLPT",
   "de": "Höchste Stufe des JLPT",
   "es": "Nivel más alto del JLPT",
-  "ar": "أعلى مستوى في اختبار JLPT"
+  "ar": "أعلى مستوى في اختبار JLPT",
+  "zh": "日语能力考试最高级",
+  "ko": "JLPT 최고 등급",
+  "it": "Livello più alto del JLPT",
+  "pt": "Nível mais alto do JLPT"
  },
  {
   "en": "IELTS overall",
@@ -137,7 +189,11 @@
   "fr": "IELTS, score global",
   "de": "IELTS Gesamtergebnis",
   "es": "IELTS, puntuación global",
-  "ar": "IELTS، الدرجة الكلية"
+  "ar": "IELTS، الدرجة الكلية",
+  "zh": "雅思总分",
+  "ko": "IELTS 종합 점수",
+  "it": "IELTS, punteggio complessivo",
+  "pt": "IELTS, classificação global"
  },
  {
   "en": "CTO · Japan Universal Store",
@@ -147,7 +203,11 @@
   "fr": "CTO · Japan Universal Store",
   "de": "CTO · Japan Universal Store",
   "es": "CTO · Japan Universal Store",
-  "ar": "CTO · Japan Universal Store"
+  "ar": "CTO · Japan Universal Store",
+  "zh": "CTO · Japan Universal Store",
+  "ko": "CTO · Japan Universal Store",
+  "it": "CTO · Japan Universal Store",
+  "pt": "CTO · Japan Universal Store"
  },
  {
   "en": "Grew up",
@@ -157,7 +217,11 @@
   "fr": "J'ai grandi à",
   "de": "Aufgewachsen in",
   "es": "Crecí en",
-  "ar": "نشأت في"
+  "ar": "نشأت في",
+  "zh": "成长之地",
+  "ko": "자란 곳",
+  "it": "Cresciuto a",
+  "pt": "Cresci em"
  },
  {
   "en": "Fukuoka, Japan",
@@ -167,7 +231,11 @@
   "fr": "Fukuoka, Japon",
   "de": "Fukuoka, Japan",
   "es": "Fukuoka, Japón",
-  "ar": "فوكوكا، اليابان"
+  "ar": "فوكوكا، اليابان",
+  "zh": "日本福冈",
+  "ko": "일본 후쿠오카",
+  "it": "Fukuoka, Giappone",
+  "pt": "Fukuoka, Japão"
  },
  {
   "en": "Building now",
@@ -177,7 +245,11 @@
   "fr": "Je construis à",
   "de": "Heute aktiv in",
   "es": "Ahora construyo en",
-  "ar": "أبني الآن في"
+  "ar": "أبني الآن في",
+  "zh": "如今的据点",
+  "ko": "지금의 터전",
+  "it": "Ora costruisco a",
+  "pt": "Agora construo em"
  },
  {
   "en": "Tashkent, Uzbekistan",
@@ -187,7 +259,11 @@
   "fr": "Tachkent, Ouzbékistan",
   "de": "Taschkent, Usbekistan",
   "es": "Taskent, Uzbekistán",
-  "ar": "طشقند، أوزبكستان"
+  "ar": "طشقند، أوزبكستان",
+  "zh": "乌兹别克斯坦塔什干",
+  "ko": "우즈베키스탄 타슈켄트",
+  "it": "Tashkent, Uzbekistan",
+  "pt": "Tashkent, Usbequistão"
  },
  {
   "en": "Growing up",
@@ -197,7 +273,11 @@
   "fr": "Mes jeunes années",
   "de": "Aufwachsen",
   "es": "Mis primeros años",
-  "ar": "كيف نشأت"
+  "ar": "كيف نشأت",
+  "zh": "一路走来",
+  "ko": "걸어온 길",
+  "it": "I primi anni",
+  "pt": "Os primeiros anos"
  },
  {
   "en": "Born 2008 · Namangan → Tashkent",
@@ -207,7 +287,11 @@
   "fr": "Né en 2008 · Namangan → Tachkent",
   "de": "Geboren 2008 · Namangan → Taschkent",
   "es": "Nacido en 2008 · Namangan → Taskent",
-  "ar": "وُلدت عام 2008 · نمنغان ← طشقند"
+  "ar": "وُلدت عام 2008 · نمنغان ← طشقند",
+  "zh": "2008 年出生 · 纳曼干 → 塔什干",
+  "ko": "2008년 출생 · 나망간 → 타슈켄트",
+  "it": "Nato nel 2008 · Namangan → Tashkent",
+  "pt": "Nascido em 2008 · Namangan → Tashkent"
  },
  {
   "en": "Where it began",
@@ -217,7 +301,11 @@
   "fr": "Là où tout a commencé",
   "de": "Wo alles begann",
   "es": "Donde todo empezó",
-  "ar": "من هنا بدأ كل شيء"
+  "ar": "من هنا بدأ كل شيء",
+  "zh": "一切的起点",
+  "ko": "모든 것의 시작",
+  "it": "Dove tutto è iniziato",
+  "pt": "Onde tudo começou"
  },
  {
   "en": "Born in To'raqo'rg'on, Namangan. At 1, my family moved to Tashkent.",
@@ -227,7 +315,11 @@
   "fr": "Né à To'raqo'rg'on, dans la région de Namangan. À 1 an, ma famille s'est installée à Tachkent.",
   "de": "Geboren in To'raqo'rg'on, Region Namangan. Mit einem Jahr zog meine Familie nach Taschkent.",
   "es": "Nací en To'raqo'rg'on, Namangan. Con 1 año, mi familia se mudó a Taskent.",
-  "ar": "وُلدت في توراقورغان بولاية نمنغان. وعندما بلغت عامًا واحدًا، انتقلت عائلتي إلى طشقند."
+  "ar": "وُلدت في توراقورغان بولاية نمنغان. وعندما بلغت عامًا واحدًا، انتقلت عائلتي إلى طشقند.",
+  "zh": "我出生在纳曼干州的图拉库尔贡。一岁时，全家搬到了塔什干。",
+  "ko": "나망간주 투라쿠르간에서 태어났습니다. 한 살 때 가족과 함께 타슈켄트로 이사했습니다.",
+  "it": "Sono nato a To'raqo'rg'on, nella regione di Namangan. A 1 anno la mia famiglia si è trasferita a Tashkent.",
+  "pt": "Nasci em To'raqo'rg'on, na região de Namangan. Com 1 ano, a minha família mudou-se para Tashkent."
  },
  {
   "en": "Age 2 · Fukuoka, Japan",
@@ -237,7 +329,11 @@
   "fr": "2 ans · Fukuoka, Japon",
   "de": "2 Jahre · Fukuoka, Japan",
   "es": "2 años · Fukuoka, Japón",
-  "ar": "عمري سنتان · فوكوكا، اليابان"
+  "ar": "عمري سنتان · فوكوكا، اليابان",
+  "zh": "2 岁 · 日本福冈",
+  "ko": "2살 · 일본 후쿠오카",
+  "it": "2 anni · Fukuoka, Giappone",
+  "pt": "2 anos · Fukuoka, Japão"
  },
  {
   "en": "A new country",
@@ -247,7 +343,11 @@
   "fr": "Un nouveau pays",
   "de": "Ein neues Land",
   "es": "Un país nuevo",
-  "ar": "بلد جديد"
+  "ar": "بلد جديد",
+  "zh": "新的国家",
+  "ko": "새로운 나라",
+  "it": "Un nuovo paese",
+  "pt": "Um novo país"
  },
  {
   "en": "At 2, my family decided to move to Fukuoka, Japan.",
@@ -257,7 +357,11 @@
   "fr": "À 2 ans, ma famille a décidé de s'installer à Fukuoka, au Japon.",
   "de": "Mit zwei Jahren beschloss meine Familie, nach Fukuoka in Japan zu ziehen.",
   "es": "Con 2 años, mi familia decidió mudarse a Fukuoka, en Japón.",
-  "ar": "عندما كنت في الثانية من عمري، قررت عائلتي الانتقال إلى فوكوكا في اليابان."
+  "ar": "عندما كنت في الثانية من عمري، قررت عائلتي الانتقال إلى فوكوكا في اليابان.",
+  "zh": "两岁时，家人决定搬到日本福冈。",
+  "ko": "두 살 때, 가족은 일본 후쿠오카로 이주하기로 결정했습니다.",
+  "it": "A 2 anni, la mia famiglia decise di trasferirsi a Fukuoka, in Giappone.",
+  "pt": "Com 2 anos, a minha família decidiu mudar-se para Fukuoka, no Japão."
  },
  {
   "en": "Kōryō Elementary · Fukuoka",
@@ -267,7 +371,11 @@
   "fr": "École primaire Kōryō · Fukuoka",
   "de": "Kōryō Grundschule · Fukuoka",
   "es": "Primaria Kōryō · Fukuoka",
-  "ar": "مدرسة كوريو الابتدائية · فوكوكا"
+  "ar": "مدرسة كوريو الابتدائية · فوكوكا",
+  "zh": "福冈市立香陵小学",
+  "ko": "후쿠오카 고료 초등학교",
+  "it": "Scuola elementare Kōryō · Fukuoka",
+  "pt": "Escola primária Kōryō · Fukuoka"
  },
  {
   "en": "First day",
@@ -277,7 +385,11 @@
   "fr": "Premier jour",
   "de": "Erster Schultag",
   "es": "Primer día",
-  "ar": "اليوم الأول"
+  "ar": "اليوم الأول",
+  "zh": "入学第一天",
+  "ko": "첫날",
+  "it": "Il primo giorno",
+  "pt": "O primeiro dia"
  },
  {
   "en": "My first day of 1st grade, age 6.",
@@ -287,7 +399,11 @@
   "fr": "Mon premier jour de CP, à 6 ans.",
   "de": "Mein erster Tag in der ersten Klasse, mit 6 Jahren.",
   "es": "Mi primer día de primer grado, con 6 años.",
-  "ar": "يومي الأول في الصف الأول، وعمري ست سنوات."
+  "ar": "يومي الأول في الصف الأول، وعمري ست سنوات.",
+  "zh": "6 岁，小学一年级的第一天。",
+  "ko": "6살, 초등학교 1학년 첫날.",
+  "it": "Il mio primo giorno di prima elementare, a 6 anni.",
+  "pt": "O meu primeiro dia no 1.º ano, aos 6 anos."
  },
  {
   "en": "Elementary school · Fukuoka",
@@ -297,7 +413,11 @@
   "fr": "École primaire · Fukuoka",
   "de": "Grundschule · Fukuoka",
   "es": "Primaria · Fukuoka",
-  "ar": "المدرسة الابتدائية · فوكوكا"
+  "ar": "المدرسة الابتدائية · فوكوكا",
+  "zh": "小学 · 福冈",
+  "ko": "초등학교 · 후쿠오카",
+  "it": "Scuola elementare · Fukuoka",
+  "pt": "Escola primária · Fukuoka"
  },
  {
   "en": "School days",
@@ -307,7 +427,11 @@
   "fr": "Les années d'école",
   "de": "Schulzeit",
   "es": "Días de escuela",
-  "ar": "أيام الدراسة"
+  "ar": "أيام الدراسة",
+  "zh": "校园时光",
+  "ko": "학교 생활",
+  "it": "Giorni di scuola",
+  "pt": "Dias de escola"
  },
  {
   "en": "Class time in Fukuoka. That's me in red.",
@@ -317,7 +441,11 @@
   "fr": "En classe à Fukuoka. C'est moi, en rouge.",
   "de": "Unterricht in Fukuoka. Ich bin der in Rot.",
   "es": "En clase en Fukuoka. Soy el de rojo.",
-  "ar": "حصة دراسية في فوكوكا. أنا صاحب الملابس الحمراء."
+  "ar": "حصة دراسية في فوكوكا. أنا صاحب الملابس الحمراء.",
+  "zh": "在福冈上课。穿红衣服的是我。",
+  "ko": "후쿠오카에서의 수업 시간. 빨간 옷을 입은 게 저입니다.",
+  "it": "In classe a Fukuoka. Sono quello in rosso.",
+  "pt": "Numa aula em Fukuoka. Sou o de vermelho."
  },
  {
   "en": "Shigenjuku Karate",
@@ -327,7 +455,11 @@
   "fr": "Karaté Shigenjuku",
   "de": "Shigenjuku Karate",
   "es": "Kárate Shigenjuku",
-  "ar": "كاراتيه Shigenjuku"
+  "ar": "كاراتيه Shigenjuku",
+  "zh": "示现塾 · 空手道",
+  "ko": "시겐주쿠 가라테",
+  "it": "Karate Shigenjuku",
+  "pt": "Karaté Shigenjuku"
  },
  {
   "en": "Discipline",
@@ -337,7 +469,11 @@
   "fr": "Discipline",
   "de": "Disziplin",
   "es": "Disciplina",
-  "ar": "الانضباط"
+  "ar": "الانضباط",
+  "zh": "自律",
+  "ko": "규율",
+  "it": "Disciplina",
+  "pt": "Disciplina"
  },
  {
   "en": "Training at Shigenjuku dojo, where discipline started.",
@@ -347,7 +483,11 @@
   "fr": "Entraînement au dojo Shigenjuku, là où la discipline a commencé.",
   "de": "Training im Shigenjuku Dojo, wo meine Disziplin begann.",
   "es": "Entrenando en el dojo Shigenjuku, donde empezó mi disciplina.",
-  "ar": "التدريب في دوجو Shigenjuku، حيث بدأ الانضباط."
+  "ar": "التدريب في دوجو Shigenjuku، حيث بدأ الانضباط.",
+  "zh": "在示现塾道场训练，我的自律从这里开始。",
+  "ko": "시겐주쿠 도장에서의 훈련. 규율이 시작된 곳입니다.",
+  "it": "Allenamento al dojo Shigenjuku, dove è nata la mia disciplina.",
+  "pt": "A treinar no dojo Shigenjuku, onde começou a minha disciplina."
  },
  {
   "en": "Memory",
@@ -357,7 +497,11 @@
   "fr": "Souvenir",
   "de": "Erinnerung",
   "es": "Recuerdo",
-  "ar": "ذكرى"
+  "ar": "ذكرى",
+  "zh": "回忆",
+  "ko": "추억",
+  "it": "Ricordo",
+  "pt": "Memória"
  },
  {
   "en": "The day my 3rd brother was born",
@@ -367,7 +511,11 @@
   "fr": "Le jour où mon 3e frère est né",
   "de": "Der Tag, an dem mein dritter Bruder geboren wurde",
   "es": "El día que nació mi tercer hermano",
-  "ar": "يوم وُلد أخي الثالث"
+  "ar": "يوم وُلد أخي الثالث",
+  "zh": "三弟出生的那天",
+  "ko": "셋째 동생이 태어난 날",
+  "it": "Il giorno in cui è nato il mio terzo fratello",
+  "pt": "O dia em que nasceu o meu terceiro irmão"
  },
  {
   "en": "I'm the eldest son of 6 boys.",
@@ -377,7 +525,11 @@
   "fr": "Je suis l'aîné de six garçons.",
   "de": "Ich bin der Älteste von sechs Söhnen.",
   "es": "Soy el mayor de seis hijos.",
-  "ar": "أنا الابن الأكبر بين ستة أولاد."
+  "ar": "أنا الابن الأكبر بين ستة أولاد.",
+  "zh": "我是六个儿子中的长子。",
+  "ko": "6형제 중 맏아들입니다.",
+  "it": "Sono il primo di sei figli maschi.",
+  "pt": "Sou o mais velho de seis filhos."
  },
  {
   "en": "Fukuoka",
@@ -387,7 +539,11 @@
   "fr": "Fukuoka",
   "de": "Fukuoka",
   "es": "Fukuoka",
-  "ar": "فوكوكا"
+  "ar": "فوكوكا",
+  "zh": "福冈",
+  "ko": "후쿠오카",
+  "it": "Fukuoka",
+  "pt": "Fukuoka"
  },
  {
   "en": "Junior high school days",
@@ -397,7 +553,11 @@
   "fr": "Les années collège",
   "de": "Mittelschulzeit",
   "es": "Años de secundaria",
-  "ar": "أيام المدرسة المتوسطة"
+  "ar": "أيام المدرسة المتوسطة",
+  "zh": "初中时光",
+  "ko": "중학교 시절",
+  "it": "Gli anni delle medie",
+  "pt": "Os anos do 3.º ciclo"
  },
  {
   "en": "I trained really hard at basketball. I grew up in Japan until I was 14.",
@@ -407,7 +567,11 @@
   "fr": "Je me suis entraîné très dur au basket. J'ai grandi au Japon jusqu'à 14 ans.",
   "de": "Ich habe hart Basketball trainiert. Bis 14 bin ich in Japan aufgewachsen.",
   "es": "Entrené muy duro al baloncesto. Crecí en Japón hasta los 14 años.",
-  "ar": "تدرّبت بجدّ على كرة السلة. نشأت في اليابان حتى سن الرابعة عشرة."
+  "ar": "تدرّبت بجدّ على كرة السلة. نشأت في اليابان حتى سن الرابعة عشرة.",
+  "zh": "我拼命练习篮球。14 岁之前，我一直在日本长大。",
+  "ko": "농구를 정말 열심히 했습니다. 14살까지 일본에서 자랐습니다.",
+  "it": "Mi sono allenato tantissimo a basket. Sono cresciuto in Giappone fino a 14 anni.",
+  "pt": "Treinei basquetebol com muito empenho. Cresci no Japão até aos 14 anos."
  },
  {
   "en": "By the sea",
@@ -417,7 +581,11 @@
   "fr": "Au bord de la mer",
   "de": "Am Meer",
   "es": "Frente al mar",
-  "ar": "على شاطئ البحر"
+  "ar": "على شاطئ البحر",
+  "zh": "海边",
+  "ko": "바닷가에서",
+  "it": "In riva al mare",
+  "pt": "À beira-mar"
  },
  {
   "en": "Family",
@@ -427,7 +595,11 @@
   "fr": "Famille",
   "de": "Familie",
   "es": "Familia",
-  "ar": "العائلة"
+  "ar": "العائلة",
+  "zh": "家人",
+  "ko": "가족",
+  "it": "Famiglia",
+  "pt": "Família"
  },
  {
   "en": "All of us together by the sea.",
@@ -437,7 +609,11 @@
   "fr": "Tous ensemble au bord de la mer.",
   "de": "Alle zusammen am Meer.",
   "es": "Todos juntos frente al mar.",
-  "ar": "جميعنا معًا على شاطئ البحر."
+  "ar": "جميعنا معًا على شاطئ البحر.",
+  "zh": "全家人一起在海边。",
+  "ko": "바닷가에서 온 가족이 함께.",
+  "it": "Tutti insieme in riva al mare.",
+  "pt": "Todos juntos à beira-mar."
  },
  {
   "en": "Right / now",
@@ -447,7 +623,11 @@
   "fr": "En ce / moment",
   "de": "Gerade / jetzt",
   "es": "Ahora / mismo",
-  "ar": "في هذه / اللحظة"
+  "ar": "في هذه / اللحظة",
+  "zh": "此时 / 此刻",
+  "ko": "바로 / 지금",
+  "it": "In questo / momento",
+  "pt": "Neste / momento"
  },
  {
   "en": "Updated November 2026",
@@ -457,7 +637,11 @@
   "fr": "Mis à jour : novembre 2026",
   "de": "Aktualisiert: November 2026",
   "es": "Actualizado: noviembre de 2026",
-  "ar": "آخر تحديث: نوفمبر 2026"
+  "ar": "آخر تحديث: نوفمبر 2026",
+  "zh": "2026 年 11 月更新",
+  "ko": "2026년 11월 업데이트",
+  "it": "Aggiornato: novembre 2026",
+  "pt": "Atualizado: novembro de 2026"
  },
  {
   "en": "Studying",
@@ -467,7 +651,11 @@
   "fr": "Études",
   "de": "Studium",
   "es": "Estudios",
-  "ar": "الدراسة"
+  "ar": "الدراسة",
+  "zh": "学习",
+  "ko": "공부",
+  "it": "Studio",
+  "pt": "Estudos"
  },
  {
   "en": "Certificate of International Foundation Studies (CIFS), year 1 at Westminster International University in Tashkent.",
@@ -477,7 +665,11 @@
   "fr": "Certificate of International Foundation Studies (CIFS), première année à la Westminster International University de Tachkent.",
   "de": "Certificate of International Foundation Studies (CIFS), erstes Jahr an der Westminster International University in Taschkent.",
   "es": "Certificate of International Foundation Studies (CIFS), primer año en la Westminster International University de Taskent.",
-  "ar": "شهادة الدراسات التأسيسية الدولية (CIFS)، السنة الأولى في جامعة وستمنستر الدولية في طشقند."
+  "ar": "شهادة الدراسات التأسيسية الدولية (CIFS)، السنة الأولى في جامعة وستمنستر الدولية في طشقند.",
+  "zh": "塔什干威斯敏斯特国际大学国际预科课程（CIFS）一年级。",
+  "ko": "타슈켄트 웨스트민스터 국제대학교 국제 파운데이션 과정(CIFS) 1학년.",
+  "it": "Certificate of International Foundation Studies (CIFS), primo anno alla Westminster International University di Tashkent.",
+  "pt": "Certificate of International Foundation Studies (CIFS), 1.º ano na Westminster International University, em Tashkent."
  },
  {
   "en": "Building",
@@ -487,7 +679,11 @@
   "fr": "Construire",
   "de": "Aufbauen",
   "es": "Construir",
-  "ar": "البناء"
+  "ar": "البناء",
+  "zh": "创造",
+  "ko": "만들기",
+  "it": "Costruire",
+  "pt": "Construir"
  },
  {
   "en": "I want to build something of my own. Still figuring it out, one project at a time.",
@@ -497,7 +693,11 @@
   "fr": "Je veux bâtir quelque chose à moi. Je cherche encore, un projet à la fois.",
   "de": "Ich will etwas Eigenes aufbauen. Ich finde es gerade heraus, ein Projekt nach dem anderen.",
   "es": "Quiero construir algo propio. Todavía lo estoy descubriendo, un proyecto a la vez.",
-  "ar": "أريد أن أبني شيئًا خاصًا بي. ما زلت أكتشف الطريق، مشروعًا بعد مشروع."
+  "ar": "أريد أن أبني شيئًا خاصًا بي. ما زلت أكتشف الطريق، مشروعًا بعد مشروع.",
+  "zh": "我想打造属于自己的东西。仍在探索中，一次一个项目。",
+  "ko": "나만의 무언가를 만들고 싶습니다. 아직 찾아가는 중이며, 한 번에 하나의 프로젝트씩 해 나가고 있습니다.",
+  "it": "Voglio costruire qualcosa di mio. Sto ancora capendo cosa, un progetto alla volta.",
+  "pt": "Quero construir algo meu. Ainda estou a descobrir o quê, um projeto de cada vez."
  },
  {
   "en": "Training",
@@ -507,7 +707,11 @@
   "fr": "Entraînement",
   "de": "Training",
   "es": "Entrenamiento",
-  "ar": "التدريب"
+  "ar": "التدريب",
+  "zh": "训练",
+  "ko": "트레이닝",
+  "it": "Allenamento",
+  "pt": "Treino"
  },
  {
   "en": "Building my body the same way I build everything else.",
@@ -517,7 +721,11 @@
   "fr": "Je construis mon corps comme je construis tout le reste.",
   "de": "Ich baue meinen Körper so auf wie alles andere auch.",
   "es": "Construyo mi cuerpo igual que construyo todo lo demás.",
-  "ar": "أبني جسدي بالطريقة نفسها التي أبني بها كل شيء آخر."
+  "ar": "أبني جسدي بالطريقة نفسها التي أبني بها كل شيء آخر.",
+  "zh": "像打造其他一切一样，打造自己的身体。",
+  "ko": "다른 모든 것을 만들어 가듯, 몸도 만들어 가고 있습니다.",
+  "it": "Costruisco il mio corpo come costruisco tutto il resto.",
+  "pt": "Construo o meu corpo da mesma forma que construo tudo o resto."
  },
  {
   "en": "Learning",
@@ -527,7 +735,11 @@
   "fr": "Apprendre",
   "de": "Lernen",
   "es": "Aprender",
-  "ar": "التعلّم"
+  "ar": "التعلّم",
+  "zh": "学习进修",
+  "ko": "배움",
+  "it": "Formazione",
+  "pt": "Formação"
  },
  {
   "en": "AI Literacy for Students, a certificate from WIUT Digital Academy, November 2026.",
@@ -537,7 +749,11 @@
   "fr": "AI Literacy for Students, certificat de la WIUT Digital Academy, novembre 2026.",
   "de": "AI Literacy for Students, Zertifikat der WIUT Digital Academy, November 2026.",
   "es": "AI Literacy for Students, certificado de la WIUT Digital Academy, noviembre de 2026.",
-  "ar": "AI Literacy for Students، شهادة من WIUT Digital Academy، نوفمبر 2026."
+  "ar": "AI Literacy for Students، شهادة من WIUT Digital Academy، نوفمبر 2026.",
+  "zh": "AI Literacy for Students，WIUT Digital Academy 颁发的证书，2026 年 11 月。",
+  "ko": "AI Literacy for Students, WIUT Digital Academy 수료증, 2026년 11월.",
+  "it": "AI Literacy for Students, certificato della WIUT Digital Academy, novembre 2026.",
+  "pt": "AI Literacy for Students, certificado da WIUT Digital Academy, novembro de 2026."
  },
  {
   "en": "Travelling",
@@ -547,17 +763,25 @@
   "fr": "Voyager",
   "de": "Reisen",
   "es": "Viajar",
-  "ar": "السفر"
+  "ar": "السفر",
+  "zh": "旅行",
+  "ko": "여행",
+  "it": "Viaggi",
+  "pt": "Viagens"
  },
  {
-  "en": "Seeing the world is part of my plan.",
-  "ja": "世界を見ることも、僕の計画の一部。",
-  "uz": "Dunyoni koʻrish rejamning bir qismi.",
-  "ru": "Увидеть мир входит в мои планы.",
-  "fr": "Découvrir le monde fait partie de mon plan.",
-  "de": "Die Welt zu sehen ist Teil meines Plans.",
-  "es": "Conocer el mundo es parte de mi plan.",
-  "ar": "رؤية العالم جزء من خطتي."
+  "en": "Seeing the world is always part of my plan.",
+  "ja": "世界を見ることは、いつも僕の計画の一部。",
+  "uz": "Dunyoni koʻrish har doim rejamning bir qismi.",
+  "ru": "Увидеть мир всегда входит в мои планы.",
+  "fr": "Découvrir le monde fait toujours partie de mon plan.",
+  "de": "Die Welt zu sehen ist immer Teil meines Plans.",
+  "es": "Conocer el mundo siempre es parte de mi plan.",
+  "ar": "رؤية العالم جزء من خطتي دائمًا.",
+  "zh": "看世界，始终是我计划的一部分。",
+  "ko": "세상을 보는 것은 언제나 제 계획의 일부입니다.",
+  "it": "Vedere il mondo fa sempre parte del mio piano.",
+  "pt": "Ver o mundo faz sempre parte do meu plano."
  },
  {
   "en": "What I'm / building",
@@ -567,7 +791,11 @@
   "fr": "Ce que je / construis",
   "de": "Woran ich / baue",
   "es": "Lo que estoy / construyendo",
-  "ar": "ما الذي / أبنيه"
+  "ar": "ما الذي / أبنيه",
+  "zh": "我正在 / 打造的",
+  "ko": "지금 만들고 / 있는 것",
+  "it": "Cosa sto / costruendo",
+  "pt": "O que estou / a construir"
  },
  {
   "en": "Brick by brick.",
@@ -577,7 +805,11 @@
   "fr": "Brique par brique.",
   "de": "Stein für Stein.",
   "es": "Ladrillo a ladrillo.",
-  "ar": "لبنةً لبنة."
+  "ar": "لبنةً لبنة.",
+  "zh": "一砖一瓦。",
+  "ko": "한 걸음씩.",
+  "it": "Mattone dopo mattone.",
+  "pt": "Tijolo a tijolo."
  },
  {
   "en": "01 · Live",
@@ -587,7 +819,11 @@
   "fr": "01 · En ligne",
   "de": "01 · Live",
   "es": "01 · En línea",
-  "ar": "01 · يعمل الآن"
+  "ar": "01 · يعمل الآن",
+  "zh": "01 · 已上线",
+  "ko": "01 · 운영 중",
+  "it": "01 · Online",
+  "pt": "01 · Online"
  },
  {
   "en": "Our family business has sold original Japanese products through Telegram since 2019. I designed and built its own online store, so customers across Uzbekistan can order in a few taps.",
@@ -597,7 +833,11 @@
   "fr": "Notre entreprise familiale vend des produits japonais authentiques sur Telegram depuis 2019. J'ai conçu et développé sa propre boutique en ligne, pour que les clients de tout l'Ouzbékistan puissent commander en quelques clics.",
   "de": "Unser Familienunternehmen verkauft seit 2019 originale japanische Produkte über Telegram. Ich habe einen eigenen Onlineshop dafür entworfen und gebaut, damit Kunden in ganz Usbekistan mit wenigen Klicks bestellen können.",
   "es": "Nuestro negocio familiar vende productos japoneses originales por Telegram desde 2019. Diseñé y construí su propia tienda en línea para que clientes de todo Uzbekistán puedan pedir en pocos toques.",
-  "ar": "يبيع عملنا العائلي منتجات يابانية أصلية عبر Telegram منذ عام 2019. صمّمت له متجرًا إلكترونيًا خاصًا وبنيته، ليتمكن العملاء في جميع أنحاء أوزبكستان من الطلب ببضع لمسات."
+  "ar": "يبيع عملنا العائلي منتجات يابانية أصلية عبر Telegram منذ عام 2019. صمّمت له متجرًا إلكترونيًا خاصًا وبنيته، ليتمكن العملاء في جميع أنحاء أوزبكستان من الطلب ببضع لمسات.",
+  "zh": "自 2019 年起，我们的家族企业一直通过 Telegram 销售日本正品。我设计并搭建了它的网上商店，让乌兹别克斯坦各地的顾客轻点几下就能下单。",
+  "ko": "저희 가족 사업은 2019년부터 Telegram을 통해 일본 정품을 판매해 왔습니다. 저는 그 온라인 스토어를 직접 설계하고 구축해, 우즈베키스탄 전역의 고객이 몇 번의 터치로 주문할 수 있게 했습니다.",
+  "it": "Dal 2019 la nostra azienda di famiglia vende prodotti giapponesi originali tramite Telegram. Ho progettato e realizzato il suo negozio online, così i clienti di tutto l'Uzbekistan possono ordinare con pochi tocchi.",
+  "pt": "Desde 2019, o nosso negócio familiar vende produtos japoneses originais através do Telegram. Desenhei e construí a sua própria loja online, para que clientes de todo o Usbequistão possam encomendar com poucos toques."
  },
  {
   "en": "Role",
@@ -607,7 +847,11 @@
   "fr": "Rôle",
   "de": "Rolle",
   "es": "Rol",
-  "ar": "الدور"
+  "ar": "الدور",
+  "zh": "职责",
+  "ko": "역할",
+  "it": "Ruolo",
+  "pt": "Função"
  },
  {
   "en": "Design, build and launch",
@@ -617,7 +861,11 @@
   "fr": "Conception, développement et lancement",
   "de": "Design, Entwicklung und Launch",
   "es": "Diseño, desarrollo y lanzamiento",
-  "ar": "التصميم والبناء والإطلاق"
+  "ar": "التصميم والبناء والإطلاق",
+  "zh": "设计、开发与上线",
+  "ko": "설계, 개발, 출시",
+  "it": "Progettazione, sviluppo e lancio",
+  "pt": "Design, desenvolvimento e lançamento"
  },
  {
   "en": "Status",
@@ -627,7 +875,11 @@
   "fr": "Statut",
   "de": "Status",
   "es": "Estado",
-  "ar": "الحالة"
+  "ar": "الحالة",
+  "zh": "状态",
+  "ko": "상태",
+  "it": "Stato",
+  "pt": "Estado"
  },
  {
   "en": "Live at japanuniversal.com",
@@ -637,7 +889,11 @@
   "fr": "En ligne sur japanuniversal.com",
   "de": "Live auf japanuniversal.com",
   "es": "En línea en japanuniversal.com",
-  "ar": "يعمل على japanuniversal.com"
+  "ar": "يعمل على japanuniversal.com",
+  "zh": "已上线：japanuniversal.com",
+  "ko": "운영 중: japanuniversal.com",
+  "it": "Online su japanuniversal.com",
+  "pt": "Online em japanuniversal.com"
  },
  {
   "en": "Visit site",
@@ -647,7 +903,11 @@
   "fr": "Voir le site",
   "de": "Zur Website",
   "es": "Ver el sitio",
-  "ar": "زيارة الموقع"
+  "ar": "زيارة الموقع",
+  "zh": "访问网站",
+  "ko": "사이트 보기",
+  "it": "Visiti il sito",
+  "pt": "Visitar o site"
  },
  {
   "en": "Next project",
@@ -657,7 +917,11 @@
   "fr": "Prochain projet",
   "de": "Nächstes Projekt",
   "es": "Próximo proyecto",
-  "ar": "المشروع التالي"
+  "ar": "المشروع التالي",
+  "zh": "下一个项目",
+  "ko": "다음 프로젝트",
+  "it": "Prossimo progetto",
+  "pt": "Próximo projeto"
  },
  {
   "en": "In progress",
@@ -667,7 +931,11 @@
   "fr": "En cours",
   "de": "In Arbeit",
   "es": "En curso",
-  "ar": "قيد العمل"
+  "ar": "قيد العمل",
+  "zh": "进行中",
+  "ko": "준비 중",
+  "it": "In corso",
+  "pt": "Em curso"
  },
  {
   "en": "Get in touch",
@@ -677,7 +945,11 @@
   "fr": "Me contacter",
   "de": "Schreiben Sie mir",
   "es": "Escríbame",
-  "ar": "تواصل معي"
+  "ar": "تواصل معي",
+  "zh": "联系我",
+  "ko": "연락하기",
+  "it": "Mi contatti",
+  "pt": "Contacte-me"
  },
  {
   "en": "Let's work / together.",
@@ -687,7 +959,11 @@
   "fr": "Travaillons / ensemble.",
   "de": "Arbeiten wir / zusammen.",
   "es": "Trabajemos / juntos.",
-  "ar": "لنعمل / معًا."
+  "ar": "لنعمل / معًا.",
+  "zh": "一起 / 合作吧。",
+  "ko": "함께 / 일해요.",
+  "it": "Lavoriamo / insieme.",
+  "pt": "Vamos trabalhar / juntos."
  },
  {
   "en": "Tashkent · 13:07 · GMT+5",
@@ -697,7 +973,11 @@
   "fr": "Tachkent · 13:07 · GMT+5",
   "de": "Taschkent · 13:07 · GMT+5",
   "es": "Taskent · 13:07 · GMT+5",
-  "ar": "طشقند · 13:07 · GMT+5"
+  "ar": "طشقند · 13:07 · GMT+5",
+  "zh": "塔什干 · 13:07 · GMT+5",
+  "ko": "타슈켄트 · 13:07 · GMT+5",
+  "it": "Tashkent · 13:07 · GMT+5",
+  "pt": "Tashkent · 13:07 · GMT+5"
  },
  {
   "en": "Copy",
@@ -707,7 +987,11 @@
   "fr": "Copier",
   "de": "Kopieren",
   "es": "Copiar",
-  "ar": "نسخ"
+  "ar": "نسخ",
+  "zh": "复制",
+  "ko": "복사",
+  "it": "Copia",
+  "pt": "Copiar"
  },
  {
   "en": "Copied ✓",
@@ -717,7 +1001,11 @@
   "fr": "Copié ✓",
   "de": "Kopiert ✓",
   "es": "Copiado ✓",
-  "ar": "تم النسخ ✓"
+  "ar": "تم النسخ ✓",
+  "zh": "已复制 ✓",
+  "ko": "복사됨 ✓",
+  "it": "Copiato ✓",
+  "pt": "Copiado ✓"
  },
  {
   "en": "Back to top",
@@ -727,7 +1015,11 @@
   "fr": "Haut de page",
   "de": "Nach oben",
   "es": "Volver arriba",
-  "ar": "العودة إلى الأعلى"
+  "ar": "العودة إلى الأعلى",
+  "zh": "返回顶部",
+  "ko": "맨 위로",
+  "it": "Torna su",
+  "pt": "Voltar ao topo"
  },
  {
   "en": "Back online",
@@ -737,7 +1029,11 @@
   "fr": "De retour en ligne",
   "de": "Wieder online",
   "es": "Conexión restablecida",
-  "ar": "عاد الاتصال"
+  "ar": "عاد الاتصال",
+  "zh": "已恢复联网",
+  "ko": "다시 온라인",
+  "it": "Di nuovo online",
+  "pt": "De novo online"
  },
  {
   "en": "Slow connection · photos are on the way",
@@ -747,7 +1043,11 @@
   "fr": "Connexion lente · les photos arrivent",
   "de": "Langsame Verbindung · Fotos werden geladen",
   "es": "Conexión lenta · las fotos están en camino",
-  "ar": "الاتصال بطيء · الصور في الطريق"
+  "ar": "الاتصال بطيء · الصور في الطريق",
+  "zh": "网络较慢 · 照片正在加载",
+  "ko": "연결이 느립니다 · 사진을 불러오는 중",
+  "it": "Connessione lenta · le foto stanno arrivando",
+  "pt": "Ligação lenta · as fotos estão a caminho"
  },
  {
   "en": "You're offline · showing the saved version",
@@ -757,7 +1057,11 @@
   "fr": "Hors ligne · version enregistrée affichée",
   "de": "Offline · gespeicherte Version wird angezeigt",
   "es": "Sin conexión · mostrando la versión guardada",
-  "ar": "أنت غير متصل · نعرض النسخة المحفوظة"
+  "ar": "أنت غير متصل · نعرض النسخة المحفوظة",
+  "zh": "已离线 · 正在显示保存的版本",
+  "ko": "오프라인 · 저장된 버전을 표시 중",
+  "it": "Offline · è visualizzata la versione salvata",
+  "pt": "Sem ligação · a mostrar a versão guardada"
  },
  {
   "en": "404 · Lost at sea.",
@@ -767,7 +1071,11 @@
   "fr": "404 · Perdu en mer.",
   "de": "404 · Auf See verloren.",
   "es": "404 · Perdido en el mar.",
-  "ar": "404 · ضائع في البحر."
+  "ar": "404 · ضائع في البحر.",
+  "zh": "404 · 迷失在海上。",
+  "ko": "404 · 바다에서 길을 잃었습니다.",
+  "it": "404 · Perso in mare.",
+  "pt": "404 · Perdido no mar."
  },
  {
   "en": "This page drifted past the horizon.",
@@ -777,7 +1085,11 @@
   "fr": "Cette page a dérivé au‑delà de l'horizon.",
   "de": "Diese Seite ist hinter den Horizont getrieben.",
   "es": "Esta página se fue más allá del horizonte.",
-  "ar": "انجرفت هذه الصفحة إلى ما وراء الأفق."
+  "ar": "انجرفت هذه الصفحة إلى ما وراء الأفق.",
+  "zh": "这个页面漂到了地平线之外。",
+  "ko": "이 페이지는 수평선 너머로 떠내려갔습니다.",
+  "it": "Questa pagina è andata oltre l'orizzonte.",
+  "pt": "Esta página foi levada para lá do horizonte."
  },
  {
   "en": "Back home →",
@@ -787,7 +1099,11 @@
   "fr": "Retour à l'accueil →",
   "de": "Zur Startseite →",
   "es": "Volver al inicio →",
-  "ar": "العودة إلى الرئيسية ←"
+  "ar": "العودة إلى الرئيسية ←",
+  "zh": "返回首页 →",
+  "ko": "홈으로 →",
+  "it": "Torna alla home →",
+  "pt": "Voltar ao início →"
  },
  {
   "en": "Calm · No signal.",
@@ -797,7 +1113,11 @@
   "fr": "Calme · Pas de signal.",
   "de": "Ruhe · Kein Signal.",
   "es": "Calma · Sin señal.",
-  "ar": "هدوء · لا توجد إشارة."
+  "ar": "هدوء · لا توجد إشارة.",
+  "zh": "平静 · 没有信号。",
+  "ko": "고요 · 신호 없음.",
+  "it": "Calma · Nessun segnale.",
+  "pt": "Calma · Sem sinal."
  },
  {
   "en": "You're offline. The site will come back the moment you reconnect.",
@@ -807,7 +1127,11 @@
   "fr": "Vous êtes hors ligne. Le site reviendra dès que vous serez reconnecté.",
   "de": "Sie sind offline. Die Seite ist wieder da, sobald Sie verbunden sind.",
   "es": "Está sin conexión. El sitio volverá en cuanto se reconecte.",
-  "ar": "أنت غير متصل. سيعود الموقع فور عودة الاتصال."
+  "ar": "أنت غير متصل. سيعود الموقع فور عودة الاتصال.",
+  "zh": "您已离线。重新联网后，网站会立即恢复。",
+  "ko": "오프라인 상태입니다. 다시 연결되면 사이트가 바로 돌아옵니다.",
+  "it": "È offline. Il sito tornerà non appena si riconnetterà.",
+  "pt": "Está sem ligação. O site volta assim que voltar a ligar-se."
  },
  {
   "en": "Try again →",
@@ -817,7 +1141,11 @@
   "fr": "Réessayer →",
   "de": "Erneut versuchen →",
   "es": "Reintentar →",
-  "ar": "حاول مرة أخرى ←"
+  "ar": "حاول مرة أخرى ←",
+  "zh": "重试 →",
+  "ko": "다시 시도 →",
+  "it": "Riprovi →",
+  "pt": "Tentar de novo →"
  },
  {
   "en": "Bekhzod at sunset by the sea in Japan",
@@ -827,7 +1155,11 @@
   "fr": "Bekhzod au coucher du soleil, au bord de la mer au Japon",
   "de": "Bekhzod bei Sonnenuntergang am Meer in Japan",
   "es": "Bekhzod al atardecer junto al mar en Japón",
-  "ar": "بهزود عند الغروب على شاطئ البحر في اليابان"
+  "ar": "بهزود عند الغروب على شاطئ البحر في اليابان",
+  "zh": "Bekhzod 在日本海边看日落",
+  "ko": "일본 바닷가에서 노을을 바라보는 Bekhzod",
+  "it": "Bekhzod al tramonto in riva al mare in Giappone",
+  "pt": "Bekhzod ao pôr do sol à beira-mar, no Japão"
  },
  {
   "en": "Map pin on Fukuoka, Japan",
@@ -837,7 +1169,11 @@
   "fr": "Repère sur la carte : Fukuoka, Japon",
   "de": "Kartenmarkierung: Fukuoka, Japan",
   "es": "Marcador en el mapa: Fukuoka, Japón",
-  "ar": "دبوس على الخريطة: فوكوكا، اليابان"
+  "ar": "دبوس على الخريطة: فوكوكا، اليابان",
+  "zh": "地图标记：日本福冈",
+  "ko": "지도 핀: 일본 후쿠오카",
+  "it": "Segnaposto sulla mappa: Fukuoka, Giappone",
+  "pt": "Marcador no mapa: Fukuoka, Japão"
  },
  {
   "en": "Map pin on Tashkent, Uzbekistan",
@@ -847,7 +1183,11 @@
   "fr": "Repère sur la carte : Tachkent, Ouzbékistan",
   "de": "Kartenmarkierung: Taschkent, Usbekistan",
   "es": "Marcador en el mapa: Taskent, Uzbekistán",
-  "ar": "دبوس على الخريطة: طشقند، أوزبكستان"
+  "ar": "دبوس على الخريطة: طشقند، أوزبكستان",
+  "zh": "地图标记：乌兹别克斯坦塔什干",
+  "ko": "지도 핀: 우즈베키스탄 타슈켄트",
+  "it": "Segnaposto sulla mappa: Tashkent, Uzbekistan",
+  "pt": "Marcador no mapa: Tashkent, Usbequistão"
  },
  {
   "en": "Early life photos, scroll sideways",
@@ -857,7 +1197,11 @@
   "fr": "Photos d'enfance, faites défiler sur le côté",
   "de": "Kindheitsfotos, seitlich scrollen",
   "es": "Fotos de infancia, deslice hacia el lado",
-  "ar": "صور الطفولة، مرّر جانبيًا"
+  "ar": "صور الطفولة، مرّر جانبيًا",
+  "zh": "成长照片，可左右滑动",
+  "ko": "어린 시절 사진, 옆으로 넘겨 보세요",
+  "it": "Foto dell'infanzia, scorra di lato",
+  "pt": "Fotos da infância, deslize para o lado"
  },
  {
   "en": "Bekhzod as a baby",
@@ -867,7 +1211,11 @@
   "fr": "Bekhzod bébé",
   "de": "Bekhzod als Baby",
   "es": "Bekhzod de bebé",
-  "ar": "بهزود رضيعًا"
+  "ar": "بهزود رضيعًا",
+  "zh": "婴儿时期的 Bekhzod",
+  "ko": "아기 때의 Bekhzod",
+  "it": "Bekhzod da neonato",
+  "pt": "Bekhzod em bebé"
  },
  {
   "en": "Bekhzod with his father in Fukuoka",
@@ -877,7 +1225,11 @@
   "fr": "Bekhzod avec son père à Fukuoka",
   "de": "Bekhzod mit seinem Vater in Fukuoka",
   "es": "Bekhzod con su padre en Fukuoka",
-  "ar": "بهزود مع والده في فوكوكا"
+  "ar": "بهزود مع والده في فوكوكا",
+  "zh": "Bekhzod 和父亲在福冈",
+  "ko": "후쿠오카에서 아버지와 함께한 Bekhzod",
+  "it": "Bekhzod con suo padre a Fukuoka",
+  "pt": "Bekhzod com o pai em Fukuoka"
  },
  {
   "en": "Bekhzod at Koryo Elementary School",
@@ -887,7 +1239,11 @@
   "fr": "Bekhzod à l'école primaire Kōryō",
   "de": "Bekhzod an der Kōryō Grundschule",
   "es": "Bekhzod en la primaria Kōryō",
-  "ar": "بهزود في مدرسة كوريو الابتدائية"
+  "ar": "بهزود في مدرسة كوريو الابتدائية",
+  "zh": "Bekhzod 在香陵小学",
+  "ko": "고료 초등학교의 Bekhzod",
+  "it": "Bekhzod alla scuola elementare Kōryō",
+  "pt": "Bekhzod na escola primária Kōryō"
  },
  {
   "en": "Bekhzod, in a red jacket, with classmates at elementary school in Fukuoka",
@@ -897,7 +1253,11 @@
   "fr": "Bekhzod en veste rouge avec ses camarades, à l'école primaire de Fukuoka",
   "de": "Bekhzod in roter Jacke mit Mitschülern in der Grundschule in Fukuoka",
   "es": "Bekhzod con chaqueta roja junto a sus compañeros en la primaria de Fukuoka",
-  "ar": "بهزود بسترة حمراء مع زملائه في المدرسة الابتدائية في فوكوكا"
+  "ar": "بهزود بسترة حمراء مع زملائه في المدرسة الابتدائية في فوكوكا",
+  "zh": "穿红色外套的 Bekhzod 和福冈小学的同学们",
+  "ko": "후쿠오카 초등학교에서 빨간 재킷을 입고 반 친구들과 함께한 Bekhzod",
+  "it": "Bekhzod, con una giacca rossa, insieme ai compagni della scuola elementare di Fukuoka",
+  "pt": "Bekhzod, de casaco vermelho, com colegas da escola primária em Fukuoka"
  },
  {
   "en": "Bekhzod with a karate medal",
@@ -907,7 +1267,11 @@
   "fr": "Bekhzod avec une médaille de karaté",
   "de": "Bekhzod mit einer Karatemedaille",
   "es": "Bekhzod con una medalla de kárate",
-  "ar": "بهزود مع ميدالية كاراتيه"
+  "ar": "بهزود مع ميدالية كاراتيه",
+  "zh": "手持空手道奖牌的 Bekhzod",
+  "ko": "가라테 메달을 든 Bekhzod",
+  "it": "Bekhzod con una medaglia di karate",
+  "pt": "Bekhzod com uma medalha de karaté"
  },
  {
   "en": "Bekhzod with his parents and his newborn 3rd younger brother",
@@ -917,7 +1281,11 @@
   "fr": "Bekhzod avec ses parents et son troisième petit frère, nouveau‑né",
   "de": "Bekhzod mit seinen Eltern und seinem neugeborenen dritten Bruder",
   "es": "Bekhzod con sus padres y su tercer hermano recién nacido",
-  "ar": "بهزود مع والديه وأخيه الثالث المولود حديثًا"
+  "ar": "بهزود مع والديه وأخيه الثالث المولود حديثًا",
+  "zh": "Bekhzod 和父母以及刚出生的三弟",
+  "ko": "부모님, 갓 태어난 셋째 동생과 함께한 Bekhzod",
+  "it": "Bekhzod con i genitori e il suo terzo fratello appena nato",
+  "pt": "Bekhzod com os pais e o terceiro irmão recém-nascido"
  },
  {
   "en": "Bekhzod playing basketball in the school gym",
@@ -927,7 +1295,11 @@
   "fr": "Bekhzod jouant au basket au gymnase de l'école",
   "de": "Bekhzod beim Basketball in der Schulturnhalle",
   "es": "Bekhzod jugando al baloncesto en el gimnasio del colegio",
-  "ar": "بهزود يلعب كرة السلة في صالة المدرسة الرياضية"
+  "ar": "بهزود يلعب كرة السلة في صالة المدرسة الرياضية",
+  "zh": "Bekhzod 在学校体育馆打篮球",
+  "ko": "학교 체육관에서 농구하는 Bekhzod",
+  "it": "Bekhzod che gioca a basket nella palestra della scuola",
+  "pt": "Bekhzod a jogar basquetebol no pavilhão da escola"
  },
  {
   "en": "Bekhzod's family by the sea",
@@ -937,7 +1309,11 @@
   "fr": "La famille de Bekhzod au bord de la mer",
   "de": "Bekhzods Familie am Meer",
   "es": "La familia de Bekhzod frente al mar",
-  "ar": "عائلة بهزود على شاطئ البحر"
+  "ar": "عائلة بهزود على شاطئ البحر",
+  "zh": "Bekhzod 一家在海边",
+  "ko": "바닷가의 Bekhzod 가족",
+  "it": "La famiglia di Bekhzod in riva al mare",
+  "pt": "A família de Bekhzod à beira-mar"
  },
  {
   "en": "At WIUT",
@@ -947,7 +1323,11 @@
   "fr": "À la WIUT",
   "de": "An der WIUT",
   "es": "En la WIUT",
-  "ar": "في WIUT"
+  "ar": "في WIUT",
+  "zh": "在 WIUT",
+  "ko": "WIUT에서",
+  "it": "Alla WIUT",
+  "pt": "Na WIUT"
  },
  {
   "en": "CIFS49 written in cotton on a carpet",
@@ -957,7 +1337,11 @@
   "fr": "CIFS49 écrit en coton sur un tapis",
   "de": "CIFS49 aus Watte auf einem Teppich",
   "es": "CIFS49 escrito con algodón sobre una alfombra",
-  "ar": "CIFS49 مكتوبة بالقطن على سجادة"
+  "ar": "CIFS49 مكتوبة بالقطن على سجادة",
+  "zh": "地毯上用棉花拼成的 CIFS49",
+  "ko": "카펫 위에 솜으로 쓴 CIFS49",
+  "it": "CIFS49 scritto con il cotone su un tappeto",
+  "pt": "CIFS49 escrito com algodão num tapete"
  },
  {
   "en": "At Techstars Startup Week",
@@ -967,7 +1351,11 @@
   "fr": "À la Techstars Startup Week",
   "de": "Bei der Techstars Startup Week",
   "es": "En la Techstars Startup Week",
-  "ar": "في Techstars Startup Week"
+  "ar": "في Techstars Startup Week",
+  "zh": "在 Techstars Startup Week",
+  "ko": "Techstars Startup Week에서",
+  "it": "Alla Techstars Startup Week",
+  "pt": "Na Techstars Startup Week"
  },
  {
   "en": "Laptop with code at night",
@@ -977,7 +1365,11 @@
   "fr": "Ordinateur portable avec du code, la nuit",
   "de": "Laptop mit Code bei Nacht",
   "es": "Portátil con código por la noche",
-  "ar": "حاسوب محمول عليه شيفرة برمجية ليلًا"
+  "ar": "حاسوب محمول عليه شيفرة برمجية ليلًا",
+  "zh": "深夜里显示代码的笔记本电脑",
+  "ko": "밤에 코드가 띄워진 노트북",
+  "it": "Portatile con del codice di notte",
+  "pt": "Portátil com código à noite"
  },
  {
   "en": "Training at the gym",
@@ -987,7 +1379,11 @@
   "fr": "Entraînement à la salle de sport",
   "de": "Training im Fitnessstudio",
   "es": "Entrenando en el gimnasio",
-  "ar": "التدريب في النادي الرياضي"
+  "ar": "التدريب في النادي الرياضي",
+  "zh": "在健身房训练",
+  "ko": "헬스장에서 트레이닝",
+  "it": "Allenamento in palestra",
+  "pt": "A treinar no ginásio"
  },
  {
   "en": "The running track under a rainbow",
@@ -997,7 +1393,11 @@
   "fr": "La piste d'athlétisme sous un arc‑en‑ciel",
   "de": "Die Laufbahn unter einem Regenbogen",
   "es": "La pista de atletismo bajo un arcoíris",
-  "ar": "مضمار الجري تحت قوس قزح"
+  "ar": "مضمار الجري تحت قوس قزح",
+  "zh": "彩虹下的跑道",
+  "ko": "무지개 아래의 육상 트랙",
+  "it": "La pista di atletica sotto un arcobaleno",
+  "pt": "A pista de atletismo debaixo de um arco-íris"
  },
  {
   "en": "AI Literacy for Students certificate",
@@ -1007,7 +1407,11 @@
   "fr": "Certificat AI Literacy for Students",
   "de": "Zertifikat AI Literacy for Students",
   "es": "Certificado AI Literacy for Students",
-  "ar": "شهادة AI Literacy for Students"
+  "ar": "شهادة AI Literacy for Students",
+  "zh": "AI Literacy for Students 证书",
+  "ko": "AI Literacy for Students 수료증",
+  "it": "Certificato AI Literacy for Students",
+  "pt": "Certificado AI Literacy for Students"
  },
  {
   "en": "Flying over Fukuoka",
@@ -1017,7 +1421,11 @@
   "fr": "Survol de Fukuoka",
   "de": "Flug über Fukuoka",
   "es": "Volando sobre Fukuoka",
-  "ar": "التحليق فوق فوكوكا"
+  "ar": "التحليق فوق فوكوكا",
+  "zh": "飞越福冈",
+  "ko": "후쿠오카 상공을 날며",
+  "it": "In volo sopra Fukuoka",
+  "pt": "A sobrevoar Fukuoka"
  },
  {
   "en": "Red moon over the sea, seen from the car",
@@ -1027,7 +1435,11 @@
   "fr": "Lune rouge sur la mer, vue depuis la voiture",
   "de": "Roter Mond über dem Meer, vom Auto aus gesehen",
   "es": "Luna roja sobre el mar, vista desde el coche",
-  "ar": "قمر أحمر فوق البحر، كما يبدو من السيارة"
+  "ar": "قمر أحمر فوق البحر، كما يبدو من السيارة",
+  "zh": "从车里看到的海上红月",
+  "ko": "차 안에서 본 바다 위의 붉은 달",
+  "it": "Luna rossa sul mare, vista dall'auto",
+  "pt": "Lua vermelha sobre o mar, vista do carro"
  },
  {
   "en": "Incheon Airport",
@@ -1037,7 +1449,11 @@
   "fr": "Aéroport d'Incheon",
   "de": "Flughafen Incheon",
   "es": "Aeropuerto de Incheon",
-  "ar": "مطار إنتشون"
+  "ar": "مطار إنتشون",
+  "zh": "仁川机场",
+  "ko": "인천공항",
+  "it": "Aeroporto di Incheon",
+  "pt": "Aeroporto de Incheon"
  },
  {
   "en": "Looking at the sea in Japan",
@@ -1047,7 +1463,11 @@
   "fr": "Face à la mer, au Japon",
   "de": "Blick aufs Meer in Japan",
   "es": "Mirando el mar en Japón",
-  "ar": "النظر إلى البحر في اليابان"
+  "ar": "النظر إلى البحر في اليابان",
+  "zh": "在日本眺望大海",
+  "ko": "일본에서 바다를 바라보며",
+  "it": "Guardando il mare in Giappone",
+  "pt": "A olhar para o mar, no Japão"
  },
  {
   "en": "A beach in Fukuoka",
@@ -1057,7 +1477,11 @@
   "fr": "Une plage à Fukuoka",
   "de": "Ein Strand in Fukuoka",
   "es": "Una playa en Fukuoka",
-  "ar": "شاطئ في فوكوكا"
+  "ar": "شاطئ في فوكوكا",
+  "zh": "福冈的海滩",
+  "ko": "후쿠오카의 해변",
+  "it": "Una spiaggia a Fukuoka",
+  "pt": "Uma praia em Fukuoka"
  },
  {
   "en": "Bike under a sunset sky",
@@ -1067,7 +1491,11 @@
   "fr": "Vélo sous un ciel de coucher de soleil",
   "de": "Fahrrad unter dem Abendhimmel",
   "es": "Bicicleta bajo un cielo de atardecer",
-  "ar": "دراجة تحت سماء الغروب"
+  "ar": "دراجة تحت سماء الغروب",
+  "zh": "夕阳天空下的自行车",
+  "ko": "노을 진 하늘 아래의 자전거",
+  "it": "Bicicletta sotto un cielo al tramonto",
+  "pt": "Bicicleta sob um céu de pôr do sol"
  },
  {
   "en": "Evening by the sea",
@@ -1077,7 +1505,11 @@
   "fr": "Soirée au bord de la mer",
   "de": "Abend am Meer",
   "es": "Una tarde junto al mar",
-  "ar": "مساء على شاطئ البحر"
+  "ar": "مساء على شاطئ البحر",
+  "zh": "海边的傍晚",
+  "ko": "바닷가의 저녁",
+  "it": "Sera in riva al mare",
+  "pt": "Fim de tarde à beira-mar"
  },
  {
   "en": "Filming the night sky",
@@ -1087,7 +1519,11 @@
   "fr": "Filmer le ciel de nuit",
   "de": "Den Nachthimmel filmen",
   "es": "Grabando el cielo nocturno",
-  "ar": "تصوير سماء الليل"
+  "ar": "تصوير سماء الليل",
+  "zh": "拍摄夜空",
+  "ko": "밤하늘 촬영",
+  "it": "Riprendendo il cielo notturno",
+  "pt": "A filmar o céu noturno"
  },
  {
   "en": "Japan Universal Store website on a computer and a phone",
@@ -1097,7 +1533,11 @@
   "fr": "Le site Japan Universal Store sur ordinateur et téléphone",
   "de": "Die Website von Japan Universal Store auf Computer und Handy",
   "es": "La web de Japan Universal Store en ordenador y móvil",
-  "ar": "موقع Japan Universal Store على حاسوب وهاتف"
+  "ar": "موقع Japan Universal Store على حاسوب وهاتف",
+  "zh": "电脑和手机上的 Japan Universal Store 网站",
+  "ko": "컴퓨터와 휴대폰에 띄운 Japan Universal Store 웹사이트",
+  "it": "Il sito di Japan Universal Store su computer e smartphone",
+  "pt": "O site da Japan Universal Store num computador e num telemóvel"
  },
  {
   "en": "Copy email address",
@@ -1107,7 +1547,11 @@
   "fr": "Copier l'adresse mail",
   "de": "Mailadresse kopieren",
   "es": "Copiar la dirección de correo",
-  "ar": "نسخ عنوان البريد الإلكتروني"
+  "ar": "نسخ عنوان البريد الإلكتروني",
+  "zh": "复制邮箱地址",
+  "ko": "이메일 주소 복사",
+  "it": "Copia l'indirizzo email",
+  "pt": "Copiar o endereço de e-mail"
  },
  {
   "en": "Email address copied",
@@ -1117,6 +1561,38 @@
   "fr": "Adresse copiée",
   "de": "Adresse kopiert",
   "es": "Dirección copiada",
-  "ar": "تم نسخ عنوان البريد الإلكتروني"
+  "ar": "تم نسخ عنوان البريد الإلكتروني",
+  "zh": "邮箱地址已复制",
+  "ko": "이메일 주소가 복사되었습니다",
+  "it": "Indirizzo email copiato",
+  "pt": "Endereço de e-mail copiado"
+ },
+ {
+  "en": "Main",
+  "ja": "メイン",
+  "uz": "Asosiy",
+  "ru": "Основное",
+  "fr": "Principal",
+  "de": "Hauptnavigation",
+  "es": "Principal",
+  "ar": "الرئيسية",
+  "zh": "主导航",
+  "ko": "주 메뉴",
+  "it": "Principale",
+  "pt": "Principal"
+ },
+ {
+  "en": "Visit japanuniversal.com",
+  "ja": "japanuniversal.comを開く",
+  "uz": "japanuniversal.com saytiga oʻtish",
+  "ru": "Перейти на japanuniversal.com",
+  "fr": "Visiter japanuniversal.com",
+  "de": "japanuniversal.com besuchen",
+  "es": "Visitar japanuniversal.com",
+  "ar": "زيارة japanuniversal.com",
+  "zh": "访问 japanuniversal.com",
+  "ko": "japanuniversal.com 방문하기",
+  "it": "Visiti japanuniversal.com",
+  "pt": "Visitar japanuniversal.com"
  }
 ]
