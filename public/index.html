@@ -425,6 +425,17 @@ footer a:hover{color:var(--fg)}
 /* ===== hero v4: the photo stays still and the page slides over it like a card ===== */
 .hero{position:sticky;top:0;z-index:0}
 .hero~section,.hero~main>section,.hero~footer{position:relative;z-index:1;background:var(--bg)}
+/* live globes in About: the canvas covers the original picture once the Earth is ready */
+.media .globe{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity .8s var(--ease)}
+.media.live .globe{opacity:1}
+.media{container-type:inline-size}
+.gpin{position:absolute;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none;will-change:transform}
+.gpin::after{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#2f8bff;box-shadow:0 0 0 2.5px #f3f1ec,0 2px 8px rgba(0,0,0,.5);opacity:0;transform:scale(.3);transition:opacity .35s ease,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.gpin i{position:absolute;left:calc(clamp(40px,17cqw,92px)/-2);bottom:calc(8px + clamp(4px,1.4cqw,9px));width:clamp(40px,17cqw,92px);height:clamp(40px,17cqw,92px);border-radius:50%;background:#222 center/cover no-repeat;border:clamp(2px,.6cqw,4px) solid #f3f1ec;box-shadow:0 10px 26px -8px rgba(0,0,0,.65);opacity:0;transform:translate3d(0,10px,0) scale(.6);transform-origin:50% 115%;transition:opacity .45s ease .08s,transform .6s cubic-bezier(.2,1.25,.4,1) .08s}
+.gpin i::after{content:"";position:absolute;left:50%;top:100%;margin-left:calc(clamp(4px,1.4cqw,9px)*-1);border:clamp(4px,1.4cqw,9px) solid transparent;border-top-color:#f3f1ec;border-bottom:0}
+.gpin.on::after{opacity:1;transform:none}
+.gpin.on i{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.gpin::after,.gpin i,.media .globe{transition:none}}
 /* after the sunset: from the warm afterglow under the hero to night blue at the footer, one step per section.
    Each section also sets --bg, so fades and buttons inside it match its own shade. */
 #about{--bg:#0d0b0a}
@@ -492,7 +503,6 @@ footer a:hover{color:var(--fg)}
    horizon first, until only the real photo is left. The canvas is drawn at half resolution: soft light needs few pixels. */
 #dawn{position:absolute;inset:0;width:100%;height:100%;display:none}
 html.sky #dawn{display:block}
-html.sky-quick #loader .hz{animation-duration:.35s}
 html.sky #loader .lh{display:none}
 html.sky #loader{background:transparent}
 html.sky #loader.done .hz{opacity:0;transition:opacity .9s ease}
@@ -606,9 +616,7 @@ if(d.classList.contains('deep')||matchMedia('(prefers-reduced-motion: reduce)').
 var g=cv.getContext('2d',{alpha:true});if(!g)return;
 d.classList.add('sky');
 var K=.5,W,H,hy,sx,sy,t0=performance.now(),rs=-1,opened=false,done=false;
-// seen in the last 24 hours: the same sunset, told in about a second
-var Q=false;try{var v=+localStorage.getItem('tb_seen');Q=!!v&&Date.now()-v<864e5;localStorage.setItem('tb_seen',String(Date.now()));}catch(e){}
-var A=Q?{b0:0,b1:300,r0:140,rx:800,dur:720}:{b0:150,b1:750,r0:700,rx:1600,dur:1500};if(Q)d.classList.add('sky-quick');
+var A={b0:150,b1:750,r0:700,rx:1600,dur:1500},hz=document.getElementById('hz');
 function size(){var cs=getComputedStyle(d);W=innerWidth;H=innerHeight;hy=parseFloat(cs.getPropertyValue('--hy'))||H*.6;
   sx=parseFloat(cs.getPropertyValue('--sx'))||W*.92;sy=parseFloat(cs.getPropertyValue('--sy'))||hy-H*.06;
   var w=Math.round(Math.min(W*K,560)),h=Math.round(H*w/W);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
@@ -620,7 +628,7 @@ function out(x){x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)}
 function photoReady(){var m=document.querySelector('.hero .kb .mid');return !!(m&&m.complete&&m.naturalWidth)}
 function frame(now){if(done)return;var t=now-t0,s=cv.width/W;
   // the reveal starts at 0.7 s, or waits for the photo (at most until 1.6 s) so the light never uncovers an empty frame
-  if(rs<0&&t>A.r0&&(photoReady()||t>A.rx))rs=t;
+  if(rs<0&&t>A.r0&&(photoReady()||t>A.rx)){rs=t;if(hz){hz.style.transition='opacity .55s ease';hz.style.opacity='0';}}
   var p=rs<0?0:ease((t-rs)/A.dur);
   var I=out((t-A.b0)/A.b1);if(rs<0&&t>A.r0+200)I*=.92+.08*Math.sin((t-A.r0-200)/420); // breathes gently while waiting
   I*=1-out(p*1.6)*.92;
@@ -649,7 +657,7 @@ function frame(now){if(done)return;var t=now-t0,s=cv.width/W;
     blob(ux,hy,U*.7,U*.09,[[0,'rgba('+WARM+','+(.12*I)+')'],[1,'rgba('+WARM+',0)']]);g.restore();}
   // the page wakes once the light has reached it (name and words rise as before)
   if(!opened&&p>.32){opened=true;if(window.__skyOpen)window.__skyOpen();else window.__skyOpened=1;}
-  if(p>=1){cv.style.transition='opacity '+(Q?'.3s':'.45s')+' ease';cv.style.opacity='0';done=true;return;}
+  if(p>=1){cv.style.transition='opacity .45s ease';cv.style.opacity='0';done=true;return;}
   requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 // safety net: whatever happens, the page opens
@@ -1215,5 +1223,93 @@ kick();
 }
 </script>
 <!-- Cloudflare Web Analytics: privacy-friendly visitor counts, no cookies --><script>addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "a356fd92b1814708aa1839c79d531f68"}');document.body.appendChild(s);},{timeout:2500});});</script>
+<script>
+// Two live globes in About: real satellite imagery (NASA Blue Marble), drawn by the graphics card.
+// As each card scrolls into view its Earth turns to the city and the photo pin rises on it.
+// Drawn only while it moves; if WebGL is missing the original pictures stay.
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.media img[data-src*="globe-"],.media img[src*="globe-"]')).map(function(img){return img.parentElement;}).filter(function(c,i,a){return a.indexOf(c)===i;});
+if(cards.length!==2||!window.IntersectionObserver)return;
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var CITY=[{lat:33.59,lon:130.40,pin:'img/pin-fukuoka.webp'},{lat:41.31,lon:69.28,pin:'img/pin-tashkent.webp'}];
+var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+var FS=[
+'precision highp float;uniform sampler2D T;uniform vec2 S;uniform vec3 C;uniform mat3 M;uniform vec3 L;uniform float F;',
+'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+'void main(){vec2 p=vec2(gl_FragCoord.x,S.y-gl_FragCoord.y);vec2 q=(p-C.xy)/C.z;q.y=-q.y;float r=length(q);',
+// space: a few faint stars, as in a real photograph from orbit
+' vec2 cl=p/(4.*F),g=floor(cl);float st=step(.9965,h(g))*h(g+7.)*.6*smoothstep(.22,.08,length(fract(cl)-.5));vec3 col=vec3(.012,.014,.022)+vec3(st);',
+' float px=1.5/C.z;',
+' if(r<1.+px){vec2 qq=q*min(1.,(1.-px*.5)/max(r,1e-4));float z=sqrt(max(0.,1.-dot(qq,qq)));vec3 n=vec3(qq,z);vec3 w=M*n;',
+'  float lat=asin(clamp(w.y,-1.,1.)),lon=atan(w.x,w.z);vec3 t=texture2D(T,vec2(lon/6.2831853+.5,.5-lat/3.1415927)).rgb;t=pow(t,vec3(2.2));',
+'  float d=dot(n,L),day=smoothstep(-.18,.32,d),dif=max(d,0.);',
+'  float sea=smoothstep(.015,.09,t.b-max(t.r,t.g)*.85);vec3 hv=normalize(L+vec3(0.,0.,1.));float sp=pow(max(dot(n,hv),0.),140.)*sea*day;',
+'  vec3 c=t*(.035+1.25*dif)*mix(.18,1.,day)+sp*vec3(1.,.93,.8)*.07;',
+// thin atmosphere: blue at the rim, brightest where the sun is
+'  float fr=pow(1.-z,2.6);c=mix(c,vec3(.32,.55,1.)*(.12+.9*max(d+.25,0.)),fr*.65);',
+'  c=pow(c,vec3(1./2.2));float e=smoothstep(1.+px,1.-px,r);col=mix(col,c,e);}',
+// glow of the atmosphere just beyond the edge
+' float o=max(r-1.,0.)*C.z;float halo=exp(-o/(C.z*.022))*step(1.,r)*.55*smoothstep(-.6,.6,dot(normalize(vec3(q,0.)),L)+.3);col+=vec3(.3,.52,1.)*halo;',
+' gl_FragColor=vec4(col,1.);}'].join('\n');
+var texURL=(Math.max(innerWidth,innerHeight)*(window.devicePixelRatio||1)>1600)?'img/earth-4096.webp':'img/earth-2048.webp';
+var tex=null,texReady=false,G=[];
+function mk(card,i){
+  var cv=document.createElement('canvas');cv.className='globe';cv.setAttribute('aria-hidden','true');
+  var gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true})||cv.getContext('experimental-webgl');if(!gl)return null;
+  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  var pin=document.createElement('span');pin.className='gpin';pin.setAttribute('aria-hidden','true');pin.innerHTML='<i style="background-image:url('+CITY[i].pin+')"></i>';
+  card.appendChild(cv);card.appendChild(pin);
+  return {card:card,cv:cv,gl:gl,pr:pr,pin:pin,city:CITY[i],u:{S:gl.getUniformLocation(pr,'S'),C:gl.getUniformLocation(pr,'C'),M:gl.getUniformLocation(pr,'M'),L:gl.getUniformLocation(pr,'L'),F:gl.getUniformLocation(pr,'F'),T:gl.getUniformLocation(pr,'T')},last:-1,w:0,h:0};
+}
+function upload(o,img){var gl=o.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(o.u.T,0);}
+function ease(x){return x<0?0:x>1?1:1-Math.pow(1-x,3);}
+var D=Math.PI/180;
+function draw(o,force){
+  var r=o.card.getBoundingClientRect(),vh=innerHeight;if(r.bottom<-50||r.top>vh+50)return;
+  // how far the card has come into view: 0 just below the screen, 1 once well inside it
+  var k=RM?1:Math.min(1,Math.max(0,(vh-r.top)/(vh*.75)));k=Math.round(k*1000)/1000;
+  var dpr=Math.min(window.devicePixelRatio||1,1.5),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
+  if(W!==o.w||H!==o.h){o.cv.width=W;o.cv.height=H;o.w=W;o.h=H;force=true;}
+  if(!force&&k===o.last)return;o.last=k;
+  var e=ease(k),gl=o.gl;
+  // the city sits a little above centre, like the original pictures; the globe is larger than the card
+  var R=W*.82,cx=W*.5,cy=H*.4+R*.55,s=(cy-H*.4)/R;
+  var lon=o.city.lon+(1-e)*-62,lat=o.city.lat-Math.asin(s)/D+(1-e)*8;
+  var l0=lon*D,p0=lat*D,cl=Math.cos(l0),sl=Math.sin(l0),cp=Math.cos(p0),sp=Math.sin(p0);
+  // view (x right, y up, z towards the viewer) to world (lon/lat on the texture)
+  var M=[cl,0,-sl, -sp*sl,cp,-sp*cl, cp*sl,sp,cp*cl];
+  gl.viewport(0,0,W,H);gl.uniform2f(o.u.S,W,H);gl.uniform3f(o.u.C,cx,cy,R);gl.uniformMatrix3fv(o.u.M,false,M);
+  var Lx=-.32,Ly=.42,Lz=.85,ln=Math.hypot(Lx,Ly,Lz);gl.uniform3f(o.u.L,Lx/ln,Ly/ln,Lz/ln);gl.uniform1f(o.u.F,dpr);
+  gl.drawArrays(gl.TRIANGLES,0,3);gl.flush();
+  // the pin stands on the city's real position on the sphere
+  var c=o.city,cl2=Math.cos(c.lat*D),wx=cl2*Math.sin(c.lon*D),wy=Math.sin(c.lat*D),wz=cl2*Math.cos(c.lon*D);
+  var vx=M[0]*wx+M[1]*wy+M[2]*wz,vy=M[3]*wx+M[4]*wy+M[5]*wz,vz=M[6]*wx+M[7]*wy+M[8]*wz;
+  o.pin.style.transform='translate3d('+((cx+vx*R)/dpr).toFixed(1)+'px,'+((cy-vy*R)/dpr).toFixed(1)+'px,0)';
+  o.pin.classList.toggle('on',e>.86&&vz>0);
+}
+var active=new Set(),raf=0;
+function tick(){raf=0;active.forEach(function(o){draw(o,false);});}
+function kick(){if(!raf)raf=requestAnimationFrame(tick);}
+function start(){
+  try{G=cards.map(mk);}catch(err){G=[];}
+  if(G.length!==2||!G[0]||!G[1]){G.forEach(function(o){if(o){o.cv.remove();o.pin.remove();}});return;}
+  var img=new Image();img.decoding='async';img.onload=function(){
+    try{G.forEach(function(o){upload(o,img);draw(o,true);o.card.classList.add('live');});}catch(err){G.forEach(function(o){o.cv.remove();o.pin.remove();});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){var o=G.filter(function(x){return x.card===en.target;})[0];if(en.isIntersecting){active.add(o);draw(o,true);}else active.delete(o);});});
+    G.forEach(function(o){io.observe(o.card);});
+    addEventListener('scroll',kick,{passive:true});addEventListener('resize',function(){G.forEach(function(o){draw(o,true);});});
+  };img.src=texURL;
+}
+// start shortly before About comes into view
+var pre=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){pre.disconnect();start();}},{rootMargin:'900px 0px'});
+cards.forEach(function(c){pre.observe(c);});
+})();
+</script>
 </body>
 </html>
