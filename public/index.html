@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://turgunboev.com/img/og-2026.jpg">
 <script>document.documentElement.classList.add('js');setTimeout(function(){var b=document.body;if(b&&b.classList.contains('loading')){b.classList.remove('loading');b.classList.add('ready');var l=document.getElementById('loader');if(l)l.classList.add('done');document.querySelectorAll('.rv,.clip,.sr').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.media img,.hero .bg img').forEach(function(i){i.classList.add('ok')})}},8000)</script>
-<noscript><style>.wr .w{opacity:1}.ph-btn{opacity:1!important;transform:none!important}.ph-btn .media{transform:none!important}#loader{display:none}body.loading{overflow:auto}.rv,.media img,.hero .bg img,.hero .meta{opacity:1!important;transform:none!important}.clip{clip-path:none!important}.line>span,.ln>span{transform:none!important}</style></noscript>
+<noscript><style>.wr .w{opacity:1}.ph-btn{opacity:1!important;transform:none!important}.ph-btn .media{transform:none!important}#loader{display:none}body.loading{overflow:auto}.rv,.media img,.hero .bg img,.hero .meta{opacity:1!important;transform:none!important}.clip{clip-path:none!important}.line>span,.ln>span{transform:none!important;opacity:1!important}</style></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070707'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='28' fill='%23F3F1EC'%3EB.T.%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#070707">
 <meta name="color-scheme" content="dark">
@@ -353,6 +353,24 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .stats b i{font-style:normal;display:inline-block;text-align:center}.stats b .dg{width:.54em}.stats b .dt{width:.24em}
 .stats span{display:block;margin-top:10px;font-size:13px;color:var(--mut);line-height:1.5}
 
+/* About globes: the original pictures, alive. As each card scrolls in, the view eases out from the city
+   to the whole globe with a slight turn; then it breathes slowly, and the city's dot keeps a soft pulse. */
+.globes{overflow:hidden}
+.gl .media{overflow:hidden;contain:paint;isolation:isolate}
+.gl .media .gw,.gl .media .gi{position:absolute;inset:0;transform-origin:50% var(--gy,46%)}
+.gl .media .gw{will-change:transform}
+.gl .media .gi{animation:gbreath 16s ease-in-out infinite alternate}
+@keyframes gbreath{from{transform:scale(1.012) rotate(-.45deg)}to{transform:scale(1.045) rotate(.45deg)}}
+.gpulse{position:absolute;left:var(--gx,50%);top:var(--gy,46%);width:0;height:0;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.gl .media.here .gpulse{opacity:1}
+.gpulse::before,.gpulse::after{content:"";position:absolute;left:-1.1cqw;top:-1.1cqw;width:2.2cqw;height:2.2cqw;border-radius:50%;border:max(1px,.32cqw) solid rgba(80,160,255,.95);box-shadow:0 0 1.2cqw rgba(60,140,255,.55);animation:gping 2.6s cubic-bezier(.2,.6,.35,1) infinite}
+.gpulse::after{animation-delay:1.3s}
+@keyframes gping{0%{transform:scale(1);opacity:.95}80%,100%{transform:scale(4.6);opacity:0}}
+/* one soft sweep of sunlight across the globe when it arrives */
+.gl .media .gsheen{position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,244,225,.16) 48%,rgba(255,255,255,.07) 52%,transparent 62%);transform:translate3d(-70%,0,0);opacity:0;mix-blend-mode:screen}
+.gl .media.here .gsheen{animation:gsweep 2.2s cubic-bezier(.45,.05,.25,1) .15s 1 both}
+@keyframes gsweep{0%{transform:translate3d(-70%,0,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate3d(70%,0,0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gl .media .gi,.gpulse::before,.gpulse::after,.gl .media.here .gsheen{animation:none}.gl .media .gw{transform:none!important}.gpulse::after{display:none}}
 /* globes */
 .globes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
 .gl .media{aspect-ratio:4/5;border-radius:2px}
@@ -425,17 +443,7 @@ footer a:hover{color:var(--fg)}
 /* ===== hero v4: the photo stays still and the page slides over it like a card ===== */
 .hero{position:sticky;top:0;z-index:0}
 .hero~section,.hero~main>section,.hero~footer{position:relative;z-index:1;background:var(--bg)}
-/* live globes in About: the canvas covers the original picture once the Earth is ready */
-.media .globe{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity .8s var(--ease)}
-.media.live .globe{opacity:1}
-.media{container-type:inline-size}
-.gpin{position:absolute;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none;will-change:transform}
-.gpin::after{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#2f8bff;box-shadow:0 0 0 2.5px #f3f1ec,0 2px 8px rgba(0,0,0,.5);opacity:0;transform:scale(.3);transition:opacity .35s ease,transform .5s cubic-bezier(.2,1.4,.4,1)}
-.gpin i{position:absolute;left:calc(clamp(40px,17cqw,92px)/-2);bottom:calc(8px + clamp(4px,1.4cqw,9px));width:clamp(40px,17cqw,92px);height:clamp(40px,17cqw,92px);border-radius:50%;background:#222 center/cover no-repeat;border:clamp(2px,.6cqw,4px) solid #f3f1ec;box-shadow:0 10px 26px -8px rgba(0,0,0,.65);opacity:0;transform:translate3d(0,10px,0) scale(.6);transform-origin:50% 115%;transition:opacity .45s ease .08s,transform .6s cubic-bezier(.2,1.25,.4,1) .08s}
-.gpin i::after{content:"";position:absolute;left:50%;top:100%;margin-left:calc(clamp(4px,1.4cqw,9px)*-1);border:clamp(4px,1.4cqw,9px) solid transparent;border-top-color:#f3f1ec;border-bottom:0}
-.gpin.on::after{opacity:1;transform:none}
-.gpin.on i{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.gpin::after,.gpin i,.media .globe{transition:none}}
+
 /* after the sunset: from the warm afterglow under the hero to night blue at the footer, one step per section.
    Each section also sets --bg, so fades and buttons inside it match its own shade. */
 #about{--bg:#0d0b0a}
@@ -583,6 +591,17 @@ html[dir=rtl] .stats b,html[dir=rtl] .btn.fill,html[dir=rtl] .next-n{direction:l
 html[dir=rtl] footer span:has(#yr){direction:ltr;unicode-bidi:isolate}
 .strip:focus{outline:none}.strip:focus-visible{outline:1px solid rgba(243,241,236,.5);outline-offset:8px}
 
+
+/* phones and tablets: text arrives quickly and is never left dim or half cut */
+@media (hover:none),(pointer:coarse){
+  .wr .w{opacity:1!important;transition:none}
+  .rv{transform:translate3d(0,14px,0);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+  .ln{overflow:visible}
+  .ln>span{transform:translate3d(0,16px,0);opacity:0;transition:opacity .5s ease,transform .65s var(--ease)}
+  .sr.in .ln>span{transform:none;opacity:1}
+  .clip{transform:translate3d(0,14px,0);transition:opacity .55s var(--ease),transform .65s var(--ease)}
+  .rv.in,.clip.in{transform:none}
+}
 </style>
 </head>
 <body class="loading">
@@ -954,10 +973,10 @@ if(document.documentElement.classList.contains('sky')){window.__skyOpen=openIntr
 else setTimeout(openIntro,(RMQ||window.__deep)?120:850);
 heroReady.then(()=>{});
 let SVH=innerHeight,SVW=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth!==SVW||Math.abs(innerHeight-SVH)>160){SVW=innerWidth;SVH=innerHeight;}});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:matchMedia('(hover:hover) and (pointer:fine)').matches?'0px 0px -6% 0px':'0px 0px 18% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // clip-path hides the box from IntersectionObserver, so watch its parent instead
-const ioc=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(':scope > .clip').forEach(c=>c.classList.add('in'));ioc.unobserve(e.target);}}),{threshold:.1});
+const ioc=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(':scope > .clip').forEach(c=>c.classList.add('in'));ioc.unobserve(e.target);}}),matchMedia('(hover:hover) and (pointer:fine)').matches?{threshold:.1}:{threshold:0,rootMargin:'0px 0px 18% 0px'});
 document.querySelectorAll('.clip').forEach(el=>ioc.observe(el.parentElement));
 // safety net: a fast flick or a jump from the menu can skip past a block between two frames,
 // so once scrolling settles, anything already passed or on screen is shown and its photos start loading
@@ -1130,10 +1149,10 @@ const wr=document.querySelector('.wr');let wrWords=[];
 if(wr){const txt=wr.textContent.trim();wr.textContent='';txt.split(/\s+/).forEach((w,i,arr)=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w;wr.appendChild(sp);if(i<arr.length-1)wr.appendChild(document.createTextNode(' '));});wrWords=[...wr.querySelectorAll('.w')];}
 let wrQ=false;
 let wrVH=innerHeight,wrW=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth!==wrW){wrW=innerWidth;wrVH=innerHeight;}});
-let wrN=-1;function wrFx(y){if(!wr)return;const vh=wrVH,top=M.wrTop-y;
+let wrN=-1;function wrFx(y){if(!wr||RM||!FINE)return;const vh=wrVH,top=M.wrTop-y;
   const p=Math.min(1,Math.max(0,(vh*0.95-top)/(vh*0.32)));const n=Math.round(p*wrWords.length);
   if(n===wrN)return;wrN=n;wrWords.forEach((w,i)=>w.classList.toggle('on',i<n));}
-if(RM){wrWords.forEach(w=>w.classList.add('on'));}
+if(RM||!FINE){wrWords.forEach(w=>w.classList.add('on'));}
 // live Tashkent clock
 const clk=document.getElementById('clock');
 function clockTick(){try{const t=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tashkent',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());clk.textContent=tr('city','Tashkent')+' · '+t+' · GMT+5';}catch(_){clk.textContent=tr('city','Tashkent')+' · GMT+5';}}
@@ -1225,121 +1244,50 @@ kick();
 }
 </script>
 <!-- Cloudflare Web Analytics: privacy-friendly visitor counts, no cookies --><script>addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "a356fd92b1814708aa1839c79d531f68"}');document.body.appendChild(s);},{timeout:2500});});</script>
+
 <script>
-// Two live globes in About: real satellite imagery (NASA Blue Marble land and clouds), drawn by the graphics card.
-// As each card scrolls into view its Earth turns to the city and the photo pin rises on it; clouds drift slowly.
-// Runs only while visible; if WebGL is missing the original pictures stay.
+// About globes: the original pictures with gentle life (see the globe styles)
 (function(){
-var cards=[].slice.call(document.querySelectorAll('.media img[data-src*="globe-"],.media img[src*="globe-"]')).map(function(img){return img.parentElement;}).filter(function(c,i,a){return a.indexOf(c)===i;});
-if(cards.length!==2||!window.IntersectionObserver)return;
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var CITY=[{lat:33.59,lon:130.40,pin:'img/pin-fukuoka.webp'},{lat:41.31,lon:69.28,pin:'img/pin-tashkent.webp'}];
-var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-function fs(der){return [
-der?'#extension GL_OES_standard_derivatives : enable':'',
-'precision highp float;uniform sampler2D T,K;uniform vec2 S;uniform vec3 C;uniform mat3 M;uniform vec3 L;uniform float F,Q,W;',
-'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
-// longitude to texture x without a seam where the map wraps round
-'vec2 uv(vec3 w,float off){float lat=asin(clamp(w.y,-1.,1.));float u=atan(w.x,w.z)/6.2831853+.5+off;'+(der?'float u2=fract(u+.5)-.5;u=fwidth(u)>fwidth(u2)+1e-4?u2:u;':'u=fract(u);')+'return vec2(u,.5-lat/3.1415927);}',
-'void main(){vec2 p=vec2(gl_FragCoord.x,S.y-gl_FragCoord.y);vec2 q=(p-C.xy)/C.z;q.y=-q.y;float r=length(q),px=1./C.z;',
-' vec2 cl=p/(4.*F),g=floor(cl);float st=step(.9968,h(g))*h(g+7.)*.55*smoothstep(.22,.06,length(fract(cl)-.5));vec3 col=vec3(.010,.012,.020)+vec3(st);',
-' vec3 Ln=normalize(L);',
-' if(r<1.+px){vec2 qq=q*min(1.,(1.-px*.5)/max(r,1e-4));float z=sqrt(max(0.,1.-dot(qq,qq)));vec3 n=vec3(qq,z);vec3 w=M*n;',
-'  vec3 t=texture2D(T,uv(w,0.)).rgb;t=pow(t,vec3(2.2));t=max(mix(vec3(dot(t,vec3(.3,.59,.11))),t,1.15),0.);',
-'  float d=dot(n,Ln),day=smoothstep(-.12,.28,d),dif=max(d,0.);',
-'  vec2 cu=uv(w,Q);float cd=texture2D(K,cu).r;cd=pow(clamp((cd-.05)/.95,0.,1.),1.15)*.8*W;',
-'  float sh=texture2D(K,cu+vec2(.0025,-.002)).r*W;',
-'  float sea=smoothstep(.015,.09,t.b-max(t.r,t.g)*.85);t+=sea*vec3(.003,.014,.045);vec3 hv=normalize(Ln+vec3(0.,0.,1.));float sp=pow(max(dot(n,hv),0.),90.)*sea*day*(1.-cd);',
-'  vec3 c=t*(1.-.3*sh*W)*(.04+1.35*dif)*mix(.12,1.,day)+sp*vec3(1.,.95,.86)*.12;',
-'  c=mix(c,vec3(1.,.99,.97)*(.03+1.*dif)*mix(.1,1.,day),cd);',
-// thin atmosphere: a narrow blue rim, brighter on the sunlit side
-'  float rim=pow(1.-z,5.);c=mix(c,vec3(.34,.58,1.)*(.08+1.*max(d+.2,0.)),rim*.8);',
-'  c=pow(c,vec3(1./2.2));float e=clamp((1.-r)/px+.5,0.,1.);col=mix(col,c,e);}',
-// a sharp, thin glow just beyond the edge
-' float o=max(r-1.,0.);float lit=smoothstep(-.5,.7,dot(normalize(vec3(q,0.)),Ln)+.25);float halo=(exp(-o/.006)*.55+exp(-o/.03)*.16)*lit*step(1.-px*.5,r);col+=vec3(.34,.58,1.)*halo;',
-' gl_FragColor=vec4(col,1.);}'].join('\n');}
-var big=Math.max(innerWidth,innerHeight)*(window.devicePixelRatio||1)>1600;
-var texURL=big?'img/earth-4096.webp':'img/earth-2048.webp',cloudURL=big?'img/clouds-4096.webp':'img/clouds-2048.webp';
-var G=[],t0=performance.now(),cloudsOn=0;
-function mk(card,i){
-  var cv=document.createElement('canvas');cv.className='globe';cv.setAttribute('aria-hidden','true');
-  var gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true})||cv.getContext('experimental-webgl');if(!gl)return null;
-  var der=!!gl.getExtension('OES_standard_derivatives');
-  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
-  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs(der)));gl.linkProgram(pr);
-  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');gl.useProgram(pr);
-  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  var a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-  var U={};['S','C','M','L','F','T','K','Q','W'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
-  gl.uniform1i(U.T,0);gl.uniform1i(U.K,1);
-  // until the clouds arrive, a single black pixel stands in for them
-  gl.activeTexture(gl.TEXTURE1);var kt=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,kt);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,1,1,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,new Uint8Array([0]));
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
-  var pin=document.createElement('span');pin.className='gpin';pin.setAttribute('aria-hidden','true');pin.innerHTML='<i style="background-image:url('+CITY[i].pin+')"></i>';
-  card.appendChild(cv);card.appendChild(pin);
-  return {card:card,cv:cv,gl:gl,der:der,pin:pin,city:CITY[i],u:U,last:'',w:0,h:0};
-}
-function upload(o,img,unit,fmt){var gl=o.gl,t=gl.createTexture();gl.activeTexture(unit?gl.TEXTURE1:gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,fmt,fmt,gl.UNSIGNED_BYTE,img);
-  var mip=o.der;if(mip)gl.generateMipmap(gl.TEXTURE_2D);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,mip?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  var af=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
-  if(af&&mip)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));}
-function ease(x){return x<0?0:x>1?1:1-Math.pow(1-x,3);}
-var D=Math.PI/180;
-function draw(o,force,now){
-  var r=o.card.getBoundingClientRect(),vh=innerHeight;if(r.bottom<-50||r.top>vh+50)return;
-  // how far the card has come into view: 0 just below the screen, 1 once well inside it
-  var k=RM?1:Math.min(1,Math.max(0,(vh-r.top)/(vh*.75)));k=Math.round(k*1000)/1000;
-  var dpr=Math.min(window.devicePixelRatio||1,slow?1.25:2),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
-  if(W!==o.w||H!==o.h){o.cv.width=W;o.cv.height=H;o.w=W;o.h=H;force=true;}
-  // slow life: the clouds drift and the planet sways a few degrees, about one breath every 26 s
-  var ts=RM?0:((slow?slowAt:now)-t0)/1000,sway=Math.sin(ts*.24)*2.2,drift=ts*.0009;
-  var key=k+'|'+(RM||slow?0:Math.round(ts*30));if(!force&&key===o.last)return;o.last=key;
-  var e=ease(k),gl=o.gl;
-  // the city sits a little above centre, like the original pictures; the globe is larger than the card
-  var R=W*.82,cx=W*.5,cy=H*.4+R*.55,s=(cy-H*.4)/R;
-  var lon=o.city.lon+(1-e)*-62+sway*e,lat=o.city.lat-Math.asin(s)/D+(1-e)*8;
-  var l0=lon*D,p0=lat*D,cl=Math.cos(l0),sl=Math.sin(l0),cp=Math.cos(p0),sp=Math.sin(p0);
-  // view (x right, y up, z towards the viewer) to world (lon/lat on the texture)
-  var M=[cl,0,-sl, -sp*sl,cp,-sp*cl, cp*sl,sp,cp*cl];
-  gl.viewport(0,0,W,H);gl.uniform2f(o.u.S,W,H);gl.uniform3f(o.u.C,cx,cy,R);gl.uniformMatrix3fv(o.u.M,false,M);
-  gl.uniform3f(o.u.L,-.26,.36,.9);gl.uniform1f(o.u.F,dpr);gl.uniform1f(o.u.Q,-(drift%1));gl.uniform1f(o.u.W,cloudsOn);
-  gl.drawArrays(gl.TRIANGLES,0,3);gl.flush();
-  // the pin stands on the city's real position on the sphere
-  var c=o.city,cl2=Math.cos(c.lat*D),wx=cl2*Math.sin(c.lon*D),wy=Math.sin(c.lat*D),wz=cl2*Math.cos(c.lon*D);
-  var vx=M[0]*wx+M[1]*wy+M[2]*wz,vy=M[3]*wx+M[4]*wy+M[5]*wz,vz=M[6]*wx+M[7]*wy+M[8]*wz;
-  o.pin.style.transform='translate3d('+((cx+vx*R)/dpr).toFixed(1)+'px,'+((cy-vy*R)/dpr).toFixed(1)+'px,0)';
-  o.pin.classList.toggle('on',e>.86&&vz>0);
-}
-var active=new Set(),raf=0,lastT=0,slow=false,slowAt=0,gaps=[];
-function tick(now){raf=0;
-  // about 30 frames a second is plenty for drifting clouds, and kinder to batteries
-  if(now-lastT>=31||lastT===0){
-    // a device that cannot keep up gets a lighter globe: fewer pixels and no idle motion, so scrolling stays smooth
-    if(lastT&&!slow&&now-lastT<1000){gaps.push(now-lastT);if(gaps.length>=24){var g=gaps.slice().sort(function(a,b){return a-b;});if(g[12]>58){slow=true;slowAt=now;active.forEach(function(o){o.w=0;draw(o,true,now);});}gaps=[];}}
-    lastT=now;active.forEach(function(o){draw(o,false,now);});}
-  if(active.size&&!RM&&!slow&&!document.hidden)raf=requestAnimationFrame(tick);else lastT=0;}
-function kick(){if(!raf&&active.size){if(slow)raf=requestAnimationFrame(function(n){raf=0;active.forEach(function(o){draw(o,false,n);});});else raf=requestAnimationFrame(tick);}}
-function start(){
-  try{G=cards.map(mk);}catch(err){G=[];}
-  if(G.length!==2||!G[0]||!G[1]){G.forEach(function(o){if(o){o.cv.remove();o.pin.remove();}});return;}
-  var img=new Image();img.decoding='async';img.onload=function(){
-    try{G.forEach(function(o){upload(o,img,0,o.gl.RGB);draw(o,true,performance.now());o.card.classList.add('live');});}catch(err){G.forEach(function(o){o.cv.remove();o.pin.remove();});return;}
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){var o=G.filter(function(x){return x.card===en.target;})[0];if(en.isIntersecting){active.add(o);draw(o,true,performance.now());kick();}else active.delete(o);});});
-    G.forEach(function(o){io.observe(o.card);});
-    addEventListener('scroll',kick,{passive:true});addEventListener('resize',function(){G.forEach(function(o){draw(o,true,performance.now());});});
-    document.addEventListener('visibilitychange',kick);
-    // clouds come second; they fade in over a second so nothing pops
-    var ci=new Image();ci.decoding='async';ci.onload=function(){try{G.forEach(function(o){upload(o,ci,1,o.gl.LUMINANCE);});}catch(err){return;}
-      var c0=performance.now();(function f(n){cloudsOn=Math.min(1,(n-c0)/1000);G.forEach(function(o){draw(o,true,n);});if(cloudsOn<1)requestAnimationFrame(f);})(c0);};
-    ci.src=cloudURL;
-  };img.src=texURL;
-}
-// start shortly before About comes into view
-var pre=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){pre.disconnect();start();}},{rootMargin:'900px 0px'});
-cards.forEach(function(c){pre.observe(c);});
+var RMg=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DOT={'globe-japan':[49.89,47.47],'globe-tashkent':[50,43.91]};
+var items=[];
+document.querySelectorAll('.gl .media').forEach(function(m){
+  var img=m.querySelector('img');if(!img)return;var src=img.getAttribute('data-src')||img.getAttribute('src')||'';
+  var key=Object.keys(DOT).filter(function(k){return src.indexOf(k+'.')>-1||src.indexOf(k+'-')>-1;})[0];if(!key)return;
+  var gw=document.createElement('span'),gi=document.createElement('span'),pu=document.createElement('i'),sh=document.createElement('i');
+  gw.className='gw';gi.className='gi';pu.className='gpulse';sh.className='gsheen';[gw,gi,pu,sh].forEach(function(e){e.setAttribute('aria-hidden','true');});
+  m.style.setProperty('--gx',DOT[key][0]+'%');m.style.setProperty('--gy',DOT[key][1]+'%');
+  m.insertBefore(gw,img);gi.appendChild(img);gi.appendChild(pu);gw.appendChild(gi);m.appendChild(sh);
+  items.push({m:m,gw:gw,last:-1});
+});
+if(!items.length)return;
+function ease(x){return 1-Math.pow(1-x,3);}
+var vis=new Set(),q=0;
+function upd(){q=0;var vh=innerHeight;
+  vis.forEach(function(o){var r=o.m.getBoundingClientRect();
+    // 0 as the card's top reaches the bottom of the screen, 1 once it is a third of the way up
+    var k=Math.min(1,Math.max(0,(vh-r.top)/(vh*.62)));k=Math.round(k*500)/500;
+    if(k>.9&&!o.m.classList.contains('here'))o.m.classList.add('here');
+    if(k===o.last)return;o.last=k;var u=1-ease(k);
+    o.gw.style.transform=u<.002?'none':'translate3d(0,'+(u*5).toFixed(2)+'%,0) rotate('+(-u*8).toFixed(2)+'deg) scale('+(1+u*.24).toFixed(4)+')';});}
+function kick(){if(!q)q=requestAnimationFrame(upd);}
+if(RMg||!window.IntersectionObserver){items.forEach(function(o){o.m.classList.add('here');});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var o=items.filter(function(x){return x.m===e.target;})[0];if(e.isIntersecting)vis.add(o);else vis.delete(o);});kick();},{rootMargin:'10% 0px'});
+items.forEach(function(o){io.observe(o.m);o.gw.style.transform='translate3d(0,5%,0) rotate(-8deg) scale(1.24)';});
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
+})();
+</script>
+<script>
+// big headings: if the longest word is wider than the screen (long words in some languages on small phones),
+// shrink that heading just enough to fit, so no letter is ever cut or pushes the page sideways
+(function(){
+var hs=[].slice.call(document.querySelectorAll('h1.disp,h2.disp,.disp'));if(!hs.length)return;
+hs.forEach(function(h){h.dataset.fs0=h.style.fontSize||'';});
+function fit(){hs.forEach(function(h){h.style.fontSize=h.dataset.fs0;var cw=h.clientWidth;if(!cw)return;var sw=h.scrollWidth;
+  [].forEach.call(h.querySelectorAll('.ln>span'),function(sp){sw=Math.max(sw,Math.ceil(sp.scrollWidth));});
+  if(sw>cw+1){var fs=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=Math.floor(fs*cw/sw*0.985*10)/10+'px';}});}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+var w=innerWidth,t=0;addEventListener('resize',function(){if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(fit,120);});
 })();
 </script>
 </body>
