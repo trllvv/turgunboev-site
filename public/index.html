@@ -479,7 +479,15 @@ footer a:hover{color:var(--fg)}
 @media (prefers-reduced-motion:reduce){#loader.done .top::after,#loader.done .bot::before{animation:none}}
 
 /* reload inside a section: the sunrise belongs to the main page only, here the page simply fades in where you were */
-html.deep #loader .lh,html.deep #loader .hz{display:none}
+/* intro v4: the sunset comes into light. A small canvas paints a dusk sky in the photo's own colours,
+   the sun ignites where the photo's sun is, and the darkness dissolves outward from it, wide along the
+   horizon first, until only the real photo is left. The canvas is drawn at half resolution: soft light needs few pixels. */
+#dawn{position:absolute;inset:0;width:100%;height:100%;display:none}
+html.sky #dawn{display:block}
+html.sky #loader .lh{display:none}
+html.sky #loader{background:transparent}
+html.sky #loader.done .hz{opacity:0;transition:opacity .9s ease}
+html.deep #loader .lh,html.deep #loader .hz,html.deep #dawn{display:none}
 html.deep #loader{background:#070707;transition:opacity .5s cubic-bezier(.4,0,.2,1)}
 html.deep #loader.done{opacity:0}
 
@@ -575,12 +583,66 @@ var f=null;try{var q=JSON.parse(sessionStorage.getItem('tb_pos')||'null');sessio
 // not at the top (a reload inside About/Early life/Now/Projects/Contact, or a link to a section): no sunrise, a quick fade instead
 if(h||y>innerHeight*0.5){d.classList.add('deep');window.__deep={y:y,h:h,f:f};}
 addEventListener('pagehide',function(){try{sessionStorage.setItem(K,String(Math.round(scrollY)));}catch(e){}});})()</script>
-<div id="loader" aria-hidden="true"><div class="lh top"><i class="sun"></i></div><div class="lh bot"><i class="sea"></i></div><i class="hz" id="hz"></i></div>
+<div id="loader" aria-hidden="true"><div class="lh top"><i class="sun"></i></div><div class="lh bot"><i class="sea"></i></div><canvas id="dawn"></canvas><i class="hz" id="hz"></i></div>
 <script>(function(){var d=document.documentElement,w0=-1;
-// photo 1437x2560 shown as cover at 50% 72%: sea horizon y=1668, sunset glow centre x=1330
+// photo 1437x2560 shown as cover at 50% 72%: sea horizon y=1668; the sun's glow sits just above the right-hand hill at x=1403, y=1555
 function place(){var W=innerWidth;if(W===w0)return;w0=W;var H=Math.max(620,parseFloat(getComputedStyle(d).getPropertyValue('--H'))||innerHeight),sc=Math.max(W/1437,H/2560),
-y=(H-2560*sc)*0.72+1668*sc,x=(W-1437*sc)*0.5+1330*sc;d.style.setProperty('--hy',Math.max(H*.2,Math.min(H*.8,y))+'px');d.style.setProperty('--sx',x+'px');}
+y=(H-2560*sc)*0.72+1668*sc,x=(W-1437*sc)*0.5+1403*sc,sy=(H-2560*sc)*0.72+1555*sc;d.style.setProperty('--hy',Math.max(H*.2,Math.min(H*.8,y))+'px');d.style.setProperty('--sx',x+'px');d.style.setProperty('--sy',sy+'px');}
 place();addEventListener('resize',function(){if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;place();});})()</script>
+<script>(function(){
+// Dusk to light: paints the opening of the home page. Skipped for reduced motion, a reload inside a section,
+// or a browser without canvas; the old curtain intro is then used.
+var d=document.documentElement,cv=document.getElementById('dawn');
+if(d.classList.contains('deep')||matchMedia('(prefers-reduced-motion: reduce)').matches||!cv||!cv.getContext)return;
+var g=cv.getContext('2d',{alpha:true});if(!g)return;
+d.classList.add('sky');
+var K=.5,W,H,hy,sx,sy,t0=performance.now(),rs=-1,opened=false,done=false;
+function size(){var cs=getComputedStyle(d);W=innerWidth;H=innerHeight;hy=parseFloat(cs.getPropertyValue('--hy'))||H*.6;
+  sx=parseFloat(cs.getPropertyValue('--sx'))||W*.92;sy=parseFloat(cs.getPropertyValue('--sy'))||hy-H*.06;
+  var w=Math.round(Math.min(W*K,560)),h=Math.round(H*w/W);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
+size();addEventListener('resize',size);
+// colours measured from the photo itself
+var GLOW='254,197,134',WARM='254,173,115',HAZE='239,171,127';
+function ease(x){return x<0?0:x>1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function out(x){x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)}
+function photoReady(){var m=document.querySelector('.hero .kb .mid');return !!(m&&m.complete&&m.naturalWidth)}
+function frame(now){if(done)return;var t=now-t0,s=cv.width/W;
+  // the reveal starts at 0.7 s, or waits for the photo (at most until 1.6 s) so the light never uncovers an empty frame
+  if(rs<0&&t>700&&(photoReady()||t>1600))rs=t;
+  var p=rs<0?0:ease((t-rs)/1500);
+  var I=out((t-150)/750);if(rs<0&&t>900)I*=.92+.08*Math.sin((t-900)/420); // breathes gently while waiting
+  I*=1-out(p*1.6)*.92;
+  g.setTransform(s,0,0,s,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,W,H);
+  // 1. dusk: the same sky, before the light; deep blue above, a trace of warmth at the horizon, dark sea below
+  var sk=g.createLinearGradient(0,0,0,H);var hr=Math.min(.98,Math.max(.05,hy/H));
+  sk.addColorStop(0,'#06080d');sk.addColorStop(hr*.55,'#0a0c11');sk.addColorStop(hr*.9,'#15110f');sk.addColorStop(hr,'#100d0c');sk.addColorStop(Math.min(1,hr+.02),'#070708');sk.addColorStop(1,'#040405');
+  g.globalAlpha=1-.5*p*p;g.fillStyle=sk;g.fillRect(0,0,W,H);g.globalAlpha=1;
+  // 2. the light arrives: darkness dissolves outward from the sun, wider along the horizon than up into the sky
+  if(p>0){var D=Math.hypot(Math.max(sx,W-sx),Math.max(sy,H-sy)/.5)*1.6,Rr=D*Math.pow(p,.85);
+    g.save();g.globalCompositeOperation='destination-out';g.translate(sx,sy);g.scale(1,.5);
+    var m=g.createRadialGradient(0,0,0,0,0,Math.max(1,Rr));m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(.18,'rgba(0,0,0,.97)');m.addColorStop(.42,'rgba(0,0,0,.78)');m.addColorStop(.68,'rgba(0,0,0,.4)');m.addColorStop(.88,'rgba(0,0,0,.12)');m.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=m;g.fillRect(-Rr-2,-Rr-2,Rr*2+4,Rr*2+4);g.restore();}
+  // 3. the sun: a hot core, its warm glow and the haze it lights along the horizon (added light, like a lens sees it)
+  if(I>.004){g.globalCompositeOperation='lighter';
+    var ux=Math.min(W,Math.max(0,sx));
+    function blob(x,y,rx,ry,stops){g.save();g.translate(x,y);g.scale(1,ry/rx);var r=g.createRadialGradient(0,0,0,0,0,rx);
+      for(var i=0;i<stops.length;i++)r.addColorStop(stops[i][0],stops[i][1]);g.fillStyle=r;g.fillRect(-rx,-rx,rx*2,rx*2);g.restore();}
+    var U=Math.min(W,H);
+    // the sun has just set behind the hill, as in the photo: no disc, only its afterglow,
+    // a wide warm band low in the sky that pales upward, and a faint warmth on the water
+    blob(sx,sy,U*1.5,U*.5,[[0,'rgba('+HAZE+','+(.2*I)+')'],[.45,'rgba('+HAZE+','+(.08*I)+')'],[1,'rgba('+HAZE+',0)']]);
+    blob(sx,sy,U*.75,U*.28,[[0,'rgba('+WARM+','+(.42*I)+')'],[.4,'rgba('+WARM+','+(.17*I)+')'],[1,'rgba('+WARM+',0)']]);
+    blob(sx,sy+U*.03,U*.42,U*.11,[[0,'rgba('+GLOW+','+(.17*I)+')'],[.5,'rgba('+GLOW+','+(.06*I)+')'],[1,'rgba('+GLOW+',0)']]);
+    g.save();g.beginPath();g.rect(0,hy,W,H-hy);g.clip();
+    blob(ux,hy,U*.7,U*.09,[[0,'rgba('+WARM+','+(.12*I)+')'],[1,'rgba('+WARM+',0)']]);g.restore();}
+  // the page wakes once the light has reached it (name and words rise as before)
+  if(!opened&&p>.32){opened=true;if(window.__skyOpen)window.__skyOpen();else window.__skyOpened=1;}
+  if(p>=1){cv.style.transition='opacity .45s ease';cv.style.opacity='0';done=true;return;}
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+// safety net: whatever happens, the page opens
+setTimeout(function(){if(!opened){opened=true;if(window.__skyOpen)window.__skyOpen();else window.__skyOpened=1;}},4000);
+})()</script>
 
 <nav id="nav" aria-label="Main">
   <div class="wrap">
@@ -865,8 +927,9 @@ const RMQ=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const body=document.body,hz=document.getElementById('hz'),ld=document.getElementById('loader');
 // horizon and sun position are set once, before the first paint (see the script next to #loader)
 let opened=false;
-function openIntro(){if(opened)return;opened=true;if(window.__open)window.__open();ld.classList.add('done');body.classList.remove('loading');body.classList.add('ready');if(lenis)lenis.start();setTimeout(()=>{ld.style.display='none'},1400);}
-setTimeout(openIntro,(RMQ||window.__deep)?120:850);
+function openIntro(){if(opened)return;opened=true;if(window.__open)window.__open();ld.classList.add('done');body.classList.remove('loading');body.classList.add('ready');if(lenis)lenis.start();setTimeout(()=>{ld.style.display='none'},document.documentElement.classList.contains('sky')?1500:1400);}
+if(document.documentElement.classList.contains('sky')){window.__skyOpen=openIntro;if(window.__skyOpened)openIntro();}
+else setTimeout(openIntro,(RMQ||window.__deep)?120:850);
 heroReady.then(()=>{});
 let SVH=innerHeight,SVW=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth!==SVW||Math.abs(innerHeight-SVH)>160){SVW=innerWidth;SVH=innerHeight;}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
