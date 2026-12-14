@@ -535,6 +535,7 @@ html.deep #loader.done{opacity:0}
 /* finishing touches */
 :root{color-scheme:dark}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,label,[role=button]{-webkit-tap-highlight-color:transparent}
 ::selection{background:#f4a877;color:#0a0a0a}
 .ulink{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .5s var(--ease)}
 .ulink:hover{background-size:0 1px;background-position:100% 100%}
@@ -1264,14 +1265,16 @@ kick();
 (function(){
 var RMg=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var DOT={'globe-japan':[49.89,47.47],'globe-tashkent':[50,43.91]};
+// the soft blue pulse marks where he is now, so only Tashkent has it; Fukuoka keeps its photo's own still pin
+var PULSE={'globe-tashkent':1};
 var items=[];
 document.querySelectorAll('.gl .media').forEach(function(m){
   var img=m.querySelector('img');if(!img)return;var src=img.getAttribute('data-src')||img.getAttribute('src')||'';
   var key=Object.keys(DOT).filter(function(k){return src.indexOf(k+'.')>-1||src.indexOf(k+'-')>-1;})[0];if(!key)return;
-  var gw=document.createElement('span'),gi=document.createElement('span'),pu=document.createElement('i');
-  gw.className='gw';gi.className='gi';pu.className='gpulse';[gw,gi,pu].forEach(function(e){e.setAttribute('aria-hidden','true');});
+  var gw=document.createElement('span'),gi=document.createElement('span'),pu=PULSE[key]?document.createElement('i'):null;
+  gw.className='gw';gi.className='gi';if(pu)pu.className='gpulse';[gw,gi,pu].filter(Boolean).forEach(function(e){e.setAttribute('aria-hidden','true');});
   m.style.setProperty('--gx',DOT[key][0]+'%');m.style.setProperty('--gy',DOT[key][1]+'%');
-  m.insertBefore(gw,img);gi.appendChild(img);gi.appendChild(pu);gw.appendChild(gi);
+  m.insertBefore(gw,img);gi.appendChild(img);if(pu)gi.appendChild(pu);gw.appendChild(gi);
   items.push({m:m,gw:gw,last:-1});
 });
 if(!items.length)return;
