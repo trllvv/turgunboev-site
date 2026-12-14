@@ -1163,7 +1163,9 @@ function wrKeys(){const n=wrWords.length;wrB=parseFloat(getComputedStyle(wr).get
     const xf=RTL?(P.r.right-r.right)/pw:(r.left-P.r.left)/pw;
     wrKey[i]=P.t+(r.top-P.r.top)+Math.min(.98,Math.max(0,xf))*lh;wrBand[i]=lh*.9;});wrLast=-1e9;}
 function wrFx(y){if(!wr||RM)return;if(!wrKey||wrLay!==M.lay){wrLay=M.lay;wrKeys();}
-  const R=y+wrVH*(FINE?0.78:0.8);if(Math.abs(R-wrLast)<0.5)return;
+  // the reading line sits low (92% down the screen): words light up as the text arrives, so the paragraph is
+  // fully lit by the time it reaches the part of the screen where the eye reads it
+  const R=y+wrVH*0.92;if(Math.abs(R-wrLast)<0.5)return;
   const n=wrKey.length;if(n&&((R<wrKey[0]-2&&wrLast<wrKey[0]-2)||(R>wrKey[n-1]+wrBand[n-1]+2&&wrLast>wrKey[n-1]+wrBand[n-1]+2))){wrLast=R;return;}
   wrLast=R;
   for(let i=0;i<n;i++){const k=Math.min(1,Math.max(0,(R-wrKey[i])/wrBand[i])),o=Math.round(k*100)/100;
