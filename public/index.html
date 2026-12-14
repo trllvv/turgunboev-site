@@ -594,7 +594,8 @@ html[dir=rtl] footer span:has(#yr){direction:ltr;unicode-bidi:isolate}
 
 /* phones and tablets: text arrives quickly and is never left dim or half cut */
 @media (hover:none),(pointer:coarse){
-  .wr .w{opacity:1!important;transition:none}
+  .wr .w{opacity:.4;transition:opacity .4s ease}
+  .wr .w.on{opacity:1}
   .rv{transform:translate3d(0,14px,0);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
   .ln{overflow:visible}
   .ln>span{transform:translate3d(0,16px,0);opacity:0;transition:opacity .5s ease,transform .65s var(--ease)}
@@ -1149,10 +1150,17 @@ const wr=document.querySelector('.wr');let wrWords=[];
 if(wr){const txt=wr.textContent.trim();wr.textContent='';txt.split(/\s+/).forEach((w,i,arr)=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w;wr.appendChild(sp);if(i<arr.length-1)wr.appendChild(document.createTextNode(' '));});wrWords=[...wr.querySelectorAll('.w')];}
 let wrQ=false;
 let wrVH=innerHeight,wrW=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth!==wrW){wrW=innerWidth;wrVH=innerHeight;}});
-let wrN=-1;function wrFx(y){if(!wr||RM||!FINE)return;const vh=wrVH,top=M.wrTop-y;
+let wrN=-1,wrOff=null,wrOffW=0;
+// phones: each word lights as its own line rises past 80% of the screen, so the text you are reading is always bright
+function wrOffsets(){const b=wr.getBoundingClientRect().top;wrOff=wrWords.map(w=>w.getBoundingClientRect().top-b);wrOffW=innerWidth;}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{wrOff=null;wrN=-1;});
+function wrFx(y){if(!wr||RM)return;
+  if(!FINE){if(!wrOff||wrOffW!==innerWidth)wrOffsets();const line=M.wrTop-y-wrVH*0.8;let n=0;while(n<wrOff.length&&line+wrOff[n]<=0)n++;
+    if(n===wrN)return;wrN=n;wrWords.forEach((w,i)=>w.classList.toggle('on',i<n));return;}
+  const vh=wrVH,top=M.wrTop-y;
   const p=Math.min(1,Math.max(0,(vh*0.95-top)/(vh*0.32)));const n=Math.round(p*wrWords.length);
   if(n===wrN)return;wrN=n;wrWords.forEach((w,i)=>w.classList.toggle('on',i<n));}
-if(RM||!FINE){wrWords.forEach(w=>w.classList.add('on'));}
+if(RM){wrWords.forEach(w=>w.classList.add('on'));}
 // live Tashkent clock
 const clk=document.getElementById('clock');
 function clockTick(){try{const t=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tashkent',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());clk.textContent=tr('city','Tashkent')+' · '+t+' · GMT+5';}catch(_){clk.textContent=tr('city','Tashkent')+' · GMT+5';}}
