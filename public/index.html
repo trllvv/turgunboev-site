@@ -592,16 +592,10 @@ html[dir=rtl] footer span:has(#yr){direction:ltr;unicode-bidi:isolate}
 .strip:focus{outline:none}.strip:focus-visible{outline:1px solid rgba(243,241,236,.5);outline-offset:8px}
 
 
-/* phones and tablets: text arrives quickly and is never left dim or half cut */
+/* phones and tablets: the word light-up starts brighter */
 @media (hover:none),(pointer:coarse){
   .wr .w{opacity:.4;transition:opacity .4s ease}
   .wr .w.on{opacity:1}
-  .rv{transform:translate3d(0,14px,0);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
-  .ln{overflow:visible}
-  .ln>span{transform:translate3d(0,16px,0);opacity:0;transition:opacity .5s ease,transform .65s var(--ease)}
-  .sr.in .ln>span{transform:none;opacity:1}
-  .clip{transform:translate3d(0,14px,0);transition:opacity .55s var(--ease),transform .65s var(--ease)}
-  .rv.in,.clip.in{transform:none}
 }
 </style>
 </head>
@@ -974,10 +968,10 @@ if(document.documentElement.classList.contains('sky')){window.__skyOpen=openIntr
 else setTimeout(openIntro,(RMQ||window.__deep)?120:850);
 heroReady.then(()=>{});
 let SVH=innerHeight,SVW=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth!==SVW||Math.abs(innerHeight-SVH)>160){SVW=innerWidth;SVH=innerHeight;}});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:matchMedia('(hover:hover) and (pointer:fine)').matches?'0px 0px -6% 0px':'0px 0px 18% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // clip-path hides the box from IntersectionObserver, so watch its parent instead
-const ioc=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(':scope > .clip').forEach(c=>c.classList.add('in'));ioc.unobserve(e.target);}}),matchMedia('(hover:hover) and (pointer:fine)').matches?{threshold:.1}:{threshold:0,rootMargin:'0px 0px 18% 0px'});
+const ioc=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(':scope > .clip').forEach(c=>c.classList.add('in'));ioc.unobserve(e.target);}}),{threshold:.1});
 document.querySelectorAll('.clip').forEach(el=>ioc.observe(el.parentElement));
 // safety net: a fast flick or a jump from the menu can skip past a block between two frames,
 // so once scrolling settles, anything already passed or on screen is shown and its photos start loading
