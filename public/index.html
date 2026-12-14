@@ -1116,9 +1116,12 @@ document.querySelectorAll('.stats b').forEach(b=>{
   const v=parseFloat(b.textContent);if(isNaN(v)||RM)return;
   const dec=(b.textContent.split('.')[1]||'').length;
   // every digit gets a fixed-width slot, so the number never jiggles while it counts
-  const put=n=>{b.innerHTML=n.toFixed(dec).split('').map(c=>'<i class="'+(c==='.'?'dt':'dg')+'">'+c+'</i>').join('')};put(0);
+  // (the text is only rewritten when a digit changes, and never shows a number below 0 or above the real one)
+  let shown='';const put=n=>{const t=Math.min(v,Math.max(0,n)).toFixed(dec);if(t===shown)return;shown=t;b.innerHTML=t.split('').map(c=>'<i class="'+(c==='.'?'dt':'dg')+'">'+c+'</i>').join('')};put(0);
+  // the clock starts on the first painted frame: a frame's time can be a little earlier than the moment the number came into view,
+  // which made the first frame of 7.0 flash a negative number on some browsers
   const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();
-    const t0=performance.now(),D=1600;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);put(v*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);},{threshold:.6});
+    let t0=0;const D=1600;const step=t=>{if(!t0)t0=t;const k=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-k,4);put(v*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);},{threshold:.6});
   o.observe(b);
 });
 // cursor
