@@ -34,7 +34,7 @@ LANGS = {
 MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 UPDATED = {
     'ja': lambda m, y: f'{y}年{m}月更新',
-    'uz': lambda m, y: f"Yangilangan: {y} yil {['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'][m-1]}",
+    'uz': lambda m, y: f"Yangilangan: {y}-yil {['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'][m-1]}",
     'ru': lambda m, y: f"Обновлено: {['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'][m-1]} {y}",
     'fr': lambda m, y: f"Mis à jour : {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][m-1]} {y}",
     'de': lambda m, y: f"Aktualisiert: {['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][m-1]} {y}",
@@ -100,9 +100,11 @@ def build(lang, src):
     m = re.search(r'Updated (\w+) (\d{4})', out)
     if m:
         out = out.replace(m.group(0), t_text(UPDATED[lang](MONTHS_EN.index(m.group(1)) + 1, m.group(2))), 1)
-    hero = BY_EN['CIFS student of WIUT. Aspiring entrepreneur. Tashkent, Uzbekistan.'][lang]
+    hero = BY_EN['CIFS student at WIUT. Aspiring entrepreneur. Tashkent, Uzbekistan.'][lang]
     out, n = re.subn(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="Turgunboev Bekhzod. {t_attr(hero)}">', out)
     assert n == 1
+    out, n = re.subn(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + t_attr(hero), out)
+    assert n == 1, 'og:description'
     out = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', r'\g<1>' + t_attr(BY_EN['Bekhzod at sunset by the sea in Japan'][lang]), out)
 
     out, n = re.subn(r'content:"Swipe →"', 'content:"' + SWIPE[lang] + '"', out)

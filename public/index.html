@@ -9,7 +9,7 @@
 function s(){w=innerWidth;var h=innerHeight,m=sv();if(m>200&&m<h)h=m;d.style.setProperty('--H',h+'px')}s();addEventListener('DOMContentLoaded',s);addEventListener('resize',function(){if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(f||innerWidth!==w)s()});addEventListener('orientationchange',function(){setTimeout(s,350)});})()</script>
 
 <title>Turgunboev Bekhzod</title>
-<meta name="description" content="Turgunboev Bekhzod. CIFS student of WIUT, aspiring entrepreneur. Tashkent, Uzbekistan.">
+<meta name="description" content="Turgunboev Bekhzod. CIFS student at WIUT, aspiring entrepreneur. Tashkent, Uzbekistan.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Turgunboev Bekhzod","alternateName":"Bekhzodbek Turgunboev","url":"https://turgunboev.com/","image":"https://turgunboev.com/img/og-2026.jpg","worksFor":{"@type":"Organization","name":"Japan Universal Store","url":"https://japanuniversal.com"},"affiliation":{"@type":"CollegeOrUniversity","name":"Westminster International University in Tashkent"},"address":{"@type":"PostalAddress","addressLocality":"Tashkent","addressCountry":"UZ"},"knowsLanguage":["uz","ja","en"],"sameAs":["https://www.linkedin.com/in/bekhzodbek-turgunboev/","https://t.me/tllfvv"]}</script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -19,7 +19,7 @@ function s(){w=innerWidth;var h=innerHeight,m=sv();if(m>200&&m<h)h=m;d.style.set
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://turgunboev.com/">
 <meta property="og:title" content="Turgunboev Bekhzod">
-<meta property="og:description" content="CIFS student of WIUT. Aspiring entrepreneur. Tashkent, Uzbekistan.">
+<meta property="og:description" content="CIFS student at WIUT. Aspiring entrepreneur. Tashkent, Uzbekistan.">
 <meta property="og:image" content="https://turgunboev.com/img/og-2026.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -372,6 +372,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* globes */
 .globes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
 .gl .media{aspect-ratio:4/5;border-radius:2px}
+/* both globe cards line up exactly, whatever the caption length: the caption block stretches to the taller one, so the rule under it and the picture start at the same height */
+.gl{display:flex;flex-direction:column;margin:0}
+.gl figcaption{flex:1 0 auto}
+.gl .media{flex:none}
 .gl figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .gl figcaption b{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(20px,2vw,28px)}
 .gl .label::before{display:none}
@@ -704,7 +708,7 @@ setTimeout(function(){if(!opened){opened=true;if(window.__skyOpen)window.__skyOp
   <div class="txt wrap" id="heroTxt">
     <h1 class="disp" id="name"><span class="line"><span>Turgunboev</span></span><span class="line"><span>Bekhzod</span></span></h1>
     <div class="meta">
-      <p>CIFS student of WIUT. Aspiring entrepreneur. Tashkent, Uzbekistan.</p>
+      <p>CIFS student at WIUT. Aspiring entrepreneur. Tashkent, Uzbekistan.</p>
       <a href="#about" class="scroll label" style="color:var(--fg)"><i></i><span>Scroll</span></a>
     </div>
   </div>
@@ -741,8 +745,8 @@ if(im.complete&&im.naturalWidth)lit();else im.addEventListener('load',lit);})()<
     <div style="grid-column:7 / span 6">
       <p class="lead wr">I'm Bekhzod. I was born in Uzbekistan, grew up in Japan, and now I'm building my future in Tashkent.</p>
       <div class="body rv d1" style="margin-top:32px">
-        <p>I study at Westminster International University in Tashkent and I'm responsible for the technical side of our family business, Japan Universal Store.</p>
-        <p>I grew up between two cultures, and I'm the eldest of 6 brothers. I'm working toward becoming an entrepreneur.</p>
+        <p>I study at Westminster International University in Tashkent, and I'm responsible for the technical side of our family business, Japan Universal Store.</p>
+        <p>I grew up between two cultures, and I'm the eldest of six brothers. I'm working toward becoming an entrepreneur.</p>
       </div>
       <div class="stats rv d2">
         <div><b>N1</b><span>Highest level of the JLPT</span></div>
@@ -779,19 +783,19 @@ if(im.complete&&im.naturalWidth)lit();else im.addEventListener('load',lit);})()<
         <div class="media"><img loading="lazy" decoding="async" width="887" height="1162" data-src="img/g1-baby.webp" data-srcset="img/g1-baby-640.webp 640w, img/g1-baby.webp 887w" sizes="(max-width:900px) 92vw, 50vw" alt="Bekhzod as a baby"></div>
         <span class="age">Born 2008 · Namangan → Tashkent</span>
         <h3>Where it began</h3>
-        <p>Born in To'raqo'rg'on, Namangan. At 1, my family moved to Tashkent.</p>
+        <p>Born in To'raqo'rg'on, Namangan. When I was one, my family moved to Tashkent.</p>
       </figure>
       <figure class="shot">
         <div class="media"><img loading="lazy" decoding="async" width="952" height="796" data-src="img/g2-fukuoka.webp" data-srcset="img/g2-fukuoka-900.webp 900w, img/g2-fukuoka.webp 952w" sizes="(max-width:900px) 92vw, 50vw" style="object-position:45% 50%" alt="Bekhzod with his father in Fukuoka"></div>
         <span class="age">Age 2 · Fukuoka, Japan</span>
         <h3>A new country</h3>
-        <p>At 2, my family decided to move to Fukuoka, Japan.</p>
+        <p>When I was two, my family decided to move to Fukuoka, Japan.</p>
       </figure>
       <figure class="shot">
-        <div class="media"><img loading="lazy" decoding="async" width="960" height="720" data-src="img/g3-school.webp" data-srcset="img/g3-school-900.webp 900w, img/g3-school.webp 960w" sizes="(max-width:900px) 92vw, 50vw" style="object-position:22% 50%" alt="Bekhzod at Koryo Elementary School"></div>
+        <div class="media"><img loading="lazy" decoding="async" width="960" height="720" data-src="img/g3-school.webp" data-srcset="img/g3-school-900.webp 900w, img/g3-school.webp 960w" sizes="(max-width:900px) 92vw, 50vw" style="object-position:22% 50%" alt="Bekhzod at Kōryō Elementary School"></div>
         <span class="age">Kōryō Elementary · Fukuoka</span>
         <h3>First day</h3>
-        <p>My first day of 1st grade, age 6.</p>
+        <p>My first day of first grade, age six.</p>
       </figure>
       <figure class="shot">
         <div class="media"><img loading="lazy" decoding="async" width="1280" height="959" data-src="img/g8-class.webp" data-srcset="img/g8-class-900.webp 900w, img/g8-class.webp 1280w" sizes="(max-width:900px) 92vw, 50vw" style="object-position:47% 50%" alt="Bekhzod, in a red jacket, with classmates at elementary school in Fukuoka"></div>
@@ -803,13 +807,13 @@ if(im.complete&&im.naturalWidth)lit();else im.addEventListener('load',lit);})()<
         <div class="media"><img loading="lazy" decoding="async" width="960" height="1280" data-src="img/g4-karate.webp" data-srcset="img/g4-karate-900.webp 900w, img/g4-karate.webp 960w" sizes="(max-width:900px) 92vw, 50vw" alt="Bekhzod with a karate medal"></div>
         <span class="age">Shigenjuku Karate</span>
         <h3>Discipline</h3>
-        <p>Training at Shigenjuku dojo, where discipline started.</p>
+        <p>Training at the Shigenjuku dojo, where I learned discipline.</p>
       </figure>
       <figure class="shot">
-        <div class="media"><img loading="lazy" decoding="async" width="956" height="1276" data-src="img/g6-family.webp" data-srcset="img/g6-family-900.webp 900w, img/g6-family.webp 956w" sizes="(max-width:900px) 92vw, 50vw" alt="Bekhzod with his parents and his newborn 3rd younger brother"></div>
+        <div class="media"><img loading="lazy" decoding="async" width="956" height="1276" data-src="img/g6-family.webp" data-srcset="img/g6-family-900.webp 900w, img/g6-family.webp 956w" sizes="(max-width:900px) 92vw, 50vw" alt="Bekhzod with his parents and his newborn third brother"></div>
         <span class="age">Memory</span>
-        <h3>The day my 3rd brother was born</h3>
-        <p>I'm the eldest son of 6 boys.</p>
+        <h3>The day my third brother was born</h3>
+        <p>I'm the eldest of six sons.</p>
       </figure>
       <figure class="shot">
         <div class="media"><img loading="lazy" decoding="async" width="852" height="1280" data-src="img/g7-gym.webp" data-srcset="img/g7-gym-600.webp 600w, img/g7-gym.webp 852w" sizes="(max-width:900px) 92vw, 50vw" style="object-position:50% 40%" alt="Bekhzod playing basketball in the school gym"></div>
@@ -874,7 +878,7 @@ i=document.querySelector('.feat-media img');i.dataset.src=J[s][0];i.dataset.srcs
       <div class="feat-txt">
         <span class="now-n">01 · Live</span>
         <h3>Japan Universal Store</h3>
-        <p>Our family business has sold original Japanese products through Telegram since 2019. I designed and built its own online store, so customers across Uzbekistan can order in a few taps.</p>
+        <p>Our family business has been selling original Japanese products through Telegram since 2019. I designed and built its own online store, so customers across Uzbekistan can order in a few taps.</p>
         <dl class="facts">
           <div><dt>Role</dt><dd>Design, build and launch</dd></div>
           
