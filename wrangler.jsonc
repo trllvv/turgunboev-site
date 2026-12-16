@@ -7,5 +7,10 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": true
-  }
+  },
+  // private visit log (see src/worker.js)
+  "durable_objects": {
+    "bindings": [{ "name": "VISITS", "class_name": "VisitLog" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitLog"] }]
 }

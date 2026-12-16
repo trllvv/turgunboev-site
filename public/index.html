@@ -1326,5 +1326,34 @@ fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 var w=innerWidth,t=0;addEventListener('resize',function(){if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(fit,120);});
 })();
 </script>
+<script>
+// Private visit log for the site owner: how long a visit lasts, how far down the page it gets and which languages
+// it reads in. Anonymous: no cookies, no IP, no names. Not sent from the owner's own devices (?me=on once),
+// from automated test browsers, or from preview addresses.
+(function(){try{
+var ls=localStorage,ss=sessionStorage,q=new URLSearchParams(location.search),me=q.get('me');
+if(me==='on'||me==='off'){if(me==='on')ls.setItem('tb_me','1');else ls.removeItem('tb_me');q.delete('me');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);}
+if(ls.getItem('tb_me')==='1'||navigator.webdriver||location.hostname!=='turgunboev.com'||!navigator.sendBeacon)return;
+var sid=ss.getItem('tb_sid');if(!sid){sid=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'');ss.setItem('tb_sid',sid);}
+var J=function(k,d){try{return JSON.parse(ss.getItem(k))||d}catch(e){return d}};
+// languages read in this visit, in order (a switch reloads the page, the visit carries on)
+var lang=document.documentElement.lang||'en',langs=J('tb_ls',[]);if(langs[langs.length-1]!==lang)langs.push(lang);ss.setItem('tb_ls',JSON.stringify(langs));
+var pages=(+ss.getItem('tb_pg')||0)+1;ss.setItem('tb_pg',pages);
+if(ss.getItem('tb_rf')===null){var r='';try{var h=document.referrer&&new URL(document.referrer).hostname;if(h&&h!==location.hostname)r=h;}catch(e){}ss.setItem('tb_rf',r);}
+// sections reached: a section counts once its top has risen past 60% of the screen
+var ORDER=['top','about','early','now','projects','contact'],seen=J('tb_se',['top']);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&seen.indexOf(e.target.id)<0){seen.push(e.target.id);ss.setItem('tb_se',JSON.stringify(seen));}});},{rootMargin:'0px 0px -40% 0px'});
+ORDER.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}
+// time on the site: only while the page is actually on screen, added up across language switches
+var base=+ss.getItem('tb_du')||0,t0=document.hidden?0:Date.now();
+var dur=function(){return base+(t0?(Date.now()-t0)/1000:0)};
+var model='';try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(['model','platformVersion']).then(function(v){model=[v.model,v.platformVersion&&navigator.userAgentData.platform==='Android'?'Android '+v.platformVersion.split('.')[0]:''].filter(Boolean).join(' · ');}).catch(function(){});}catch(e){}
+var send=function(){var mx='top';ORDER.forEach(function(id){if(seen.indexOf(id)>=0)mx=id;});
+navigator.sendBeacon('/api/v',JSON.stringify({s:sid,ls:langs,se:seen,mx:mx,du:Math.round(dur()),pg:pages,r:ss.getItem('tb_rf')||'',mo:model,sc:screen.width+'x'+screen.height+'@'+(window.devicePixelRatio||1),tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')}));};
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();}else t0=Date.now();});
+addEventListener('pagehide',function(){if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();});
+setTimeout(send,4000);setInterval(function(){if(!document.hidden)send();},20000);
+}catch(e){}})();
+</script>
 </body>
 </html>
