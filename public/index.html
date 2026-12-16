@@ -1345,12 +1345,13 @@ var ORDER=['top','about','early','now','projects','contact'],seen=J('tb_se',['to
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&seen.indexOf(e.target.id)<0){seen.push(e.target.id);ss.setItem('tb_se',JSON.stringify(seen));}});},{rootMargin:'0px 0px -40% 0px'});
 ORDER.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}
 // time on the site: only while the page is actually on screen, added up across language switches
-var base=+ss.getItem('tb_du')||0,t0=document.hidden?0:Date.now();
+var base=+ss.getItem('tb_du')||0,t0=document.hidden?0:Date.now(),shown=!document.hidden||base>0;
 var dur=function(){return base+(t0?(Date.now()-t0)/1000:0)};
 var model='';try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(['model','platformVersion']).then(function(v){model=[v.model,v.platformVersion&&navigator.userAgentData.platform==='Android'?'Android '+v.platformVersion.split('.')[0]:''].filter(Boolean).join(' · ');}).catch(function(){});}catch(e){}
-var send=function(){var mx='top';ORDER.forEach(function(id){if(seen.indexOf(id)>=0)mx=id;});
+// a page the browser loaded in the background and that was never on screen (e.g. Safari's preloading) is not a visit
+var send=function(){if(!shown)return;var mx='top';ORDER.forEach(function(id){if(seen.indexOf(id)>=0)mx=id;});
 navigator.sendBeacon('/api/v',JSON.stringify({s:sid,ls:langs,se:seen,mx:mx,du:Math.round(dur()),pg:pages,r:ss.getItem('tb_rf')||'',mo:model,sc:screen.width+'x'+screen.height+'@'+(window.devicePixelRatio||1),tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')}));};
-document.addEventListener('visibilitychange',function(){if(document.hidden){if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();}else t0=Date.now();});
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();}else{t0=Date.now();shown=true;}});
 addEventListener('pagehide',function(){if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();});
 setTimeout(send,4000);setInterval(function(){if(!document.hidden)send();},20000);
 }catch(e){}})();
