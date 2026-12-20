@@ -72,7 +72,7 @@ a,button,.ph-btn,.shot{touch-action:manipulation;-webkit-tap-highlight-color:tra
    Scroll-linked effects run inside the browser's own scrolling engine (CSS scroll timelines),
    so they move in perfect step with the finger. JavaScript only takes over on browsers without it. */
 @supports (animation-timeline: scroll()){
-  html.stl .hero .bg img.ok{animation:stlHeroImg linear both;animation-timeline:scroll(root);animation-range:0 calc(var(--H,100vh)*1)}
+  html.stl .hero .bg img.ok,html.stl .hero .bg .hz,html.stl .hero .bg .fg{animation:stlHeroImg linear both;animation-timeline:scroll(root);animation-range:0 calc(var(--H,100vh)*1)}
   html.stl .hero{animation:stlHeroHide step-end both;animation-timeline:scroll(root);animation-range:calc(var(--H,100vh)*1.5) calc(var(--H,100vh)*1.51)}
   html.stl #heroTxt{animation:stlHeroTxt linear both;animation-timeline:scroll(root);animation-range:0 calc(var(--H,100vh)*1)}
   html.stl #heroShade{animation:stlShade linear both;animation-timeline:scroll(root);animation-range:0 calc(var(--H,100vh)*1)}
@@ -98,6 +98,22 @@ html.stl nav::before{border-bottom-color:rgba(243,241,236,.08)}
 }
 
 /* smooth on every device */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+/* opening: the name rises from behind the horizon, behind Bekhzod, the hills and the sea.
+   The same photo is laid again on top, cut out along the skyline (img/hero-fg.webp), so the letters pass behind him. */
+.hero .hz{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+/* the name rises out of an invisible line just above the hilltops */
+.hero .hz-c{position:absolute;left:0;right:0;top:0;height:calc(var(--hz,65%) + var(--hzo,0px));overflow:hidden}
+.hero .hz-n{position:absolute;left:0;right:0;bottom:0;text-align:center;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.012em;line-height:.88;color:#fff;font-size:var(--hzf,18vw);transform:translate3d(0,108%,0);transition:transform 2.4s cubic-bezier(.19,1,.22,1) .55s;will-change:transform}
+.hero .hz-l{display:block}
+.hero .hz-l>span{display:inline-block;white-space:nowrap}
+.hero .hz.one .hz-l{display:inline}
+.hero .hz.one .hz-l+.hz-l>span{margin-left:.28em}
+.hero .kb.hzon .hz-n{transform:none}
+.hero .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;z-index:3;opacity:0;pointer-events:none;
+  -webkit-mask-image:var(--fgm);mask-image:var(--fgm);-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:50% 72%;mask-position:50% 72%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.hero .fg.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero .hz-n{transition:none;transform:none}}
 .hero picture{display:block;width:100%;height:100%}
 /* hero photo: no frozen GPU snapshot, so iPhone keeps it pin-sharp while it zooms */
 [data-par]{will-change:transform}
@@ -703,10 +719,10 @@ setTimeout(function(){if(!opened){opened=true;if(window.__skyOpen)window.__skyOp
   </div>
 </nav>
 <header class="hero" id="top">
-  <div class="bg"><div class="kb" style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAA5ACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCcJUix1YWL2qVYq6nI57FVYqkEVWli9qkEXtUuRXKOWGpFh9qsqi1JhFGSQBXM6puoFYQ04RVYQowypBFPCiodZFKmzmV1c+hrH1zxPLFayRxqVY8Zrn21ac8g4rOvLuS5TEh707RFzyOz8N+IJpbLbLyVrWbW5h90V55YXsltGAhrSj11xw6A1Dpwb2KVWVrXMEvxxTeT1oFA71ojEevApc03tSjrQM//2Q==)"><img class="mid" src="img/hero-900.webp" alt="" aria-hidden="true" fetchpriority="high"><picture><img data-src="img/hero.webp" data-wide="img/hero-wide.webp" data-srcset="img/hero-900.webp 900w, img/hero.webp 1437w" sizes="max(100vw, 56.14vh)" alt="Bekhzod at sunset by the sea in Japan" fetchpriority="high"></picture></div></div>
+  <div class="bg"><div class="kb" style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAA5ACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCcJUix1YWL2qVYq6nI57FVYqkEVWli9qkEXtUuRXKOWGpFh9qsqi1JhFGSQBXM6puoFYQ04RVYQowypBFPCiodZFKmzmV1c+hrH1zxPLFayRxqVY8Zrn21ac8g4rOvLuS5TEh707RFzyOz8N+IJpbLbLyVrWbW5h90V55YXsltGAhrSj11xw6A1Dpwb2KVWVrXMEvxxTeT1oFA71ojEevApc03tSjrQM//2Q==)"><img class="mid" src="img/hero-900.webp" alt="" aria-hidden="true" fetchpriority="high"><picture><img data-src="img/hero.webp" data-wide="img/hero-wide.webp" data-srcset="img/hero-900.webp 900w, img/hero.webp 1437w" sizes="max(100vw, 56.14vh)" alt="Bekhzod at sunset by the sea in Japan" fetchpriority="high"></picture><div class="hz" aria-hidden="true"><div class="hz-c"><div class="hz-n"><span class="hz-l"><span>Turgunboev</span></span><span class="hz-l"><span>Bekhzod</span></span></div></div></div><img class="fg" alt="" aria-hidden="true" decoding="async"></div></div>
   <div class="shade" id="heroShade" aria-hidden="true"></div>
   <div class="txt wrap" id="heroTxt">
-    <h1 class="disp" id="name"><span class="line"><span>Turgunboev</span></span><span class="line"><span>Bekhzod</span></span></h1>
+    <h1 class="disp vh" id="name"><span class="line"><span>Turgunboev</span></span><span class="line"><span>Bekhzod</span></span></h1>
     <div class="meta">
       <p>CIFS student at WIUT. Aspiring entrepreneur. Tashkent, Uzbekistan.</p>
       <a href="#about" class="scroll label" style="color:var(--fg)"><i></i><span>Scroll</span></a>
@@ -1111,7 +1127,7 @@ const heroImgEl=document.querySelector('.hero .bg picture img');
 const heroShade=document.getElementById('heroShade');let hfQ=false;
 let hfLast=-1;const heroEl=document.getElementById('top');function heroFx(sy){
   const y=Math.max(0,Math.round(sy*4)/4);if(y===hfLast)return;hfLast=y;const _y=y,vh=SVH;if(y>vh*1.55){if(hfQ)return;hfQ=true;}else hfQ=false;const p=Math.min(1,y/vh);
-  heroImgEl.style.transform='scale('+(1+p*0.08).toFixed(4)+')';
+  heroImgEl.style.transform='scale('+(1+p*0.08).toFixed(4)+')';if(window.__hzEls)window.__hzEls.forEach(e=>e.style.transform=heroImgEl.style.transform);
   htxt.style.transform='translate3d(0,'+(-p*vh*0.1).toFixed(2)+'px,0)';
   htxt.style.opacity=Math.max(0,1-p/0.45).toFixed(3);
   heroShade.style.opacity=(p*0.8).toFixed(3);
@@ -1355,6 +1371,39 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){if(t
 addEventListener('pagehide',function(){if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();});
 setTimeout(send,4000);setInterval(function(){if(!document.hidden)send();},20000);
 }catch(e){}})();
+</script>
+<script>
+// Opening: places the name on the horizon of whichever crop of the photo is showing, sizes it to the screen,
+// lays the cut-out foreground over it, and lets it rise once the page has opened.
+(function(){
+var kb=document.querySelector('.hero .kb'),im=document.querySelector('.hero .bg picture img'),hz=kb&&kb.querySelector('.hz'),
+    n=hz&&hz.querySelector('.hz-n'),fg=kb&&kb.querySelector('.fg');if(!kb||!im||!hz||!fg)return;
+window.__hzEls=[hz,fg];
+// horizon height in each crop (share of the picture's height), measured from the sea's texture
+// baseline of the name: just above the hilltops in each crop (share of the picture's height), so only he stands in front of it
+var CROP={wide:{h:.493,m:'img/hero-wide-fg.webp'},tall:{h:.632,m:'img/hero-fg.webp'}};
+var cur=null,ready=false;
+function crop(){return /hero-wide/.test(im.currentSrc||im.src)?CROP.wide:CROP.tall}
+function lay(){var c=crop(),W=kb.offsetWidth,H=kb.offsetHeight,iw=im.naturalWidth,ih=im.naturalHeight;if(!W||!H||!iw)return;
+  var sc=Math.max(W/iw,H/ih),top=(H-ih*sc)*.72,y=top+c.h*ih*sc;kb.style.setProperty('--hz',(y/H*100).toFixed(3)+'%');
+  var one=W/H>1.05;hz.classList.toggle('one',one);
+  // size: the longest line fills most of the width, and the name never climbs above the top third of the sky
+  n.style.fontSize='100px';var ls=n.querySelectorAll('.hz-l>span'),w=0;
+  if(one){w=ls[0].offsetWidth+ls[1].offsetWidth+28}else for(var i=0;i<ls.length;i++)w=Math.max(w,ls[i].offsetWidth);
+  var f=100*(one?.84:.9)*W/w,lines=one?1:2;f=Math.min(f,(y*.62)/(lines*.88));
+  kb.style.setProperty('--hzf',f.toFixed(1)+'px');kb.style.setProperty('--hzo',(f*.02).toFixed(1)+'px');n.style.fontSize='';}
+function mask(){var c=crop();if(c===cur&&fg.getAttribute('src'))return;cur=c;fg.classList.remove('on');
+  fg.style.setProperty('--fgm','url('+c.m+')');fg.onload=function(){fg.classList.add('on');ready=true;lay();rise();};fg.src=im.currentSrc||im.src;}
+function rise(){if(ready&&document.body.classList.contains('ready'))requestAnimationFrame(function(){kb.classList.add('hzon')});}
+function go(){if(!im.naturalWidth)return;mask();lay();}
+im.addEventListener('load',go);if(im.complete)go();
+new MutationObserver(rise).observe(document.body,{attributes:true,attributeFilter:['class']});
+addEventListener('resize',lay);
+// the name fades out early on scroll, before the subtitle slides over it
+var fq=0;function fade(){fq=0;var o=1-scrollY/(innerHeight*.32);hz.style.opacity=o<0?0:o>1?1:o.toFixed(3);}
+addEventListener('scroll',function(){if(!fq){fq=1;requestAnimationFrame(fade)}},{passive:true});fade();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);
+})();
 </script>
 </body>
 </html>
