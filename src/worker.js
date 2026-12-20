@@ -16,6 +16,13 @@ export default {
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
+    // the preview Worker has no visit log: it answers those paths with nothing, and keeps search engines away
+    if (!env.VISITS) {
+      if (url.pathname.startsWith('/api/')) return new Response(null, { status: 204 });
+      const r = await env.ASSETS.fetch(request), h = new Headers(r.headers);
+      h.set('X-Robots-Tag', 'noindex, nofollow');
+      return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+    }
     if (url.pathname === '/api/v') return logVisit(request, env, url);
     if (url.pathname === '/api/visits') return readVisits(request, env, url);
     return env.ASSETS.fetch(request);

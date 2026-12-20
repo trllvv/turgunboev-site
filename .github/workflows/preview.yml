@@ -1,8 +1,8 @@
 name: Preview (does not change turgunboev.com)
 
-# Push a branch named preview/<name> to get a private preview link.
-# "versions upload" stores a new version with its own preview URL;
-# the live site keeps serving the deployed version until main is deployed.
+# Push a branch named preview/<name> to get a private preview link:
+# https://turgunboev-preview.turgunboevbekhzodbek.workers.dev
+# It deploys a separate Worker (wrangler.preview.jsonc), so turgunboev.com never changes from here.
 on:
   push:
     branches: ['preview/**']
@@ -22,11 +22,11 @@ jobs:
         run: python3 scripts/build_i18n.py
       - name: Version images, fonts and scripts
         run: python3 scripts/version_assets.py
-      - name: Upload preview version (not deployed)
+      - name: Deploy the separate preview Worker
         if: ${{ env.CF_TOKEN != '' }}
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 7c34c932379b8c11bdb54280856f159a
-          command: versions upload --preview-alias site12 --message "Preview ${{ github.sha }}"
+          command: deploy --config wrangler.preview.jsonc
           wranglerVersion: "4.168.0"
