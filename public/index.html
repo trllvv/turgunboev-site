@@ -52,6 +52,11 @@ function s(){w=innerWidth;var h=innerHeight,m=sv();if(m>200&&m<h)h=m;d.style.set
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-zh.woff2) format('woff2');unicode-range:U+522B,U+8D6B,U+4F50,U+5FB7}
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-ko.woff2) format('woff2');unicode-range:U+BCA0,U+D750,U+C870,U+B4DC}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-hi.woff2) format('woff2');unicode-range:U+091C,U+0926,U+092C,U+0939,U+093C,U+0947,U+094B}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-el.woff2) format('woff2');unicode-range:U+038C,U+0395,U+0396,U+039C,U+039D,U+039F,U+03A0,U+03A4,U+03A7,U+03B5,U+03B6,U+03BD,U+03C0,U+03C4,U+03C7,U+03CC}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-he.woff2) format('woff2');unicode-range:U+05D1,U+05D3,U+05D4,U+05D5,U+05D6}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-th.woff2) format('woff2');unicode-range:U+0E0B,U+0E14,U+0E1A,U+0E2B,U+0E2D,U+0E40,U+0E4C}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-ka.woff2) format('woff2');unicode-range:U+10D1,U+10D3,U+10D4,U+10D6,U+10DD,U+10F0}
 @font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/inter-cyrillic-300-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -528,8 +533,9 @@ html.nm #loader.done{background:rgba(7,7,7,0);transition:background-color 1.05s 
 html.nm #loader .lh,html.nm #loader .hz,html.nm #dawn{display:none}
 #nmw{position:fixed;left:0;top:0;margin:0;white-space:nowrap;color:#fff;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;
   line-height:1.02;letter-spacing:.01em;opacity:0;will-change:transform,opacity;pointer-events:none;unicode-bidi:isolate}
-#nmw.in{animation:nmIn .22s cubic-bezier(.2,.7,.2,1) both}
-@keyframes nmIn{from{opacity:0;filter:blur(8px);translate:0 .14em}to{opacity:1;filter:none;translate:0 0}}
+#nmw.in{animation:nmIn .12s cubic-bezier(.2,.7,.2,1) both}
+#nmw.last{animation-duration:.3s}
+@keyframes nmIn{from{opacity:0;filter:blur(6px);translate:0 .08em}to{opacity:1;filter:none;translate:0 0}}
 /* while the word flies, its place in the heading is held open (already in its final position, just not drawn) */
 html.nm-hold #name .line:nth-child(2)>span{transform:none!important;transition:none!important;visibility:hidden}
 html.deep #loader .lh,html.deep #loader .hz,html.deep #dawn{display:none}
@@ -649,8 +655,8 @@ place();addEventListener('resize',function(){if(window.visualViewport&&Math.abs(
 var d=document.documentElement,el=document.getElementById('nmw');
 if(d.classList.contains('deep')||matchMedia('(prefers-reduced-motion: reduce)').matches||!el)return;
 d.classList.add('nm');
-// Japanese, Russian, Chinese, Arabic, Korean, Uzbek, and the name as it stands on the page
-var WORDS=['ベグゾド','Бехзод','别赫佐德','بهزود','베흐조드','Behzod','Bekhzod'],STEP=300,HOLD=450,FLY=1150;
+// Japanese, Russian, Chinese, Arabic, Korean, Hindi, Greek, Hebrew, Thai, Georgian, Uzbek, and the name as it stands on the page
+var WORDS=['ベグゾド','Бехзод','别赫佐德','بهزود','베흐조드','बेहज़ोद','ΜΠΕΧΖΟΝΤ','בהזוד','เบห์ซอด','ბეჰზოდ','Behzod','Bekhzod'],STEP=150,HOLD=520,FLY=1450;
 var opened=false;function open(){if(opened)return;opened=true;if(window.__skyOpen)window.__skyOpen();else window.__skyOpened=1;}
 function target(){return document.querySelector('#name .line:nth-child(2)>span')}
 // size of the heading's letters (the word appears at the same size it will land at)
@@ -659,7 +665,9 @@ function box(n){var r=document.createRange();r.selectNodeContents(n);return r.ge
 function center(){var W=innerWidth,H=innerHeight,f=fs();el.style.fontSize=f+'px';el.style.transform='none';
   var b=box(el);if(b.width>W*.86){f*=W*.86/b.width;el.style.fontSize=f+'px';b=box(el);}
   el.style.transform='translate3d('+((W-b.width)/2-b.left)+'px,'+((H-b.height)/2-b.top)+'px,0)';}
-function show(w){el.textContent=w;el.dir=/[\u0600-\u06FF]/.test(w)?'rtl':'ltr';center();el.classList.remove('in');void el.offsetWidth;el.classList.add('in');}
+function show(w,last){el.textContent=w;el.dir=/[\u0590-\u06FF]/.test(w)?'rtl':'ltr';
+  // Georgian keeps its own letters (capitals there are a different alphabet)
+  el.style.textTransform=/[\u10A0-\u10FF]/.test(w)?'none':'';center();el.classList.remove('in','last');void el.offsetWidth;el.classList.add('in');if(last)el.classList.add('last');}
 function photoReady(){var m=document.querySelector('.hero .bg picture img');return !!(m&&m.complete&&m.naturalWidth)}
 var flying=false;
 function fly(){var t=target();if(!t){open();return;}
@@ -669,14 +677,16 @@ function fly(){var t=target();if(!t){open();return;}
   // (they may still be settling while the page opens), so it lands exactly on them
   el.classList.remove('in');el.style.opacity='1';el.style.fontSize=f+'px';el.style.transform='none';var b0=box(el);
   var x0=(innerWidth-b0.width)/2-b0.left,y0=(innerHeight-b0.height)/2-b0.top,s0=performance.now();
-  function ez(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  // ease: cubic-bezier(.62,0,.12,1), a soft start and a long, gentle settle into place
+  function bz(a,b,t){return 3*a*(1-t)*(1-t)*t+3*b*(1-t)*t*t+t*t*t}
+  function ez(x){var lo=0,hi=1,m;for(var n=0;n<22;n++){m=(lo+hi)/2;if(bz(.62,.12,m)<x)lo=m;else hi=m;}return bz(0,1,(lo+hi)/2)}
   (function step(now){var k=Math.min(1,(now-s0)/FLY),e=ez(k),tb=box(t),x1=tb.left-b0.left,y1=tb.top-b0.top;
     el.style.transform='translate3d('+(x0+(x1-x0)*e)+'px,'+(y0+(y1-y0)*e)+'px,0)';
     if(k<1)requestAnimationFrame(step);else{d.classList.remove('nm-hold');el.style.opacity='0';el.textContent='';}})(s0);
   open();}
 var t0=performance.now();
 function run(){var i=0;
-  (function next(){show(WORDS[i]);
+  (function next(){show(WORDS[i],i===WORDS.length-1);
     if(i<WORDS.length-1){i++;setTimeout(next,STEP);return;}
     // the last word stays a moment; the photo must be ready before the black lifts (waits at most 1.5 s more)
     var w0=performance.now();(function wait(){if(photoReady()||performance.now()-w0>1500)setTimeout(fly,HOLD);else setTimeout(wait,60);})();})();}
