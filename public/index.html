@@ -353,6 +353,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .lz::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(243,241,236,.25);border-top-color:#F3F1EC;animation:spin .9s linear infinite;z-index:3;pointer-events:none;transition:opacity .4s}
 .lz.done::after{opacity:0;animation:none}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* endless motions (photo spinners, globes, clock, dots, scroll cue) rest while their part of the page is off screen,
+   so the browser has nothing to redraw there; they carry on from where they were when it comes back */
+.ap-off .lz::after,.ap-off .gi,.ap-off .gpulse,.ap-off .clock i::after,.ap-off .next-dots i,
+.hero.ap-off .scroll i,.hero.ap-off .scroll i::before,.hero.ap-off .scroll i::after,.hero.ap-off .kb{animation-play-state:paused}
 .rv{opacity:0;transform:translate3d(0,32px,0);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}
@@ -1095,9 +1099,16 @@ if(window.Lenis&&!RM&&FINE){
 {
   const parts=[document.getElementById('top'),...document.querySelectorAll('main>section'),document.querySelector('footer')].filter(Boolean);
   let held=null,lastLW=document.documentElement.clientWidth,clearT=0;
-  const where=()=>{const y=scrollY;for(let i=parts.length-1;i>=0;i--){const e=parts[i],t=e.getBoundingClientRect().top+y;if(y>=t-1){const h=Math.max(1,e.offsetHeight);return {i,f:Math.min(1,(y-t)/h)};}}return {i:0,f:0};};
-  let saved=where();
-  addEventListener('scroll',()=>{if(!held)saved=where();},{passive:true});
+  // Section tops and heights are measured once and again only when the layout changes (ResizeObserver),
+  // so a scroll event costs a little arithmetic and never forces the browser to lay the page out again.
+  let geo=[];const measureParts=()=>{const y=scrollY;geo=parts.map(e=>[e.getBoundingClientRect().top+y,Math.max(1,e.offsetHeight)]);};
+  const where=()=>{const y=scrollY;for(let i=geo.length-1;i>=0;i--){const t=geo[i][0];if(y>=t-1)return {i,f:Math.min(1,(y-t)/geo[i][1])};}return {i:0,f:0};};
+  measureParts();let saved=where(),geoT=0;
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(held)return;cancelAnimationFrame(geoT);geoT=requestAnimationFrame(()=>{measureParts();saved=where();});}).observe(document.body);
+  addEventListener('load',()=>{measureParts();saved=where();});
+  // the reading is taken once scrolling pauses: reading scrollY inside every scroll event would make the browser
+  // finish its layout early in the middle of the effects' own updates
+  let rdT=0;addEventListener('scroll',()=>{clearTimeout(rdT);rdT=setTimeout(()=>{if(!held)saved=where();},120);},{passive:true});
   addEventListener('resize',()=>{
     const lw=document.documentElement.clientWidth;
     if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;
@@ -1107,7 +1118,7 @@ if(window.Lenis&&!RM&&FINE){
       measure();const e=parts[held.i],t=e.getBoundingClientRect().top+scrollY,y=Math.round(t+held.f*e.offsetHeight);
       if(lenis&&lenis.resize)lenis.resize();if(Math.abs(scrollY-y)>1){if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'});}
       kick();}));
-    clearTimeout(clearT);clearT=setTimeout(()=>{held=null;saved=where();},500);
+    clearTimeout(clearT);clearT=setTimeout(()=>{held=null;measureParts();saved=where();},500);
   });
 }
 // phones: our own glide to the top. iPhone's built-in smooth scroll crawls through the last few hundred pixels,
@@ -1267,6 +1278,9 @@ let spyCur=-2,progV='';function polish(y,sy){
   if(cur!==spyCur){spyCur=cur;spyLinks.forEach((a,i)=>a.classList.toggle('on',i===cur));}
 }
 
+// ---- endless motions pause off screen (see .ap-off) ----
+if(window.IntersectionObserver){const apIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('ap-off',!e.isIntersecting)),{rootMargin:'15% 0px'});
+  document.querySelectorAll('header.hero,main>section,footer').forEach(el=>apIO.observe(el));}
 // ---- one motion engine for every device ----
 // Computers: Lenis already glides the page, so effects follow it 1:1.
 // Phones/tablets: the page scrolls natively (fastest, no hijacking) and every scroll-linked
