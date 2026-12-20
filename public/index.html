@@ -57,16 +57,8 @@ function s(){w=innerWidth;var h=innerHeight,m=sv();if(m>200&&m<h)h=m;d.style.set
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-he.woff2) format('woff2');unicode-range:U+05D1,U+05D3,U+05D4,U+05D5,U+05D6}
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-th.woff2) format('woff2');unicode-range:U+0E0B,U+0E14,U+0E1A,U+0E2B,U+0E2D,U+0E40,U+0E4C}
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-ka.woff2) format('woff2');unicode-range:U+10D1,U+10D3,U+10D4,U+10D6,U+10DD,U+10F0}
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-am.woff2) format('woff2');unicode-range:U+0532,U+0564,U+0565,U+0566,U+0570,U+0578}
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-bn.woff2) format('woff2');unicode-range:U+099C,U+09A6,U+09AC,U+09B9,U+09C7,U+09CB}
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-ta.woff2) format('woff2');unicode-range:U+0B9A,U+0BA4,U+0BAA,U+0BB9,U+0BC6,U+0BCB,U+0BCD}
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-gu.woff2) format('woff2');unicode-range:U+0A9D,U+0AA6,U+0AAC,U+0AB9,U+0AC7,U+0ACB}
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-pa.woff2) format('woff2');unicode-range:U+0A1C,U+0A26,U+0A2C,U+0A39,U+0A3C,U+0A47,U+0A4B}
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-te.woff2) format('woff2');unicode-range:U+0C1C,U+0C26,U+0C2C,U+0C39,U+0C46,U+0C4B,U+0C4D}
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-et.woff2) format('woff2');unicode-range:U+1205,U+1264,U+12DE,U+12F5}
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-kn.woff2) format('woff2');unicode-range:U+0C9C,U+0CA6,U+0CAC,U+0CB9,U+0CC6,U+0CCB,U+0CCD}
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-ml.woff2) format('woff2');unicode-range:U+0D26,U+0D2C,U+0D38,U+0D39,U+0D46,U+0D4B,U+0D4D}
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-si.woff2) format('woff2');unicode-range:U+0DAF,U+0DB6,U+0DC3,U+0DC4,U+0DCA,U+0DD9,U+0DDD}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/name-tz.woff2) format('woff2');unicode-range:U+2D31,U+2D37,U+2D3B,U+2D40,U+2D53,U+2D63}
 @font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/inter-cyrillic-300-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -665,9 +657,9 @@ place();addEventListener('resize',function(){if(window.visualViewport&&Math.abs(
 var d=document.documentElement,el=document.getElementById('nmw');
 if(d.classList.contains('deep')||matchMedia('(prefers-reduced-motion: reduce)').matches||!el)return;
 d.classList.add('nm');
-// Japanese, Russian, Chinese, Arabic, Korean, Hindi, Greek, Hebrew, Thai, Georgian, Armenian, Bengali, Tamil, Gujarati,
-// Punjabi, Telugu, Amharic, Kannada, Malayalam, Sinhala, Persian, Uzbek, and the name as it stands on the page
-var WORDS=['ベグゾド','Бехзод','别赫佐德','بهزود','베흐조드','बेहज़ोद','ΜΠΕΧΖΟΝΤ','בהזוד','เบห์ซอด','ბეჰზოდ','Բեհզոդ','বেহজোদ','பெஹ்சோத்','બેહઝોદ','ਬੇਹਜ਼ੋਦ','బెహ్జోద్','ቤህዞድ','ಬೆಹ್ಜೋದ್','ബെഹ്സോദ്','බෙහ්සෝද්','بهزاد','Behzod','Bekhzod'],STEP=72,HOLD=520,FLY=1450;
+// Japanese, German, Russian, Chinese, Spanish, Arabic, Korean, Turkish, Hindi, Greek, Lithuanian, Hebrew, Albanian, Thai,
+// Hungarian, Georgian, Polish, Amharic, Latvian, Tamazight, Uzbek, Persian, and the name as it stands on the page
+var WORDS=['ベグゾド','Bechsod','Бехзод','别赫佐德','Bejzod','بهزود','베흐조드','Behzat','बेहज़ोद','ΜΠΕΧΖΟΝΤ','Bechzodas','בהזוד','Behzodi','เบห์ซอด','Behzód','ბეჰზოდ','Bechzod','ቤህዞድ','Behzods','ⴱⴻⵀⵣⵓⴷ','Behzod','بهزاد','Bekhzod'],STEP=72,HOLD=520,FLY=1450;
 var opened=false;function open(){if(opened)return;opened=true;if(window.__skyOpen)window.__skyOpen();else window.__skyOpened=1;}
 function target(){return document.querySelector('#name .line:nth-child(2)>span')}
 // size of the heading's letters (the word appears at the same size it will land at)
@@ -676,9 +668,12 @@ function box(n){var r=document.createRange();r.selectNodeContents(n);return r.ge
 function center(){var W=innerWidth,H=innerHeight,f=fs();el.style.fontSize=f+'px';el.style.transform='none';
   var b=box(el);if(b.width>W*.86){f*=W*.86/b.width;el.style.fontSize=f+'px';b=box(el);}
   el.style.transform='translate3d('+((W-b.width)/2-b.left)+'px,'+((H-b.height)/2-b.top)+'px,0)';}
-function show(w,last,first){el.textContent=w;el.dir=/[\u0590-\u06FF]/.test(w)?'rtl':'ltr';
+// Tifinagh: some WebKit builds give these letters no width, so each letter gets its own box, as wide as the letter itself
+var TZ={'\u2D31':.779,'\u2D37':.689,'\u2D3B':.56,'\u2D40':.779,'\u2D53':.454,'\u2D63':.761};
+function show(w,last,first){if(/[\u2D30-\u2D7F]/.test(w)){el.textContent='';for(var c of w){var sp=document.createElement('span');sp.textContent=c;sp.style.cssText='display:inline-block;width:'+(TZ[c]||.7)+'em';el.appendChild(sp);}}else el.textContent=w;el.dir=/[\u0590-\u06FF]/.test(w)?'rtl':'ltr';
   // capitals only for Latin, Cyrillic and Greek (in Georgian or Armenian they would change the letters)
-  el.style.textTransform=/^[A-Za-z\u0400-\u04FF\u0370-\u03FF]+$/.test(w)?'':'none';center();
+  el.style.textTransform=/^[A-Za-z\u00C0-\u017F\u0400-\u04FF\u0370-\u03FF]+$/.test(w)?'':'none';
+  el.style.webkitTextStroke=/[\u2D30-\u2D7F]/.test(w)?'.05em currentColor':'';center();
   // the first and the last word fade in; the ones between change at once, fast
   el.classList.remove('in','last');if(first||last){void el.offsetWidth;el.classList.add('in');if(last)el.classList.add('last');}else el.style.opacity='1';}
 function photoReady(){var m=document.querySelector('.hero .bg picture img');return !!(m&&m.complete&&m.naturalWidth)}
