@@ -176,7 +176,7 @@ body.ready .hero .bg{transform:scale(1)}
 .hero h1{font-size:clamp(45px,8.9vw,160px)}
 /* the heading is as wide as its longer line; the second line ends where the first does (V and D line up) */
 .hero h1{width:fit-content;max-width:100%}
-.hero h1 .line:nth-child(2){text-align:right}
+.hero h1 .line:nth-child(2){text-align:right;margin-top:.09em}   /* a little air between the two lines */
 .line{display:block;overflow:hidden}
 .line>span{display:block}
 .line>span{transform:translateY(105%);transition:transform 1.3s cubic-bezier(.19,1,.22,1) .25s;will-change:transform}
