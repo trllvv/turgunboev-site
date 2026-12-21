@@ -1066,7 +1066,9 @@ function placeName(){
   const lh=hname.querySelector('.line').getBoundingClientRect().height;
   // a little below the sign (about a third of a line), never closer than 14px to the bottom edge
   let top=signY-lh*0.5+lh*0.34;
-  top=Math.max(90,Math.min(top,H-htxt.offsetHeight-14));
+  // on very short screens (iPhone SE) the hero is taller than the screen: keep the whole block above the visible bottom
+  const Hv=Math.min(H,innerHeight||H);
+  top=Math.max(90,Math.min(top,Hv-htxt.offsetHeight-14));
   htxt.style.top=top+'px';htxt.style.bottom='auto';
 }
 let lastW2=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth===lastW2&&matchMedia('(pointer:coarse)').matches)return;lastW2=innerWidth;placeName();});
