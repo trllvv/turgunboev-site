@@ -174,6 +174,9 @@ body.ready .hero .bg{transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,30,56,.30) 0%,rgba(16,30,56,.12) 9%,rgba(16,30,56,.03) 18%,rgba(16,30,56,0) 26%,rgba(7,7,7,0) 40%,rgba(7,7,7,.06) 50%,rgba(7,7,7,.16) 60%,rgba(7,7,7,.3) 70%,rgba(7,7,7,.46) 80%,rgba(7,7,7,.62) 90%,rgba(7,7,7,.74) 100%)}
 .hero .txt{position:absolute;left:0;right:0;bottom:clamp(28px,calc(var(--H,100vh)*0.06),64px);z-index:2}
 .hero h1{font-size:clamp(45px,8.9vw,160px)}
+/* the heading is as wide as its longer line; the second line ends where the first does (V and D line up) */
+.hero h1{width:fit-content;max-width:100%}
+.hero h1 .line:nth-child(2){text-align:right}
 .line{display:block;overflow:hidden}
 .line>span{display:block}
 .line>span{transform:translateY(105%);transition:transform 1.3s cubic-bezier(.19,1,.22,1) .25s;will-change:transform}
@@ -1061,8 +1064,9 @@ function placeName(){
   const W=hero.clientWidth,H=hero.clientHeight,sc=Math.max(W/1437,H/2560);
   const signY=(H-2560*sc)*0.72+1712*sc;
   const lh=hname.querySelector('.line').getBoundingClientRect().height;
-  let top=signY-lh*0.5;
-  top=Math.max(90,Math.min(top,H-htxt.offsetHeight-24));
+  // a little below the sign (about a third of a line), never closer than 14px to the bottom edge
+  let top=signY-lh*0.5+lh*0.34;
+  top=Math.max(90,Math.min(top,H-htxt.offsetHeight-14));
   htxt.style.top=top+'px';htxt.style.bottom='auto';
 }
 let lastW2=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth===lastW2&&matchMedia('(pointer:coarse)').matches)return;lastW2=innerWidth;placeName();});
