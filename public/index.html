@@ -679,11 +679,21 @@ function fs(){var t=target();return t?parseFloat(getComputedStyle(t).fontSize):M
 function box(n){var r=document.createRange();r.selectNodeContents(n);return r.getBoundingClientRect()}
 // every spelling stands on one fixed baseline (where the capitals of BEKHZOD are centred on the screen), so changing
 // scripts never moves the word up or down; only the horizontal centre is worked out per word
-var cx=0,cy=0;
+var cx=0,cy=0,cv=document.createElement('canvas').getContext('2d');
+// ink(): how far the drawn letters reach above (a) and below (d) the baseline; for Latin, Cyrillic and Greek
+// the capitals' height is used, so accents do not count. null when the browser cannot measure (then the baseline rule is used)
+function ink(w,size,caps){try{cv.font='400 '+size+'px Anton,Impact,sans-serif';var t=caps?'H':w,mm=cv.measureText(t);
+  var a=mm.actualBoundingBoxAscent,d=mm.actualBoundingBoxDescent;if(!(a+d>size*.25))return null;
+  if(caps){var lo=cv.measureText(w.toUpperCase());d=Math.max(0,Math.min(lo.actualBoundingBoxDescent,size*.05));}return {a:a,d:d};}catch(e){return null}}
 function center(){var W=innerWidth,H=innerHeight,F=fs(),f=F;el.style.fontSize=f+'px';el.style.transform='none';
   var b=box(el);if(b.width>W*.86){f*=W*.86/b.width;el.style.fontSize=f+'px';b=box(el);}
   var m=el.querySelector('.nmb'),bl=m?m.getBoundingClientRect().bottom:b.bottom;
-  cx=(W-b.width)/2-b.left;cy=H/2+F*.36-bl;
+  // the eye follows the middle of the drawn letters, not the line they sit on: Arabic and Georgian hang below it,
+  // Hebrew is short, Hungarian Ó has an accent. So each word's drawn middle is put on the same point of the screen
+  // (the middle of the capitals of BEKHZOD); accents above Latin capitals are left out of that middle. Words shown in
+  // capitals are measured as capitals (Cyrillic and Greek come from other fonts with their own capital height).
+  var v=ink(el.style.textTransform===''?el.textContent.toUpperCase():el.textContent,f,/^[A-Za-z\u00C0-\u017F]+$/.test(el.textContent)),k=ink('BEKHZOD',F,1);
+  cx=(W-b.width)/2-b.left;cy=(v&&k)?H/2+(v.a-v.d)/2-bl:H/2+F*.36-bl;
   el.style.transform='translate3d('+cx+'px,'+cy+'px,0)';}
 // Tifinagh: some WebKit builds give these letters no width, so each letter gets its own box, as wide as the letter itself
 var TZ={'\u2D31':.779,'\u2D37':.689,'\u2D3B':.56,'\u2D40':.779,'\u2D53':.454,'\u2D63':.761};
