@@ -544,7 +544,8 @@ html.nm #loader .lh,html.nm #loader .hz,html.nm #dawn{display:none}
   line-height:1.02;letter-spacing:.01em;opacity:0;will-change:transform,opacity;pointer-events:none;unicode-bidi:isolate}
 #nmw.in{animation:nmIn .12s cubic-bezier(.2,.7,.2,1) both}
 #nmw.last{animation-duration:.3s}
-@keyframes nmIn{from{opacity:0;filter:blur(6px);translate:0 .08em}to{opacity:1;filter:none;translate:0 0}}
+@keyframes nmIn{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+#nmw .nmb{display:inline-block;width:0;height:0}
 /* while the word flies, its place in the heading is held open (already in its final position, just not drawn) */
 html.nm-hold #name .line:nth-child(2)>span{transform:none!important;transition:none!important;visibility:hidden}
 html.deep #loader .lh,html.deep #loader .hz,html.deep #dawn{display:none}
@@ -672,12 +673,18 @@ function target(){return document.querySelector('#name .line:nth-child(2)>span')
 // size of the heading's letters (the word appears at the same size it will land at)
 function fs(){var t=target();return t?parseFloat(getComputedStyle(t).fontSize):Math.min(innerWidth*.2,160)}
 function box(n){var r=document.createRange();r.selectNodeContents(n);return r.getBoundingClientRect()}
-function center(){var W=innerWidth,H=innerHeight,f=fs();el.style.fontSize=f+'px';el.style.transform='none';
+// every spelling stands on one fixed baseline (where the capitals of BEKHZOD are centred on the screen), so changing
+// scripts never moves the word up or down; only the horizontal centre is worked out per word
+var cx=0,cy=0;
+function center(){var W=innerWidth,H=innerHeight,F=fs(),f=F;el.style.fontSize=f+'px';el.style.transform='none';
   var b=box(el);if(b.width>W*.86){f*=W*.86/b.width;el.style.fontSize=f+'px';b=box(el);}
-  el.style.transform='translate3d('+((W-b.width)/2-b.left)+'px,'+((H-b.height)/2-b.top)+'px,0)';}
+  var m=el.querySelector('.nmb'),bl=m?m.getBoundingClientRect().bottom:b.bottom;
+  cx=(W-b.width)/2-b.left;cy=H/2+F*.36-bl;
+  el.style.transform='translate3d('+cx+'px,'+cy+'px,0)';}
 // Tifinagh: some WebKit builds give these letters no width, so each letter gets its own box, as wide as the letter itself
 var TZ={'\u2D31':.779,'\u2D37':.689,'\u2D3B':.56,'\u2D40':.779,'\u2D53':.454,'\u2D63':.761};
-function show(w,last,first){if(/[\u2D30-\u2D7F]/.test(w)){el.textContent='';for(var c of w){var sp=document.createElement('span');sp.textContent=c;sp.style.cssText='display:inline-block;width:'+(TZ[c]||.7)+'em';el.appendChild(sp);}}else el.textContent=w;el.dir=/[\u0590-\u06FF]/.test(w)?'rtl':'ltr';
+function show(w,last,first){if(/[\u2D30-\u2D7F]/.test(w)){el.textContent='';for(var c of w){var sp=document.createElement('span');sp.textContent=c;sp.style.cssText='display:inline-block;width:'+(TZ[c]||.7)+'em';el.appendChild(sp);}}else el.textContent=w;
+  var mk=document.createElement('i');mk.className='nmb';el.appendChild(mk);   // marks the baselineel.dir=/[\u0590-\u06FF]/.test(w)?'rtl':'ltr';
   // capitals only for Latin, Cyrillic and Greek (in Georgian or Armenian they would change the letters)
   el.style.textTransform=/^[A-Za-z\u00C0-\u017F\u0400-\u04FF\u0370-\u03FF]+$/.test(w)?'':'none';
   el.style.webkitTextStroke=/[\u2D30-\u2D7F]/.test(w)?'.05em currentColor':'';center();
@@ -690,8 +697,9 @@ function fly(){var t=target();if(!t){open();return;}
   var f=parseFloat(getComputedStyle(t).fontSize);el.style.color=getComputedStyle(t).color;
   // the word is re-centred at the heading's size, then follows the heading's letters frame by frame
   // (they may still be settling while the page opens), so it lands exactly on them
-  el.classList.remove('in');el.style.opacity='1';el.style.fontSize=f+'px';el.style.transform='none';var b0=box(el);
-  var x0=(innerWidth-b0.width)/2-b0.left,y0=(innerHeight-b0.height)/2-b0.top,s0=performance.now();
+  // the flight starts exactly where the word stands now
+  el.classList.remove('in');el.style.opacity='1';var x0=cx,y0=cy;el.style.fontSize=f+'px';el.style.transform='none';var b0=box(el);
+  el.style.transform='translate3d('+x0+'px,'+y0+'px,0)';var s0=performance.now();
   // ease: cubic-bezier(.62,0,.12,1), a soft start and a long, gentle settle into place
   function bz(a,b,t){return 3*a*(1-t)*(1-t)*t+3*b*(1-t)*t*t+t*t*t}
   function ez(x){var lo=0,hi=1,m;for(var n=0;n<22;n++){m=(lo+hi)/2;if(bz(.62,.12,m)<x)lo=m;else hi=m;}return bz(0,1,(lo+hi)/2)}
