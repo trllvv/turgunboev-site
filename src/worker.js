@@ -47,7 +47,8 @@ async function logVisit(request, env, url) {
     os: p.os, osv: p.osv, browser: p.browser, bver: p.bver, device: p.device,
     model: str(d.mo, 40), screen: str(d.sc, 20), tz: str(d.tz, 40),
     ref: str(d.r, 80), langs: list(d.ls, 12, 3).join('>'), secs: list(d.se, 10, 12).join(','),
-    maxsec: str(d.mx, 12), dur: num(d.du, 86400), pages: num(d.pg, 500)
+    maxsec: str(d.mx, 12), dur: num(d.du, 86400), pages: num(d.pg, 500),
+    stime: /^[a-z]{1,12}:\d{1,5}(,[a-z]{1,12}:\d{1,5}){0,9}$/.test(d.st || '') ? d.st : ''
   };
   await store(env).fetch('https://do/log', { method: 'POST', body: JSON.stringify(row) });
   return new Response(null, { status: 204, headers: nocache });
@@ -89,15 +90,19 @@ export class VisitLog {
       sid TEXT PRIMARY KEY, first INTEGER, last INTEGER, country TEXT, city TEXT, region TEXT,
       os TEXT, osv TEXT, browser TEXT, bver TEXT, device TEXT, model TEXT, screen TEXT, tz TEXT,
       ref TEXT, langs TEXT, secs TEXT, maxsec TEXT, dur INTEGER, pages INTEGER)`);
+    // seconds spent in each section ("about:40,early:25"), added Dec 2026
+    try { this.sql.exec('ALTER TABLE visits ADD COLUMN stime TEXT'); } catch {}
   }
   async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === '/log') {
       const r = await request.json(), now = Date.now();
-      const old = this.sql.exec('SELECT first, dur, pages FROM visits WHERE sid = ?', r.sid).toArray()[0];
-      this.sql.exec(`INSERT OR REPLACE INTO visits VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      const old = this.sql.exec('SELECT first, dur, pages, stime FROM visits WHERE sid = ?', r.sid).toArray()[0];
+      this.sql.exec(`INSERT OR REPLACE INTO visits (sid, first, last, country, city, region, os, osv, browser, bver, device,
+        model, screen, tz, ref, langs, secs, maxsec, dur, pages, stime) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
         r.sid, old ? old.first : now, now, r.country, r.city, r.region, r.os, r.osv, r.browser, r.bver, r.device,
-        r.model, r.screen, r.tz, r.ref, r.langs, r.secs, r.maxsec, Math.max(r.dur, old ? old.dur : 0), Math.max(r.pages, old ? old.pages : 0));
+        r.model, r.screen, r.tz, r.ref, r.langs, r.secs, r.maxsec, Math.max(r.dur, old ? old.dur : 0), Math.max(r.pages, old ? old.pages : 0),
+        r.stime || (old ? old.stime : '') || '');
       if (Math.random() < 0.02) this.sql.exec('DELETE FROM visits WHERE last < ?', now - 90 * 864e5);
       return new Response(null, { status: 204 });
     }
