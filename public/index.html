@@ -111,6 +111,9 @@ html.stl nav::before{border-bottom-color:rgba(243,241,236,.08)}
 /* hero photo: no frozen GPU snapshot, so iPhone keeps it pin-sharp while it zooms */
 [data-par]{will-change:transform}
 .media{contain:paint}
+/* sections far from the screen are not drawn every frame (their size is measured once first, so nothing moves) */
+#now,#projects,#contact,footer{contain-intrinsic-size:auto 900px}
+html.cv #now,html.cv #projects,html.cv #contact,html.cv footer{content-visibility:auto}
 /* connection notice */
 #net{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:120;transform:translate(-50%,140%);display:flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:999px;background:rgba(18,18,18,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(243,241,236,.12);color:#F3F1EC;font:500 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;pointer-events:none;opacity:0;transition:transform .7s cubic-bezier(.19,1,.22,1),opacity .5s}
 #net.show{transform:translate(-50%,0);opacity:1}
@@ -322,9 +325,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:
 /* motion v2 */
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite;will-change:transform}
+body::after{content:"";position:fixed;inset:-8%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite;will-change:transform}
 @media (hover:none),(pointer:coarse){body::after{display:none}}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-5.17%,3.45%)}40%{transform:translate(3.45%,-5.17%)}60%{transform:translate(-3.45%,-1.72%)}80%{transform:translate(5.17%,5.17%)}100%{transform:translate(0,0)}}
 .ln{display:block;overflow:hidden;padding-bottom:.05em;margin-bottom:-.05em}
 .ln>span{display:block;transform:translateY(110%) rotate(3deg);transform-origin:0 0;transition:transform 1.3s var(--ease)}
 .sr.in .ln>span{transform:none}
@@ -364,6 +367,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
    so the browser has nothing to redraw there; they carry on from where they were when it comes back */
 .ap-off .lz::after,.ap-off .gi,.ap-off .gpulse,.ap-off .clock i::after,.ap-off .next-dots i,
 .hero.ap-off .scroll i,.hero.ap-off .scroll i::before,.hero.ap-off .scroll i::after,.hero.ap-off .kb{animation-play-state:paused}
+main>section.ap-off *,main>section.ap-off *::before,main>section.ap-off *::after,footer.ap-off *,footer.ap-off *::after,#net:not(.show) i::after{animation-play-state:paused!important}
 .rv{opacity:0;transform:translate3d(0,32px,0);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}
@@ -1046,9 +1050,16 @@ document.querySelectorAll('.clip').forEach(el=>ioc.observe(el.parentElement));
 // safety net: a fast flick or a jump from the menu can skip past a block between two frames,
 // so once scrolling settles, anything already passed or on screen is shown and its photos start loading
 let catchT=0;const catchUp=()=>{const vh=innerHeight;
-  document.querySelectorAll('.rv:not(.in),.clip:not(.in),h2.sr:not(.in)').forEach(e=>{const r=(e.classList.contains('clip')?e.parentElement:e).getBoundingClientRect();if(r.top<vh&&r.height)e.classList.add('in');});
+  const far=new Map();const isFar=e=>{const s=e.closest('main>section,footer');if(!s)return false;if(!far.has(s))far.set(s,s.getBoundingClientRect().top>vh);return far.get(s);};
+  document.querySelectorAll('.rv:not(.in),.clip:not(.in),h2.sr:not(.in)').forEach(e=>{if(isFar(e))return;const r=(e.classList.contains('clip')?e.parentElement:e).getBoundingClientRect();if(r.top<vh&&r.height)e.classList.add('in');});
   document.querySelectorAll('img[data-src]').forEach(i=>{const r=(i.closest('.strip')||i).getBoundingClientRect();if(r.top<vh*1.5)startImg(i);});};
 addEventListener('scroll',()=>{clearTimeout(catchT);catchT=setTimeout(catchUp,160);},{passive:true});
+// skip drawing far-away sections once the whole page has been laid out at this width (sizes are remembered, so nothing jumps);
+// when the width changes, everything is laid out again first
+const cvOn=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('cv')));
+if(window.CSS&&CSS.supports&&CSS.supports('content-visibility','auto')){let cvW=innerWidth,cvT=0;
+  Promise.all([new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r)),document.fonts?document.fonts.ready:0]).then(()=>setTimeout(cvOn,300));
+  addEventListener('resize',()=>{if(innerWidth===cvW)return;cvW=innerWidth;document.documentElement.classList.remove('cv');clearTimeout(cvT);cvT=setTimeout(cvOn,400);});}
 
 const reel=document.getElementById('early'),strip=document.getElementById('strip'),bar=document.getElementById('bar');
 const mobile=matchMedia('(max-width:900px)');
@@ -1123,7 +1134,11 @@ let lenis=null;
 if(window.Lenis&&!RM&&FINE){
   lenis=new Lenis({lerp:0.085,wheelMultiplier:1});
   lenis.stop();
-  const loop=t=>{lenis.raf(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+  // the glide only runs while the page is moving (and a moment after), so a still page uses no power and every frame is free for the next scroll
+  let lOn=false,lQ=0;const loop=t=>{lenis.raf(t);if(lenis.isScrolling)lQ=0;else lQ++;if(lQ<45)requestAnimationFrame(loop);else lOn=false;};
+  const wake=()=>{lQ=0;if(!lOn){lOn=true;requestAnimationFrame(loop);}};wake();
+  ['wheel','touchstart','keydown','pointerdown','scroll'].forEach(n=>addEventListener(n,wake,{passive:true,capture:true}));
+  ['scrollTo','start','resize'].forEach(k=>{const f=lenis[k];if(typeof f==='function')lenis[k]=function(){wake();return f.apply(this,arguments);};});
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
     const id=a.getAttribute('href');const el=id==='#top'?0:document.querySelector(id);
     if(el!==null){e.preventDefault();if(id==='#top'){hideMeta();lenis.scrollTo(0,{duration:1.6,onComplete:()=>riseMeta(120)});setTimeout(()=>{if(metaKids.some(k=>k.style.opacity==='0'))riseMeta();},2400);return;}
@@ -1210,7 +1225,10 @@ if(FINE&&!RM){
   const cur=document.getElementById('cur');let mx=-100,my=-100,cx=mx,cy=my;
   addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.classList.add('on')},{passive:true});
   document.addEventListener('mouseleave',()=>cur.classList.remove('on'));
-  const tick=()=>{cx+=(mx-cx)*0.18;cy+=(my-cy)*0.18;cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)';requestAnimationFrame(tick)};tick();
+  // the ring follows the pointer and rests once it has caught up (no work while the mouse is still)
+  let cOn=false;const tick=()=>{cx+=(mx-cx)*0.18;cy+=(my-cy)*0.18;if(Math.abs(mx-cx)<0.1&&Math.abs(my-cy)<0.1){cx=mx;cy=my;cOn=false;}
+    cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)';if(cOn)requestAnimationFrame(tick)};
+  const cWake=()=>{if(!cOn){cOn=true;requestAnimationFrame(tick);}};addEventListener('mousemove',cWake,{passive:true});cWake();
   document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
   
 }
@@ -1334,7 +1352,9 @@ let spyCur=-2,progV='';function polish(y,sy){
 
 // ---- endless motions pause off screen (see .ap-off) ----
 if(window.IntersectionObserver){const apIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('ap-off',!e.isIntersecting)),{rootMargin:'15% 0px'});
-  document.querySelectorAll('header.hero,main>section,footer').forEach(el=>apIO.observe(el));}
+  document.querySelectorAll('main>section,footer').forEach(el=>apIO.observe(el));}
+// the hero stays pinned under the page, so it never leaves the screen: its endless motions rest once the page has covered it
+let heroOff=null;const heroRest=y=>{const off=y>Math.max(SVH,heroEl.offsetHeight)*1.02;if(off!==heroOff){heroOff=off;heroEl.classList.toggle('ap-off',off);}};
 // ---- one motion engine for every device ----
 // Computers: Lenis already glides the page, so effects follow it 1:1.
 // Phones/tablets: the page scrolls natively (fastest, no hijacking) and every scroll-linked
@@ -1345,7 +1365,7 @@ const GLIDE=1;let sy=scrollY,running=false,lt=0;
 function step(t){
   const y=scrollY,dt=lt?Math.min(64,t-lt):16.7;lt=t;
   if(GLIDE>=1||RM)sy=y;else{sy+=(y-sy)*(1-Math.pow(1-GLIDE,dt/16.7));if(Math.abs(y-sy)<0.15)sy=y;}
-  frame(y,RM?y:sy);if(!RM&&!STL)heroFx(sy);wrFx(y);polish(y,sy);
+  frame(y,RM?y:sy);if(!RM&&!STL)heroFx(sy);wrFx(y);polish(y,sy);heroRest(y);
   if(sy!==y)requestAnimationFrame(step);else{running=false;lt=0;}
 }
 function kick(){if(!running){running=true;requestAnimationFrame(step);}}
