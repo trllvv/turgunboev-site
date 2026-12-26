@@ -2,11 +2,35 @@
 // 1. One address for the site: www.turgunboev.com -> turgunboev.com (permanent redirect).
 // 2. A small, private visit log: the page sends anonymous visit facts to /api/v (no cookies, no IP stored),
 //    kept for 90 days in a SQLite Durable Object; the owner reads them from /api/visits with a key.
-// 3. Everything else is served straight from the static files in ./public.
+// 3. Old file addresses that Google still remembers: renamed files move to the new name (301),
+//    removed files answer 410 Gone so Google drops them sooner (see OLD_FILES).
+// 4. Everything else is served straight from the static files in ./public.
 
 // SHA-256 of the owner's read key (the key itself is not in this public code)
 const READ_KEY_SHA256 = '4ed45e7a9bdc9462542eca7e87a0c5812c73ba862ac4c224ae6edd1d585a0893';
 const SITE_HOST = 'turgunboev.com';
+
+// Files removed or renamed in redesigns (Nov to Dec 2026). A string is the file that replaced it;
+// null means the file is gone for good.
+const OLD_FILES = {
+  '/img/og.jpg': '/img/og-2026.jpg',
+  '/img/g7-gym-900.webp': '/img/g7-gym-600.webp',
+  '/img/n-class.webp': '/img/n-class2.webp',
+  '/img/n-class-760.webp': '/img/n-class2-760.webp',
+  '/img/n-techstars.webp': '/img/n-techstars2.webp',
+  '/img/n-camera-760.webp': '/img/n-camera-tile-760.webp',
+  '/img/n-cifs-760.webp': '/img/n-cifs-tile-760.webp',
+  '/img/jus.webp': null, '/img/jus-900.webp': null,
+  '/img/g5-sea.webp': null, '/img/g5-sea-900.webp': null,
+  '/img/n-football.webp': null, '/img/n-football-760.webp': null,
+  '/img/t-passport.webp': null, '/img/t-passport-760.webp': null,
+  '/img/earth-2048.webp': null, '/img/earth-4096.webp': null,
+  '/img/clouds-2048.webp': null, '/img/clouds-4096.webp': null,
+  '/img/pin-fukuoka.webp': null, '/img/pin-tashkent.webp': null,
+  '/fonts/name-am.woff2': null, '/fonts/name-bn.woff2': null, '/fonts/name-gu.woff2': null,
+  '/fonts/name-kn.woff2': null, '/fonts/name-ml.woff2': null, '/fonts/name-pa.woff2': null,
+  '/fonts/name-si.woff2': null, '/fonts/name-ta.woff2': null, '/fonts/name-te.woff2': null
+};
 
 export default {
   async fetch(request, env) {
@@ -18,6 +42,11 @@ export default {
     }
     if (url.pathname === '/api/v') return logVisit(request, env, url);
     if (url.pathname === '/api/visits') return readVisits(request, env, url);
+    if (Object.hasOwn(OLD_FILES, url.pathname)) {
+      const to = OLD_FILES[url.pathname];
+      if (to) return Response.redirect('https://' + SITE_HOST + to, 301);
+      return new Response('Gone', { status: 410, headers: { 'cache-control': 'public, max-age=86400', 'x-robots-tag': 'noindex' } });
+    }
     return env.ASSETS.fetch(request);
   }
 };
