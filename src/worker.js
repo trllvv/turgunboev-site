@@ -70,6 +70,8 @@ async function logVisit(request, env, url) {
   const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
   const num = (v, max) => (Number.isFinite(+v) ? Math.max(0, Math.min(max, Math.round(+v))) : 0);
   const list = (v, n, len) => (Array.isArray(v) ? v.slice(0, n).map(x => str(String(x), len)) : []);
+  // "name:number,name:number" and nothing else
+  const pairs = (v, n) => (typeof v === 'string' ? v.split(',').filter(x => /^[a-z0-9-]{1,24}:\d{1,6}$/.test(x)).slice(0, n).join(',') : '');
   const row = {
     sid: d.s,
     country: str(cf.country, 4), city: str(cf.city, 60), region: str(cf.region, 60),
@@ -77,7 +79,11 @@ async function logVisit(request, env, url) {
     model: str(d.mo, 40), screen: str(d.sc, 20), tz: str(d.tz, 40),
     ref: str(d.r, 80), langs: list(d.ls, 12, 3).join('>'), secs: list(d.se, 10, 12).join(','),
     maxsec: str(d.mx, 12), dur: num(d.du, 86400), pages: num(d.pg, 500),
-    stime: /^[a-z]{1,12}:\d{1,5}(,[a-z]{1,12}:\d{1,5}){0,9}$/.test(d.st || '') ? d.st : ''
+    stime: /^[a-z]{1,12}:\d{1,5}(,[a-z]{1,12}:\d{1,5}){0,9}$/.test(d.st || '') ? d.st : '',
+    // new or returning (random number), link mark (?s=tg), links pressed, photos looked at (seconds), opening speed (ms)
+    vid: /^[a-z0-9]{12,24}$/.test(d.v || '') ? d.v : '',
+    src: /^[a-z0-9]{1,12}$/.test(d.sr || '') ? d.sr : '',
+    clicks: pairs(d.ck, 6), photos: pairs(d.ph, 60), perf: pairs(d.pf, 2)
   };
   await store(env).fetch('https://do/log', { method: 'POST', body: JSON.stringify(row) });
   return new Response(null, { status: 204, headers: nocache });
@@ -111,6 +117,8 @@ function parseUA(ua) {
   return { os, osv, browser, bver, device };
 }
 
+const EXTRA = ['vid', 'src', 'clicks', 'photos', 'perf'];
+
 // The visit log: one row per visit (a visit continues across language switches in the same tab)
 export class VisitLog {
   constructor(state) {
@@ -121,17 +129,19 @@ export class VisitLog {
       ref TEXT, langs TEXT, secs TEXT, maxsec TEXT, dur INTEGER, pages INTEGER)`);
     // seconds spent in each section ("about:40,early:25"), added Dec 2026
     try { this.sql.exec('ALTER TABLE visits ADD COLUMN stime TEXT'); } catch {}
+    // visitor number, link mark, links pressed, photos looked at, opening speed, added late Dec 2026
+    for (const c of EXTRA) { try { this.sql.exec(`ALTER TABLE visits ADD COLUMN ${c} TEXT`); } catch {} }
   }
   async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === '/log') {
       const r = await request.json(), now = Date.now();
-      const old = this.sql.exec('SELECT first, dur, pages, stime FROM visits WHERE sid = ?', r.sid).toArray()[0];
+      const old = this.sql.exec('SELECT * FROM visits WHERE sid = ?', r.sid).toArray()[0];
       this.sql.exec(`INSERT OR REPLACE INTO visits (sid, first, last, country, city, region, os, osv, browser, bver, device,
-        model, screen, tz, ref, langs, secs, maxsec, dur, pages, stime) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        model, screen, tz, ref, langs, secs, maxsec, dur, pages, stime, ${EXTRA.join(', ')}) VALUES (${Array(21 + EXTRA.length).fill('?').join(',')})`,
         r.sid, old ? old.first : now, now, r.country, r.city, r.region, r.os, r.osv, r.browser, r.bver, r.device,
         r.model, r.screen, r.tz, r.ref, r.langs, r.secs, r.maxsec, Math.max(r.dur, old ? old.dur : 0), Math.max(r.pages, old ? old.pages : 0),
-        r.stime || (old ? old.stime : '') || '');
+        r.stime || (old ? old.stime : '') || '', ...EXTRA.map(k => r[k] || (old ? old[k] : '') || ''));
       if (Math.random() < 0.02) this.sql.exec('DELETE FROM visits WHERE last < ?', now - 90 * 864e5);
       return new Response(null, { status: 204 });
     }
