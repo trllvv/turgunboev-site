@@ -87,11 +87,11 @@ a,button,.ph-btn,.shot{touch-action:manipulation;-webkit-tap-highlight-color:tra
 /* the name breaks apart as the page scrolls: every letter is a copy laid exactly over the real one, and each flies off its own way */
 html.scx.stl #scat{animation:scOn linear both;animation-timeline:scroll(root);animation-range:0 3px}
 html.scx.stl #name{animation:scOff linear both;animation-timeline:scroll(root);animation-range:0 3px}
-html.scx.stl #scat i{animation-name:scFly,scFade;animation-timing-function:cubic-bezier(.45,0,.55,1),linear;animation-fill-mode:both;animation-duration:auto;animation-timeline:scroll(root),scroll(root);
-  animation-range:calc(var(--H,100vh)*var(--s)) calc(var(--H,100vh)*.9),calc(var(--H,100vh)*.5) calc(var(--H,100vh)*.92)}
+html.scx.stl #scat i{animation-name:scFly,scFade;animation-timing-function:cubic-bezier(.3,.35,.55,1),linear;animation-fill-mode:both;animation-duration:auto;animation-timeline:scroll(root),scroll(root);
+  animation-range:calc(var(--H,100vh)*var(--s)) calc(var(--H,100vh)*var(--e)),calc(var(--H,100vh)*var(--f)) calc(var(--H,100vh)*var(--e))}
 @keyframes scOn{0%{visibility:hidden}1%,100%{visibility:visible}}
 @keyframes scOff{0%{visibility:visible}1%,100%{visibility:hidden}}
-@keyframes scFly{from{transform:none}to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r))}}
+@keyframes scFly{from{transform:none}to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r)) scale(var(--sc,1))}}
 @keyframes scFade{from{opacity:1}to{opacity:0}}
   html.stl #heroShade{animation:stlShade linear both;animation-timeline:scroll(root);animation-range:0 calc(var(--H,100vh)*1)}
   html.stl nav::before{opacity:0;animation:stlNav linear both;animation-timeline:scroll(root);animation-range:calc(var(--H,100vh)*0.55) calc(var(--H,100vh)*0.9)}
@@ -1380,28 +1380,41 @@ const STL=!RM&&window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scrol
 const scat=(()=>{if(RM)return null;
   const box=document.createElement('div');box.id='scat';box.setAttribute('aria-hidden','true');hero.appendChild(box);
   let L=[],on=false,built=false;
+  // Each letter bursts away in its own direction across the upper half circle (spread evenly, so it never looks bunched),
+  // turning and growing a little. The burst starts fast and eases out, and every letter is off the screen within
+  // a fifth of a screen of scroll.
   function build(){
-    let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-    const hr=hero.getBoundingClientRect(),tf=getComputedStyle(htxt).transform,oy=tf&&tf!=='none'?new DOMMatrixReadOnly(tf).m42:0;
-    const frag=document.createDocumentFragment();L=[];
+    const hr=hero.getBoundingClientRect(),tf=getComputedStyle(htxt).transform,oy=tf&&tf!=='none'?new DOMMatrixReadOnly(tf).m42:0,H=SVH,W=innerWidth;
+    const G=[];
     hname.querySelectorAll('.line>span').forEach((sp,li)=>{const tn=sp.firstChild;if(!tn||tn.nodeType!==3)return;
       const cs=getComputedStyle(sp),t=tn.data,rg=document.createRange();
-      for(let k=0;k<t.length;k++){if(t[k]===' ')continue;rg.setStart(tn,k);rg.setEnd(tn,k+1);const r=rg.getBoundingClientRect();if(!r.width)continue;
-        const i=document.createElement('i');i.textContent=t[k];
-        const dx=(rnd()-.5)*2*.36,dy=-(.5+rnd()*.85),rt=(rnd()-.5)*70,st=rnd()*.22;
-        i.style.cssText='left:'+(r.left-hr.left).toFixed(2)+'px;top:'+(r.top-hr.top-oy).toFixed(2)+'px;height:'+r.height.toFixed(2)+'px;line-height:'+r.height.toFixed(2)+'px;'+
-          'font-family:'+cs.fontFamily+';font-size:'+cs.fontSize+';font-weight:'+cs.fontWeight+';font-style:'+cs.fontStyle+';font-stretch:'+cs.fontStretch+';letter-spacing:'+cs.letterSpacing+
-          ';text-transform:'+cs.textTransform+';color:'+cs.color+';--dx:'+(dx*100).toFixed(2)+'vw;--dy:calc(var(--H,100vh)*'+dy.toFixed(3)+');--r:'+rt.toFixed(1)+'deg;--s:'+st.toFixed(3);
-        frag.appendChild(i);L.push({el:i,dx,dy,rt,st});}
+      for(let k=0;k<t.length;k++){if(t[k]===' ')continue;rg.setStart(tn,k);rg.setEnd(tn,k+1);const r=rg.getBoundingClientRect();if(r.width)G.push({ch:t[k],r,cs,li});}
     });
+    if(!G.length)return;
+    const x0=Math.min(...G.map(g=>g.r.left)),x1=Math.max(...G.map(g=>g.r.right)),cx=(x0+x1)/2,hw=Math.max(1,(x1-x0)/2);
+    const frag=document.createDocumentFragment();L=[];
+    let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+    for(const g of G){const r=g.r,cs=g.cs,n=Math.max(-1,Math.min(1,((r.left+r.right)/2-cx)/hw)),a=Math.abs(n);
+      const top=r.top-hr.top-oy;
+      // golden angle: each next letter takes a very different direction in the upper half circle, so none bunch up
+      const gi=L.length,ang=-Math.PI*(.06+.88*((gi*.618034)%1)),D=Math.hypot(W,H);
+      const dx=Math.cos(ang)*D/W,dy=Math.sin(ang)*D/H-(top/H)*.3,rt=(rnd()-.5)*100,sc=.9+rnd()*.5;
+      const st=.005+rnd()*.025,en=st+.17,fd=st+(en-st)*.55;
+      const i=document.createElement('i');i.textContent=g.ch;
+      i.style.cssText='left:'+(r.left-hr.left).toFixed(2)+'px;top:'+top.toFixed(2)+'px;height:'+r.height.toFixed(2)+'px;line-height:'+r.height.toFixed(2)+'px;'+
+        'font-family:'+cs.fontFamily+';font-size:'+cs.fontSize+';font-weight:'+cs.fontWeight+';font-style:'+cs.fontStyle+';font-stretch:'+cs.fontStretch+';letter-spacing:'+cs.letterSpacing+
+        ';text-transform:'+cs.textTransform+';color:'+cs.color+';--dx:'+(dx*100).toFixed(2)+'vw;--dy:calc(var(--H,100vh)*'+dy.toFixed(3)+');--r:'+rt.toFixed(1)+'deg;--sc:'+sc.toFixed(2)+';--s:'+st.toFixed(3)+';--e:'+en.toFixed(3)+';--f:'+fd.toFixed(3);
+      frag.appendChild(i);L.push({el:i,dx,dy,rt,sc,st,en,fd});}
     box.textContent='';box.appendChild(frag);built=true;
   }
   // without a scroll timeline: same paths, moved by the hero loop
-  const ease=q=>q*q*(3-2*q);
+  // same curve as the CSS one: cubic-bezier(.3,.35,.55,1)
+  const bz=(x1,y1,x2,y2)=>t=>{let u=t;for(let k=0;k<6;k++){const x=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u-t,dx=3*(1-u)*(1-u)*x1+6*(1-u)*u*(x2-x1)+3*u*u*(1-x2);if(Math.abs(dx)<1e-6)break;u=Math.min(1,Math.max(0,u-x/dx));}
+    return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u;},ease=bz(.3,.35,.55,1);
   function fx(y){if(STL||!on)return;const H=SVH,show=y>=3;box.style.visibility=show?'visible':'hidden';hname.style.visibility=show?'hidden':'';if(!show)return;
-    const W=innerWidth,f=Math.min(1,Math.max(0,(y-H*.5)/(H*.42)));
-    for(const o of L){const q=Math.min(1,Math.max(0,(y-H*o.st)/(H*(.9-o.st)))),e=ease(q);
-      o.el.style.transform='translate3d('+(o.dx*W*e).toFixed(1)+'px,'+(o.dy*H*e).toFixed(1)+'px,0) rotate('+(o.rt*e).toFixed(2)+'deg)';o.el.style.opacity=(1-f).toFixed(3);}}
+    const W=innerWidth;
+    for(const o of L){const q=Math.min(1,Math.max(0,(y-H*o.st)/(H*(o.en-o.st)))),e=ease(q),f=Math.min(1,Math.max(0,(y-H*o.fd)/(H*(o.en-o.fd))));
+      o.el.style.transform='translate3d('+(o.dx*W*e).toFixed(1)+'px,'+(o.dy*H*e).toFixed(1)+'px,0) rotate('+(o.rt*e).toFixed(2)+'deg) scale('+(1+(o.sc-1)*e).toFixed(3)+')';o.el.style.opacity=(1-f).toFixed(3);}}
   function start(){if(on)return;if(scrollY>2){addEventListener('scroll',function w(){if(scrollY<=2){removeEventListener('scroll',w);start();}},{passive:true});return;}
     build();on=true;document.documentElement.classList.add('scx');}
   // begin after the intro has handed over and the name has fully risen
