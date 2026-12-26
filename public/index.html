@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script id="langGo">try{var l=localStorage.getItem('tb_lang'),n=(performance.getEntriesByType('navigation')[0]||{}).type;if(n!=='back_forward'&&l&&l!=='en'&&/^(ja|uz|ru|fr|de|es|ar|zh|ko|it|pt)$/.test(l)&&location.pathname==='/')location.replace('/'+l+'/'+location.hash)}catch(e){}</script>
+<script id="langGo">try{var l=localStorage.getItem('tb_lang'),n=(performance.getEntriesByType('navigation')[0]||{}).type;if(n!=='back_forward'&&l&&l!=='en'&&/^(ja|uz|ru|fr|de|es|ar|zh|ko|it|pt)$/.test(l)&&location.pathname==='/')location.replace('/'+l+'/'+location.search+location.hash)}catch(e){}</script>
 <script>(function(){var d=document.documentElement,w=innerWidth,f=matchMedia('(pointer:fine)').matches;function sv(){var h=0;try{if(!f&&window.CSS&&CSS.supports('height','100svh')){var p=document.createElement('i');p.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';(document.body||d).appendChild(p);h=p.offsetHeight;p.remove();}}catch(e){}return h}
 function s(){w=innerWidth;var h=innerHeight,m=sv();if(m>200&&m<h)h=m;d.style.setProperty('--H',h+'px')}s();addEventListener('DOMContentLoaded',s);addEventListener('resize',function(){if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(f||innerWidth!==w)s()});addEventListener('orientationchange',function(){setTimeout(s,350)});})()</script>
 
@@ -448,6 +448,7 @@ main>section.ap-off *,main>section.ap-off *::before,main>section.ap-off *::after
 .btn.fill:hover{color:var(--fg)}
 footer{border-top:1px solid var(--line);padding:32px 0;font-size:13px;color:var(--mut)}
 footer .wrap{display:block}
+footer .foot-note{margin:18px 0 0;font-size:12px;color:var(--mut)}
 footer .soc{display:flex;gap:28px;letter-spacing:.16em;text-transform:uppercase}
 footer a:hover{color:var(--fg)}
 
@@ -1002,6 +1003,7 @@ i=document.querySelector('.feat-media img');i.dataset.src=J[s][0];i.dataset.srcs
       </div>
       <a href="#top" class="totop">Back to top <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
+    <p class="foot-note">This site keeps anonymous visit statistics.</p>
   </div>
 </footer>
 
@@ -1509,11 +1511,17 @@ var w=innerWidth,t=0;addEventListener('resize',function(){if(innerWidth===w)retu
 </script>
 <script>
 // Private visit log for the site owner: how long a visit lasts, how far down the page it gets and which languages
-// it reads in. Anonymous: no cookies, no IP, no names. Not sent from the owner's own devices (?me=on once),
-// from automated test browsers, or from preview addresses.
+// it reads in, which links are pressed, which photos are looked at and how fast the page opened. Anonymous: no cookies,
+// no IP, no names; a random number kept on the device tells a returning visitor from a new one (renewed after 90 days
+// away, never made when the browser asks not to be tracked). Not sent from the owner's own devices (?me=on once),
+// from automated test browsers, or from preview addresses. ?s=tg in a shared link says where the visit came from.
 (function(){try{
 var ls=localStorage,ss=sessionStorage,q=new URLSearchParams(location.search),me=q.get('me');
-if(me==='on'||me==='off'){if(me==='on')ls.setItem('tb_me','1');else ls.removeItem('tb_me');q.delete('me');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);}
+var from=q.get('s');
+if(me==='on')ls.setItem('tb_me','1');else if(me==='off')ls.removeItem('tb_me');
+if(from&&/^[a-z0-9]{1,12}$/i.test(from))ss.setItem('tb_src',from.toLowerCase());
+// both marks leave the address at once, so a copied link never carries them on
+if(me!==null||from!==null){q.delete('me');q.delete('s');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);}
 if(ls.getItem('tb_me')==='1'||navigator.webdriver||location.hostname!=='turgunboev.com'||!navigator.sendBeacon)return;
 var sid=ss.getItem('tb_sid');if(!sid){sid=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'');ss.setItem('tb_sid',sid);}
 var J=function(k,d){try{return JSON.parse(ss.getItem(k))||d}catch(e){return d}};
@@ -1521,6 +1529,8 @@ var J=function(k,d){try{return JSON.parse(ss.getItem(k))||d}catch(e){return d}};
 var lang=document.documentElement.lang||'en',langs=J('tb_ls',[]);if(langs[langs.length-1]!==lang)langs.push(lang);ss.setItem('tb_ls',JSON.stringify(langs));
 var pages=(+ss.getItem('tb_pg')||0)+1;ss.setItem('tb_pg',pages);
 if(ss.getItem('tb_rf')===null){var r='';try{var h=document.referrer&&new URL(document.referrer).hostname;if(h&&h!==location.hostname)r=h;}catch(e){}ss.setItem('tb_rf',r);}
+// new or returning: a random number, nothing about the person or the device
+var vid='';if(!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){try{var v0=JSON.parse(ls.getItem('tb_v'))||{};vid=/^[a-z0-9]{12,24}$/.test(v0.i||'')&&Date.now()-v0.t<7776e6?v0.i:(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+'000000000000').slice(0,16);ls.setItem('tb_v',JSON.stringify({i:vid,t:Date.now()}));}catch(e){vid='';}}
 // sections reached: a section counts once its top has risen past 60% of the screen
 var ORDER=['top','about','early','now','projects','contact'],seen=J('tb_se',['top']);
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&seen.indexOf(e.target.id)<0){seen.push(e.target.id);ss.setItem('tb_se',JSON.stringify(seen));}});},{rootMargin:'0px 0px -40% 0px'});
@@ -1533,11 +1543,26 @@ ORDER.forEach(function(id){var el=document.getElementById(id);if(el)io2.observe(
 // time on the site: only while the page is actually on screen, added up across language switches
 var base=+ss.getItem('tb_du')||0,t0=document.hidden?0:Date.now(),shown=!document.hidden||base>0;
 var dur=function(){return base+(t0?(Date.now()-t0)/1000:0)};
+// links pressed
+var ck=J('tb_ck',{});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href],#copyMail');if(!a)return;var h=a.getAttribute('href')||'';
+var k=a.id==='copyMail'?'copy':/^mailto:/.test(h)?'email':/linkedin\.com/.test(h)?'linkedin':/japanuniversal\.com/.test(h)?'store':'';
+if(k){ck[k]=(ck[k]||0)+1;ss.setItem('tb_ck',JSON.stringify(ck));setTimeout(send,0);}},{capture:true,passive:true});
+// photos looked at: seconds with at least 60% of the photo on screen (no work while scrolling, the browser reports it)
+var ph=J('tb_ph',{}),on={};
+var ptick=function(k){var n=Date.now();if(on[k]&&!document.hidden)ph[k]=(ph[k]||0)+Math.min(n-on[k],60000)/1000;on[k]=n;};
+if('IntersectionObserver' in window){var io3=new IntersectionObserver(function(es){es.forEach(function(e){var k=e.target.__k;if(e.intersectionRatio>=.6){if(!on[k])on[k]=Date.now();}else if(on[k]){ptick(k);delete on[k];}});},{threshold:.6});
+document.querySelectorAll('main .media img').forEach(function(im){var m=(im.getAttribute('data-src')||im.getAttribute('src')||'').match(/\/([a-z0-9-]{1,24})\.webp/);if(!m)return;var b=im.closest('.media');b.__k=m[1].replace(/-\d{3}$/,'');io3.observe(b);});}
+// how fast the first page of the visit opened: first content and biggest content on screen, in ms
+var pf=J('tb_pf',{});
+if(pages===1&&!document.hidden){try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){pf.lcp=Math.round(e.startTime);});}).observe({type:'largest-contentful-paint',buffered:true});}catch(e){}}
+var perf=function(){if(pages===1&&!pf.fcp){var f=performance.getEntriesByName('first-contentful-paint')[0];if(f)pf.fcp=Math.round(f.startTime);}ss.setItem('tb_pf',JSON.stringify(pf));return ['fcp','lcp'].filter(function(k){return pf[k]>0}).map(function(k){return k+':'+pf[k]}).join(',');};
+var pairs=function(o,min){return Object.keys(o).filter(function(k){return o[k]>=min}).map(function(k){return k+':'+Math.round(o[k])}).join(',')};
 var model='';try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(['model','platformVersion']).then(function(v){model=[v.model,v.platformVersion&&navigator.userAgentData.platform==='Android'?'Android '+v.platformVersion.split('.')[0]:''].filter(Boolean).join(' · ');}).catch(function(){});}catch(e){}
 // a page the browser loaded in the background and that was never on screen (e.g. Safari's preloading) is not a visit
-var send=function(){if(!shown)return;tick();var stx=ORDER.filter(function(id){return st[id]>=1}).map(function(id){return id+':'+Math.round(st[id])}).join(',');var mx='top';ORDER.forEach(function(id){if(seen.indexOf(id)>=0)mx=id;});
-navigator.sendBeacon('/api/v',JSON.stringify({s:sid,ls:langs,se:seen,mx:mx,du:Math.round(dur()),pg:pages,st:stx,r:ss.getItem('tb_rf')||'',mo:model,sc:screen.width+'x'+screen.height+'@'+(window.devicePixelRatio||1),tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')}));};
-document.addEventListener('visibilitychange',function(){if(document.hidden){tick();if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();}else{t0=Date.now();tl=t0;shown=true;}});
+var send=function(){if(!shown)return;tick();Object.keys(on).forEach(ptick);ss.setItem('tb_ph',JSON.stringify(ph));var stx=ORDER.filter(function(id){return st[id]>=1}).map(function(id){return id+':'+Math.round(st[id])}).join(',');var mx='top';ORDER.forEach(function(id){if(seen.indexOf(id)>=0)mx=id;});
+navigator.sendBeacon('/api/v',JSON.stringify({s:sid,ls:langs,se:seen,mx:mx,du:Math.round(dur()),pg:pages,st:stx,v:vid,sr:ss.getItem('tb_src')||'',ck:pairs(ck,1),ph:pairs(ph,1),pf:perf(),r:ss.getItem('tb_rf')||'',mo:model,sc:screen.width+'x'+screen.height+'@'+(window.devicePixelRatio||1),tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')}));};
+document.addEventListener('visibilitychange',function(){if(document.hidden){tick();Object.keys(on).forEach(function(k){if(on[k]){ph[k]=(ph[k]||0)+Math.min(Date.now()-on[k],60000)/1000;on[k]=Date.now();}});if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();}else{t0=Date.now();tl=t0;Object.keys(on).forEach(function(k){on[k]=t0;});shown=true;}});
 addEventListener('pagehide',function(){if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();});
 setTimeout(send,4000);setInterval(function(){if(!document.hidden)send();},20000);
 }catch(e){}})();
