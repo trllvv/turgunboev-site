@@ -84,6 +84,15 @@ a,button,.ph-btn,.shot{touch-action:manipulation;-webkit-tap-highlight-color:tra
   html.stl .hero .bg img.ok{animation:stlHeroImg linear both;animation-timeline:scroll(root);animation-range:0 calc(var(--H,100vh)*1)}
   html.stl .hero{animation:stlHeroHide step-end both;animation-timeline:scroll(root);animation-range:calc(var(--H,100vh)*1.5) calc(var(--H,100vh)*1.51)}
   html.stl #heroTxt{animation:stlHeroTxt linear both;animation-timeline:scroll(root);animation-range:0 calc(var(--H,100vh)*1)}
+/* the name breaks apart as the page scrolls: every letter is a copy laid exactly over the real one, and each flies off its own way */
+html.scx.stl #scat{animation:scOn linear both;animation-timeline:scroll(root);animation-range:0 3px}
+html.scx.stl #name{animation:scOff linear both;animation-timeline:scroll(root);animation-range:0 3px}
+html.scx.stl #scat i{animation-name:scFly,scFade;animation-timing-function:cubic-bezier(.45,0,.55,1),linear;animation-fill-mode:both;animation-duration:auto;animation-timeline:scroll(root),scroll(root);
+  animation-range:calc(var(--H,100vh)*var(--s)) calc(var(--H,100vh)*.9),calc(var(--H,100vh)*.5) calc(var(--H,100vh)*.92)}
+@keyframes scOn{0%{visibility:hidden}1%,100%{visibility:visible}}
+@keyframes scOff{0%{visibility:visible}1%,100%{visibility:hidden}}
+@keyframes scFly{from{transform:none}to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r))}}
+@keyframes scFade{from{opacity:1}to{opacity:0}}
   html.stl #heroShade{animation:stlShade linear both;animation-timeline:scroll(root);animation-range:0 calc(var(--H,100vh)*1)}
   html.stl nav::before{opacity:0;animation:stlNav linear both;animation-timeline:scroll(root);animation-range:calc(var(--H,100vh)*0.55) calc(var(--H,100vh)*0.9)}
   html.stl #prog{animation:stlProg linear both;animation-timeline:scroll(root)}
@@ -209,6 +218,8 @@ section{padding:clamp(90px,14vw,180px) 0}
 }
 /* kinetic hero + word reveal + clock */
 .hero .shade{position:absolute;inset:0;z-index:1;background:#070707;opacity:0;pointer-events:none}
+#scat{position:absolute;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none;visibility:hidden}
+#scat i{position:absolute;font-style:normal;white-space:pre;will-change:transform,opacity;transform-origin:50% 60%}
 #heroTxt{transform-origin:0 100%;will-change:transform,opacity}
 .wr{--wb:.18}.wr .w{opacity:var(--wb)}
 .clock{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -1113,6 +1124,7 @@ function placeName(){
   const Hv=Math.min(H,innerHeight||H);
   top=Math.max(90,Math.min(top,Hv-htxt.offsetHeight-14));
   htxt.style.top=top+'px';htxt.style.bottom='auto';
+  if(window.__scat)window.__scat.rebuild();
 }
 let lastW2=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth===lastW2&&matchMedia('(pointer:coarse)').matches)return;lastW2=innerWidth;placeName();});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeName);
@@ -1360,12 +1372,54 @@ let heroOff=null;const heroRest=y=>{const off=y>Math.max(SVH,heroEl.offsetHeight
 // Phones/tablets: the page scrolls natively (fastest, no hijacking) and every scroll-linked
 // effect eases toward the finger with a frame-rate independent glide, so it feels the same.
 const STL=!RM&&window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()');if(STL)document.documentElement.classList.add('stl');
+// ---- the name breaks apart on scroll ----
+// Each letter of TURGUNBOEV BEKHZOD gets a copy placed exactly over the real glyph (measured from the text itself, so kerning
+// and the V/D alignment stay pixel exact). From the first pixels of scroll the copies take over and fly off, each its own way,
+// turning a little and fading late; scrolling back gathers them again. It runs on the scroll timeline where the browser has one
+// (smooth on the compositor), otherwise the hero loop below moves them. It starts only once the intro and the name's rise are over.
+const scat=(()=>{if(RM)return null;
+  const box=document.createElement('div');box.id='scat';box.setAttribute('aria-hidden','true');hero.appendChild(box);
+  let L=[],on=false,built=false;
+  function build(){
+    let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+    const hr=hero.getBoundingClientRect(),tf=getComputedStyle(htxt).transform,oy=tf&&tf!=='none'?new DOMMatrixReadOnly(tf).m42:0;
+    const frag=document.createDocumentFragment();L=[];
+    hname.querySelectorAll('.line>span').forEach((sp,li)=>{const tn=sp.firstChild;if(!tn||tn.nodeType!==3)return;
+      const cs=getComputedStyle(sp),t=tn.data,rg=document.createRange();
+      for(let k=0;k<t.length;k++){if(t[k]===' ')continue;rg.setStart(tn,k);rg.setEnd(tn,k+1);const r=rg.getBoundingClientRect();if(!r.width)continue;
+        const i=document.createElement('i');i.textContent=t[k];
+        const dx=(rnd()-.5)*2*.36,dy=-(.5+rnd()*.85),rt=(rnd()-.5)*70,st=rnd()*.22;
+        i.style.cssText='left:'+(r.left-hr.left).toFixed(2)+'px;top:'+(r.top-hr.top-oy).toFixed(2)+'px;height:'+r.height.toFixed(2)+'px;line-height:'+r.height.toFixed(2)+'px;'+
+          'font-family:'+cs.fontFamily+';font-size:'+cs.fontSize+';font-weight:'+cs.fontWeight+';font-style:'+cs.fontStyle+';font-stretch:'+cs.fontStretch+';letter-spacing:'+cs.letterSpacing+
+          ';text-transform:'+cs.textTransform+';color:'+cs.color+';--dx:'+(dx*100).toFixed(2)+'vw;--dy:calc(var(--H,100vh)*'+dy.toFixed(3)+');--r:'+rt.toFixed(1)+'deg;--s:'+st.toFixed(3);
+        frag.appendChild(i);L.push({el:i,dx,dy,rt,st});}
+    });
+    box.textContent='';box.appendChild(frag);built=true;
+  }
+  // without a scroll timeline: same paths, moved by the hero loop
+  const ease=q=>q*q*(3-2*q);
+  function fx(y){if(STL||!on)return;const H=SVH,show=y>=3;box.style.visibility=show?'visible':'hidden';hname.style.visibility=show?'hidden':'';if(!show)return;
+    const W=innerWidth,f=Math.min(1,Math.max(0,(y-H*.5)/(H*.42)));
+    for(const o of L){const q=Math.min(1,Math.max(0,(y-H*o.st)/(H*(.9-o.st)))),e=ease(q);
+      o.el.style.transform='translate3d('+(o.dx*W*e).toFixed(1)+'px,'+(o.dy*H*e).toFixed(1)+'px,0) rotate('+(o.rt*e).toFixed(2)+'deg)';o.el.style.opacity=(1-f).toFixed(3);}}
+  function start(){if(on)return;if(scrollY>2){addEventListener('scroll',function w(){if(scrollY<=2){removeEventListener('scroll',w);start();}},{passive:true});return;}
+    build();on=true;document.documentElement.classList.add('scx');}
+  // begin after the intro has handed over and the name has fully risen
+  const ready=()=>{if(!document.body.classList.contains('ready')||document.documentElement.classList.contains('nm-hold'))return false;
+    const ld=document.getElementById('loader'),w=document.getElementById('nmw');if(ld&&getComputedStyle(ld).display!=='none')return false;if(w&&w.textContent)return false;
+    return [...hname.querySelectorAll('.line>span')].every(e=>{const t=getComputedStyle(e).transform;return t==='none'||t==='matrix(1, 0, 0, 1, 0, 0)';});};
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{let n=0;const iv=setInterval(()=>{if(ready()){if(++n>=8){clearInterval(iv);start();}}else n=0;},200);});
+  // the name moves when the screen width changes: measure again
+  let rw=innerWidth,rt=0;addEventListener('resize',()=>{if(!on||innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{build();fx(scrollY);},250);});
+  return {fx,rebuild:()=>{if(on){build();fx(scrollY);}}};
+})();
+window.__scat=scat;
 // no artificial glide on touch: on iPhone the page scrolls on its own thread, so lag looks like shaking
 const GLIDE=1;let sy=scrollY,running=false,lt=0;
 function step(t){
   const y=scrollY,dt=lt?Math.min(64,t-lt):16.7;lt=t;
   if(GLIDE>=1||RM)sy=y;else{sy+=(y-sy)*(1-Math.pow(1-GLIDE,dt/16.7));if(Math.abs(y-sy)<0.15)sy=y;}
-  frame(y,RM?y:sy);if(!RM&&!STL)heroFx(sy);wrFx(y);polish(y,sy);heroRest(y);
+  frame(y,RM?y:sy);if(!RM&&!STL){heroFx(sy);if(scat)scat.fx(sy);}wrFx(y);polish(y,sy);heroRest(y);
   if(sy!==y)requestAnimationFrame(step);else{running=false;lt=0;}
 }
 function kick(){if(!running){running=true;requestAnimationFrame(step);}}
