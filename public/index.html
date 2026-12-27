@@ -1432,7 +1432,7 @@ const scat=(()=>{if(RM)return null;
   const ready=()=>{if(!document.body.classList.contains('ready')||document.documentElement.classList.contains('nm-hold'))return false;
     const ld=document.getElementById('loader'),w=document.getElementById('nmw');if(ld&&getComputedStyle(ld).display!=='none')return false;if(w&&w.textContent)return false;
     return [...hname.querySelectorAll('.line>span')].every(e=>{const t=getComputedStyle(e).transform;return t==='none'||t==='matrix(1, 0, 0, 1, 0, 0)';});};
-  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{let n=0;const iv=setInterval(()=>{if(ready()){if(++n>=8){clearInterval(iv);start();}}else n=0;},200);});
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{let n=0;const iv=setInterval(()=>{if(ready()){if(++n>=3){clearInterval(iv);start();}}else n=0;},200);});
   // the name moves when the screen width changes: measure again
   let rw=innerWidth,rt=0;addEventListener('resize',()=>{if(!on||innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{build();fx(scrollY);},250);});
   return {fx,rebuild:()=>{if(on){build();fx(scrollY);}}};
