@@ -588,17 +588,7 @@ html.nm #loader .lh,html.nm #loader .hz,html.nm #dawn{display:none}
 #gate.out{opacity:0;pointer-events:none}
 #gate:focus-visible span{outline:1px solid currentColor;outline-offset:8px}
 @keyframes gateP{0%,100%{opacity:.38}50%{opacity:1}}
-/* music switch: small, bottom corner, four bars that dance while the music plays */
-#snd{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,241,236,.22);
-  background:rgba(10,10,11,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--fg,#f3f1ec);display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;
-  opacity:0;pointer-events:none;transition:opacity .5s ease,border-color .3s;-webkit-tap-highlight-color:transparent}
-#snd.show{opacity:1;pointer-events:auto}
-#snd:hover{border-color:rgba(243,241,236,.5)}
-#snd i{display:block;width:2px;height:14px;border-radius:1px;background:currentColor;transform:scaleY(.22);transform-origin:50% 100%;transition:transform .3s ease}
-#snd.on i{animation:sndB 1s ease-in-out infinite}
-#snd.on i:nth-child(2){animation-delay:-.45s;animation-duration:.85s}#snd.on i:nth-child(3){animation-delay:-.2s;animation-duration:1.15s}#snd.on i:nth-child(4){animation-delay:-.7s;animation-duration:.95s}
-@keyframes sndB{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){#gate span,#snd.on i{animation:none}#snd.on i{transform:scaleY(.7)}#gate span{opacity:.8}}
+@media (prefers-reduced-motion:reduce){#gate span{animation:none;opacity:.8}}
 /* while the word flies, its place in the heading is held open (already in its final position, just not drawn) */
 html.nm-hold #name .line:nth-child(2)>span{transform:none!important;transition:none!important;visibility:hidden}
 html.deep #loader .lh,html.deep #loader .hz,html.deep #dawn{display:none}
@@ -717,6 +707,8 @@ place();addEventListener('resize',function(){if(window.visualViewport&&Math.abs(
 // Skipped for reduced motion or a reload inside a section; the old curtain intro is used then.
 var d=document.documentElement,el=document.getElementById('nmw');
 // ---- music: the AKAI track from 0:50.7 to its end ----
+// The file itself carries the shape: it rises softly from the tap until the name lands (4.1 s), plays at full,
+// then from 1:14 of the song slowly sinks to a quiet end, so nobody notices it going.
 // Played through Web Audio so it can start at the exact moment of the tap (and stay in step with the intro);
 // the file is fetched while the gate waits. It never starts without a tap: browsers forbid that, and so do we.
 window.__music=window.__music||(function(){var SRC='audio/intro-music.mp3',AC=window.AudioContext||window.webkitAudioContext,ss=sessionStorage;
@@ -744,16 +736,11 @@ window.__music=window.__music||(function(){var SRC='audio/intro-music.mp3',AC=wi
   // a still tab goes quiet; it comes back where it was when the visitor returns
   var hid=false;document.addEventListener('visibilitychange',function(){if(document.hidden&&on){hid=true;stop();}else if(!document.hidden&&hid){hid=false;playFrom(at);}});
   addEventListener('pagehide',function(){put('tb_sat',String(pos().toFixed(2)));});
-  // the switch itself (shown once the page is open)
-  function mount(){if(btn)return;btn=document.createElement('button');btn.id='snd';btn.type='button';btn.setAttribute('aria-label',(window.T&&T.music)||'Music');
-    btn.innerHTML='<i></i><i></i><i></i><i></i>';btn.addEventListener('click',toggle);document.body.appendChild(btn);ui();
-    requestAnimationFrame(function(){requestAnimationFrame(function(){btn.classList.add('show')})});}
+  function mount(){}   // no switch on the page (the music plays once, softly in and softly out)
   at=parseFloat(get('tb_sat')||'0')||0;
   return {prefetch:prefetch,start:function(){at=0;playFrom(0);put('tb_snd','1');},mount:mount,toggle:toggle,
     state:function(){return {on:on,ctx:ctx?ctx.state:(useEl?'element':'none'),pos:+pos().toFixed(2),playing:!!(src||(el2&&!el2.paused))}}};})();
 var M=window.__music;
-// the switch appears once the page has opened, on every page (an earlier choice cannot restart sound by itself)
-(function sw(){var l=document.getElementById('loader');if(document.body&&document.body.classList.contains('ready')&&(!l||getComputedStyle(l).display==='none'))M.mount();else setTimeout(sw,300);})();
 if(d.classList.contains('deep')||matchMedia('(prefers-reduced-motion: reduce)').matches||!el)return;
 d.classList.add('nm');
 // Japanese, German, Russian, Chinese, Spanish, Arabic, Korean, Turkish, Hindi, Greek, Lithuanian, Hebrew, Albanian, Thai,
