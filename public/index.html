@@ -477,6 +477,17 @@ footer a:hover{color:var(--fg)}
   .shot .media{height:auto;width:100%}
   .bar{display:none}
   .reel-head::after{content:"Swipe →";font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+  /* the live hint: SWIPE lights up letter by letter while the arrow glides out and back; once the photos are swiped
+     it rolls up out of sight, and comes back when they are back at the first photo */
+  .reel-head.swh-on::after{content:none}
+  .swh{display:inline-block;overflow:hidden;font-size:11px;line-height:1.5;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);white-space:nowrap;padding-top:4px}
+  .swh>span{display:inline-block;transition:transform .55s cubic-bezier(.7,0,.2,1),opacity .55s ease}
+  .swh.gone>span{transform:translateY(-120%);opacity:0}
+  .swh i{display:inline-block;font-style:normal;animation:swW 2.6s cubic-bezier(.45,0,.2,1) infinite}
+  .swh i.ar{margin-left:.35em;animation-name:swA}
+  @keyframes swW{0%,55%,100%{transform:none;color:var(--mut)}12%{transform:translateY(-3px);color:var(--fg)}26%{transform:none;color:var(--mut)}}
+  @keyframes swA{0%{transform:none;opacity:1}30%{transform:translateX(14px);opacity:0}31%{transform:translateX(-10px);opacity:0}48%,100%{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.swh i{animation:none}}
 }
 /* ===== hero v4: the photo stays still and the page slides over it like a card ===== */
 .hero{position:sticky;top:0;z-index:0}
@@ -1373,6 +1384,15 @@ let heroOff=null;const heroRest=y=>{const off=y>Math.max(SVH,heroEl.offsetHeight
 // Phones/tablets: the page scrolls natively (fastest, no hijacking) and every scroll-linked
 // effect eases toward the finger with a frame-rate independent glide, so it feels the same.
 const STL=!RM&&window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()');if(STL)document.documentElement.classList.add('stl');
+// ---- the photo reel's swipe hint (phones and small tablets, where the reel is swiped sideways) ----
+(()=>{const head=document.querySelector('.reel-head'),strip=document.querySelector('.strip');if(!head||!strip)return;
+  const mq=matchMedia('(max-width:900px)');
+  const h=document.createElement('span');h.className='swh';h.setAttribute('aria-hidden','true');
+  h.innerHTML='<span>'+'SWIPE'.split('').map((c,k)=>'<i style="animation-delay:'+(k*.07).toFixed(2)+'s">'+c+'</i>').join('')+'<i class="ar">→</i></span>';
+  const sync=()=>{const on=mq.matches;if(on&&!h.isConnected){head.appendChild(h);head.classList.add('swh-on');}else if(!on&&h.isConnected){h.remove();head.classList.remove('swh-on');}};
+  sync();(mq.addEventListener?mq.addEventListener('change',sync):mq.addListener(sync));
+  let g=false;strip.addEventListener('scroll',()=>{const x=Math.abs(strip.scrollLeft)>8;if(x!==g){g=x;h.classList.toggle('gone',x);}},{passive:true});
+})();
 // ---- the name breaks apart on scroll ----
 // Each letter of TURGUNBOEV BEKHZOD gets a copy placed exactly over the real glyph (measured from the text itself, so kerning
 // and the V/D alignment stay pixel exact). From the first pixels of scroll the copies take over and fly off, each its own way,
