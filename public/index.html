@@ -1326,12 +1326,13 @@ if(FINE&&!RM){
 // left to right along each line, so the light moves with the eye instead of a whole line at once.
 // Opacity follows the scroll directly (no CSS transition), so it never lags or jumps on phones.
 const wrEls=[...document.querySelectorAll('#about .wr')];let wrWords=[];const wr=wrEls[0]||null;
-{const L=document.documentElement.lang||'',SEG=(/^(ja|zh)/.test(L)&&window.Intl&&Intl.Segmenter)?new Intl.Segmenter(L,{granularity:'word'}):null;
+function wrSplit(){wrWords=[];const L=document.documentElement.lang||'',SEG=(/^(ja|zh)/.test(L)&&window.Intl&&Intl.Segmenter)?new Intl.Segmenter(L,{granularity:'word'}):null;
  wrEls.forEach(p=>{const txt=p.textContent.trim();let parts;
   if(SEG){parts=[];for(const g of SEG.segment(txt)){if(g.isWordLike||!parts.length)parts.push(g.segment);else parts[parts.length-1]+=g.segment;}}
   else parts=txt.split(/\s+/);
   p.textContent='';parts.forEach((w,i)=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w;p.appendChild(sp);if(!SEG&&i<parts.length-1)p.appendChild(document.createTextNode(' '));});
   wrWords.push(...p.querySelectorAll('.w'));});}
+wrSplit();
 let wrVH=innerHeight,wrW=innerWidth;addEventListener('resize',()=>{if(window.visualViewport&&Math.abs(visualViewport.scale-1)>0.01)return;if(innerWidth!==wrW){wrW=innerWidth;wrVH=innerHeight;wrKey=null;}});
 let wrKey=null,wrBand=null,wrO=null,wrLast=-1e9,wrB=.18,wrLay=-1;
 const wrAbs=el=>{let t=0;while(el){t+=el.offsetTop;el=el.offsetParent;}return t;};
@@ -1411,12 +1412,71 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
    // the grid has two columns: up/down move by a row, left/right by a column (mirrored in Arabic)
    if(e.key==='Home')j=0;else if(e.key==='End')j=n-1;else{let d={ArrowDown:2,ArrowUp:-2,ArrowRight:1,ArrowLeft:-1}[e.key];if(d===undefined)return;if(RTL&&Math.abs(d)===1)d=-d;j=(i+d+n)%n;}
    e.preventDefault();a[j].focus();});
-  list.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('tb_lang',a.dataset.l);}catch(_){}
+  list.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{try{localStorage.setItem('tb_lang',a.dataset.l);}catch(_){}
+    // while the music plays, the language changes in place (no new page), so the song carries on
+    if(window.__music&&__music.state().playing&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.button){e.preventDefault();set(false);langSwap(a.getAttribute('href').split('#')[0],true);return;}
     const base=a.getAttribute('href').split('#')[0];
     const sec=[...document.querySelectorAll('main>section')].filter(x=>x.getBoundingClientRect().top<innerHeight*0.4).pop();
     if(sec&&scrollY>innerHeight*0.6){const r=sec.getBoundingClientRect(),fr=Math.min(0.999,Math.max(0,-r.top/sec.offsetHeight));
       a.href=base;try{sessionStorage.setItem('tb_pos',JSON.stringify({p:new URL(base,location.href).pathname,s:sec.id,f:fr,t:Date.now()}));}catch(_){}}
     else a.href=base;}));
+  // ---- in-place language switch (only while the music plays) ----
+  // The other language's page is the same page with its words translated, so its text is laid over this one node by node:
+  // the page this visitor opened and the new one are read side by side, and every text that differs is replaced here.
+  // Everything else (the music, the scroll place, the motions) keeps running.
+  const docs={},getDoc=u=>docs[u]||(docs[u]=fetch(u,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>new DOMParser().parseFromString(t,'text/html')));
+  let shown=location.pathname,busy=false;
+  const SKIP='script,style,noscript,template,h2.sr,#about .wr,#clock,.stats b';
+  function pairWalk(a,b,tm,am){
+    if(a.nodeType===3){if(a.nodeValue!==b.nodeValue&&a.nodeValue.trim())tm.set(a.nodeValue,b.nodeValue);return;}
+    if(a.nodeType!==1||a.tagName!==b.tagName)return;
+    if(a.matches(SKIP))return;
+    for(const at of a.attributes){const n=at.name;if(/^(src|srcset|href|class|style|id|data-src|data-srcset)$/.test(n))continue;const v=b.getAttribute(n);if(v!=null&&v!==at.value)am.set(n+'\u0000'+at.value,v);}
+    const ca=a.childNodes,cb=b.childNodes;if(ca.length!==cb.length)return;
+    for(let i=0;i<ca.length;i++)pairWalk(ca[i],cb[i],tm,am);
+  }
+  const absAssets=v=>v.replace(/(^|[\s,])(img|js|fonts|audio)\//g,'$1/$2/');
+  function srSplit(h,html){const parts=html.split(/<br\s*\/?>/i);h.innerHTML=parts.map((p,i)=>'<span class="ln"><span style="transition-delay:'+(i*0.1)+'s">'+p+'</span></span>').join('');}
+  function readT(doc){for(const sc of doc.querySelectorAll('script')){const t=sc.textContent,i=t.indexOf('window.T=');if(i<0||t.indexOf('window.T=window.T')===i)continue;
+    let j=i+9,d=0,q=false,es=false;for(;j<t.length;j++){const c=t[j];if(q){if(es)es=false;else if(c==='\\')es=true;else if(c==='"')q=false;continue;}if(c==='"')q=true;else if(c==='{')d++;else if(c==='}'){d--;if(!d){j++;break;}}}
+    try{return JSON.parse(t.slice(i+9,j));}catch(_){}}return {};}
+  async function langSwap(url,push){
+    if(busy||url===shown)return;busy=true;
+    const go=()=>{location.href=url;};
+    let cur,nxt;try{[cur,nxt]=await Promise.all([getDoc(shown),getDoc(url)]);}catch(_){busy=false;go();return;}
+    const H=document.documentElement,lang=nxt.documentElement.getAttribute('lang')||'en',dir=nxt.documentElement.getAttribute('dir')||'ltr';
+    // where the visitor is: the section at the top of the screen and how far into it
+    const sec=[...document.querySelectorAll('main>section')].filter(x=>x.getBoundingClientRect().top<innerHeight*0.4).pop();
+    const fr=sec?(-sec.getBoundingClientRect().top)/sec.offsetHeight:0,atTop=scrollY<innerHeight*0.6;
+    const tm=new Map(),am=new Map();pairWalk(cur.body,nxt.body,tm,am);
+    // 1. head: language, direction, title, description, address
+    H.setAttribute('lang',lang);if(nxt.documentElement.hasAttribute('dir'))H.setAttribute('dir',dir);else H.removeAttribute('dir');window.RTL=dir==='rtl';
+    document.title=nxt.title;
+    ['meta[name="description"]','meta[property="og:description"]','meta[property="og:title"]','meta[property="og:url"]','meta[property="og:locale"]','meta[property="og:image:alt"]','link[rel="canonical"]'].forEach(q=>{const o=document.head.querySelector(q),n=nxt.head.querySelector(q);if(o&&n)for(const k of ['content','href'])if(n.hasAttribute(k))o.setAttribute(k,n.getAttribute(k));});
+    window.T=readT(nxt);
+    // 2. pictures and files keep pointing at the same place once the address is /xx/
+    if(push&&url!=='/'){document.querySelectorAll('[src],[srcset],[data-src],[data-srcset],[poster]').forEach(el=>{for(const k of ['src','srcset','data-src','data-srcset','poster']){const v=el.getAttribute(k);if(v){const w=absAssets(v);if(w!==v)el.setAttribute(k,w);}}});}
+    // 3. every text and label that differs
+    const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(SKIP+',#scat,.swh')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    for(let n;(n=tw.nextNode());){const v=tm.get(n.nodeValue);if(v!==undefined)n.nodeValue=v;}
+    if(am.size)document.body.querySelectorAll('*').forEach(el=>{for(const at of [...el.attributes]){const v=am.get(at.name+'\u0000'+at.value);if(v!==undefined)el.setAttribute(at.name,v);}});
+    // 4. the parts the page builds itself: headings split in lines, About words, the clock, the menu
+    const oh=document.querySelectorAll('h2.sr'),nh=nxt.querySelectorAll('h2.sr');oh.forEach((h,i)=>{if(nh[i])srSplit(h,nh[i].innerHTML);});
+    const nw=nxt.querySelectorAll('#about .wr');wrEls.forEach((p,i)=>{if(nw[i])p.textContent=nw[i].textContent;});wrSplit();wrKey=null;
+    clockTick();
+    list.querySelectorAll('a').forEach(x=>{if(x.getAttribute('href').split('#')[0]===url)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');});
+    const nb=nxt.getElementById('langBtn');if(nb){btn.setAttribute('aria-label',nb.getAttribute('aria-label'));btn.innerHTML=nb.innerHTML;}
+    const sw=[...nxt.querySelectorAll('style')].map(x=>x.textContent).join('').match(/content:"([^"]*[\u2192\u2190])"/);shown=url;
+    if(push)history.pushState({tbl:url},'',url);
+    document.dispatchEvent(new CustomEvent('tb:lang',{detail:{lang,dir,url,swipe:sw?sw[1]:''}}));
+    // 5. measure again and put the visitor back where they were
+    sizeReel();measure();placeName();
+    if(sec&&!atTop){const y=Math.round(sec.getBoundingClientRect().top+scrollY+fr*sec.offsetHeight);if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'});}
+    requestAnimationFrame(()=>{measure();dispatchEvent(new Event('scroll'));busy=false;});
+  }
+  window.__langSwap=langSwap;
+  try{if(!history.state||!history.state.tbl)history.replaceState(Object.assign({},history.state,{tbl:location.pathname}),'');}catch(_){}
+  addEventListener('popstate',e=>{const st=e.state;if(!st||!st.tbl||st.tbl===shown)return;if(window.__music&&__music.state().playing)langSwap(st.tbl,false);else location.reload();});
   // load the other language's page in the background as soon as a finger or cursor reaches it, so switching is instant
   const warm=a=>{if(a.dataset.pf)return;a.dataset.pf=1;const l=document.createElement('link');l.rel='prefetch';l.href=a.getAttribute('href').split('#')[0];document.head.appendChild(l);};
   list.querySelectorAll('a').forEach(a=>{a.addEventListener('pointerenter',()=>warm(a));a.addEventListener('touchstart',()=>warm(a),{passive:true});a.addEventListener('focus',()=>warm(a));});
@@ -1452,9 +1512,11 @@ const STL=!RM&&window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scrol
   const mq=matchMedia('(max-width:900px)');
   const h=document.createElement('span');h.className='swh';h.setAttribute('aria-hidden','true');
   // the words come from the page's own (translated) hint, e.g. "Suring →", "スワイプ →", "اسحب ←"
-  const raw=(getComputedStyle(head,'::after').content||'').replace(/^["']|["']$/g,'')||'Swipe →',m=raw.match(/^(.*?)\s*([→←])$/),word=m?m[1]:raw,arw=m?m[2]:'';
+  const draw=raw=>{const m=raw.match(/^(.*?)\s*([→←])$/),word=m?m[1]:raw,arw=m?m[2]:'';
   const joined=/[\u0600-\u06FF]/.test(word);   // Arabic letters must stay joined: the word lights up as one
-  h.innerHTML='<span>'+(joined?['<i>'+word+'</i>']:[...word].map((c,k)=>'<i style="animation-delay:'+(k*.07).toFixed(2)+'s">'+(c===' '?'&nbsp;':c)+'</i>')).join('')+(arw?'<i class="ar'+(arw==='←'?' rtl':'')+'">'+arw+'</i>':'')+'</span>';
+  h.innerHTML='<span>'+(joined?['<i>'+word+'</i>']:[...word].map((c,k)=>'<i style="animation-delay:'+(k*.07).toFixed(2)+'s">'+(c===' '?'&nbsp;':c)+'</i>')).join('')+(arw?'<i class="ar'+(arw==='←'?' rtl':'')+'">'+arw+'</i>':'')+'</span>';};
+  draw((getComputedStyle(head,'::after').content||'').replace(/^["']|["']$/g,'')||'Swipe →');
+  document.addEventListener('tb:lang',e=>{if(e.detail.swipe)draw(e.detail.swipe);});
   const sync=()=>{const on=mq.matches;if(on&&!h.isConnected){head.appendChild(h);head.classList.add('swh-on');}else if(!on&&h.isConnected){h.remove();head.classList.remove('swh-on');}};
   sync();(mq.addEventListener?mq.addEventListener('change',sync):mq.addListener(sync));
   let g=false;strip.addEventListener('scroll',()=>{const x=Math.abs(strip.scrollLeft)>8;if(x!==g){g=x;h.classList.toggle('gone',x);}},{passive:true});
@@ -1606,7 +1668,7 @@ hs.forEach(function(h){h.dataset.fs0=h.style.fontSize||'';});
 function fit(){hs.forEach(function(h){h.style.fontSize=h.dataset.fs0;var cw=h.clientWidth;if(!cw)return;var sw=h.scrollWidth;
   [].forEach.call(h.querySelectorAll('.ln>span'),function(sp){sw=Math.max(sw,Math.ceil(sp.scrollWidth));});
   if(sw>cw+1){var fs=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=Math.floor(fs*cw/sw*0.985*10)/10+'px';}});}
-fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);document.addEventListener('tb:lang',fit);
 var w=innerWidth,t=0;addEventListener('resize',function(){if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(fit,120);});
 })();
 </script>
@@ -1628,6 +1690,7 @@ var sid=ss.getItem('tb_sid');if(!sid){sid=(Date.now().toString(36)+Math.random()
 var J=function(k,d){try{return JSON.parse(ss.getItem(k))||d}catch(e){return d}};
 // languages read in this visit, in order (a switch reloads the page, the visit carries on)
 var lang=document.documentElement.lang||'en',langs=J('tb_ls',[]);if(langs[langs.length-1]!==lang)langs.push(lang);ss.setItem('tb_ls',JSON.stringify(langs));
+document.addEventListener('tb:lang',function(e){lang=e.detail.lang;if(langs[langs.length-1]!==lang){langs.push(lang);ss.setItem('tb_ls',JSON.stringify(langs));}});
 var pages=(+ss.getItem('tb_pg')||0)+1;ss.setItem('tb_pg',pages);
 if(ss.getItem('tb_rf')===null){var r='';try{var h=document.referrer&&new URL(document.referrer).hostname;if(h&&h!==location.hostname)r=h;}catch(e){}ss.setItem('tb_rf',r);}
 // new or returning: a random number, nothing about the person or the device
