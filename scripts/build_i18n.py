@@ -52,11 +52,13 @@ SWIPE = {'ja': 'スワイプ →', 'uz': 'Suring →', 'ru': 'Листайте �
 SCRIPT_KEYS = {  # window.T keys used by the page's script
     'copy': 'Copy', 'copied': 'Copied ✓', 'copyLabel': 'Copy email address', 'copiedLabel': 'Email address copied',
     'online': 'Back online', 'slow': 'Slow connection · photos are on the way', 'offline': "You're offline · showing the saved version",
+    'enterTap': 'Tap to enter', 'enterClick': 'Click to enter', 'music': 'Music',
 }
 SKIP = {'CTO · Japan Universal Store', 'Updated November 2026', 'Tashkent · 13:07 · GMT+5', 'Live at japanuniversal.com',
         '404 · Lost at sea.', 'This page drifted past the horizon.', 'Back home →', 'Calm · No signal.',
         "You're offline. The site will come back the moment you reconnect.", 'Try again →', 'Copied ✓', 'Email address copied',
-        'Back online', 'Slow connection · photos are on the way', "You're offline · showing the saved version"}
+        'Back online', 'Slow connection · photos are on the way', "You're offline · showing the saved version",
+        'Tap to enter', 'Click to enter', 'Music'}
 
 
 def t_text(s):  # text node content
@@ -136,7 +138,7 @@ def build(lang, src):
                       f'aria-label="{cfg["code"]}, Language: {t_attr(cfg["name"])}"><span class="cur">{cfg["code"]}</span>', 1)
 
     # this page lives in /<lang>/, so relative asset paths become absolute
-    out = re.sub(r'(?<=["\'(,\s])(img|js|fonts)/', r'/\1/', out)
+    out = re.sub(r'(?<=["\'(,\s])(img|js|fonts|audio)/', r'/\1/', out)
     out = out.replace('href="site.webmanifest"', 'href="/site.webmanifest"')
     return out
 

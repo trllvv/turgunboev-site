@@ -16,3 +16,6 @@
   Cache-Control: no-cache
 /offline.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/audio/*
+  Cache-Control: public, max-age=2592000

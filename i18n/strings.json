@@ -1608,5 +1608,47 @@
   "ko": "텔레그램에서 열기",
   "it": "Apri in Telegram",
   "pt": "Abrir no Telegram"
+ },
+ {
+  "en": "Tap to enter",
+  "ja": "タップして入る",
+  "uz": "Kirish uchun bosing",
+  "ru": "Нажмите, чтобы войти",
+  "fr": "Touchez pour entrer",
+  "de": "Zum Eintreten tippen",
+  "es": "Toque para entrar",
+  "ar": "اضغط للدخول",
+  "zh": "轻触进入",
+  "ko": "탭하여 입장",
+  "it": "Tocchi per entrare",
+  "pt": "Toque para entrar"
+ },
+ {
+  "en": "Click to enter",
+  "ja": "クリックして入る",
+  "uz": "Kirish uchun bosing",
+  "ru": "Нажмите, чтобы войти",
+  "fr": "Cliquez pour entrer",
+  "de": "Zum Eintreten klicken",
+  "es": "Haga clic para entrar",
+  "ar": "انقر للدخول",
+  "zh": "点击进入",
+  "ko": "클릭하여 입장",
+  "it": "Clicchi per entrare",
+  "pt": "Clique para entrar"
+ },
+ {
+  "en": "Music",
+  "ja": "音楽",
+  "uz": "Musiqa",
+  "ru": "Музыка",
+  "fr": "Musique",
+  "de": "Musik",
+  "es": "Música",
+  "ar": "الموسيقى",
+  "zh": "音乐",
+  "ko": "음악",
+  "it": "Musica",
+  "pt": "Música"
  }
 ]

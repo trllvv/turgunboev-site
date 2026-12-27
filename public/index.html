@@ -488,6 +488,8 @@ footer a:hover{color:var(--fg)}
   .swh.gone>span{transform:translateY(-120%);opacity:0}
   .swh i{display:inline-block;font-style:normal;animation:swW 2.6s cubic-bezier(.45,0,.2,1) infinite}
   .swh i.ar{margin-left:.35em;animation-name:swA}
+  .swh i.ar.rtl{margin-left:0;margin-right:.35em;animation-name:swAr}
+  @keyframes swAr{0%{transform:none;opacity:1}30%{transform:translateX(-14px);opacity:0}31%{transform:translateX(10px);opacity:0}48%,100%{transform:none;opacity:1}}
   @keyframes swW{0%,55%,100%{transform:none;color:var(--mut)}12%{transform:translateY(-3px);color:var(--fg)}26%{transform:none;color:var(--mut)}}
   @keyframes swA{0%{transform:none;opacity:1}30%{transform:translateX(14px);opacity:0}31%{transform:translateX(-10px);opacity:0}48%,100%{transform:none;opacity:1}}
   @media (prefers-reduced-motion:reduce){.swh i{animation:none}}
@@ -580,6 +582,23 @@ html.nm #loader .lh,html.nm #loader .hz,html.nm #dawn{display:none}
 #nmw.last{animation-duration:.3s}
 @keyframes nmIn{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
 #nmw .nmb{display:inline-block;width:0;height:0}
+/* the way in: one tap starts the music and the name intro together (first visit of the session only) */
+#gate{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;margin:0;color:var(--fg,#f3f1ec);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s ease}
+#gate span{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;padding:18px 0 18px .42em;animation:gateP 2.2s ease-in-out infinite}
+#gate.out{opacity:0;pointer-events:none}
+#gate:focus-visible span{outline:1px solid currentColor;outline-offset:8px}
+@keyframes gateP{0%,100%{opacity:.38}50%{opacity:1}}
+/* music switch: small, bottom corner, four bars that dance while the music plays */
+#snd{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,241,236,.22);
+  background:rgba(10,10,11,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--fg,#f3f1ec);display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .5s ease,border-color .3s;-webkit-tap-highlight-color:transparent}
+#snd.show{opacity:1;pointer-events:auto}
+#snd:hover{border-color:rgba(243,241,236,.5)}
+#snd i{display:block;width:2px;height:14px;border-radius:1px;background:currentColor;transform:scaleY(.22);transform-origin:50% 100%;transition:transform .3s ease}
+#snd.on i{animation:sndB 1s ease-in-out infinite}
+#snd.on i:nth-child(2){animation-delay:-.45s;animation-duration:.85s}#snd.on i:nth-child(3){animation-delay:-.2s;animation-duration:1.15s}#snd.on i:nth-child(4){animation-delay:-.7s;animation-duration:.95s}
+@keyframes sndB{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){#gate span,#snd.on i{animation:none}#snd.on i{transform:scaleY(.7)}#gate span{opacity:.8}}
 /* while the word flies, its place in the heading is held open (already in its final position, just not drawn) */
 html.nm-hold #name .line:nth-child(2)>span{transform:none!important;transition:none!important;visibility:hidden}
 html.deep #loader .lh,html.deep #loader .hz,html.deep #dawn{display:none}
@@ -697,6 +716,44 @@ place();addEventListener('resize',function(){if(window.visualViewport&&Math.abs(
 // The opening: the name in many languages, then "Bekhzod" flies into its place in the heading.
 // Skipped for reduced motion or a reload inside a section; the old curtain intro is used then.
 var d=document.documentElement,el=document.getElementById('nmw');
+// ---- music: the AKAI track from 0:50.7 to its end ----
+// Played through Web Audio so it can start at the exact moment of the tap (and stay in step with the intro);
+// the file is fetched while the gate waits. It never starts without a tap: browsers forbid that, and so do we.
+window.__music=window.__music||(function(){var SRC='audio/intro-music.mp3',AC=window.AudioContext||window.webkitAudioContext,ss=sessionStorage;
+  var ctx=null,gain=null,buf=null,data=null,src=null,on=false,at=0,base=0,btn=null,el2=null,useEl=!AC;
+  function get(k){try{return ss.getItem(k)}catch(e){return null}}function put(k,v){try{ss.setItem(k,v)}catch(e){}}
+  function prefetch(){if(useEl||data)return;try{data=fetch(SRC).then(function(r){return r.arrayBuffer()});data.catch(function(){useEl=true});}catch(e){useEl=true}}
+  function ui(){if(!btn)return;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
+  function pos(){return on&&ctx?Math.max(0,ctx.currentTime-base):at}
+  function stopSrc(){if(src){try{src.onended=null;src.stop()}catch(e){}src.disconnect();src=null;}}
+  function playFrom(off){if(useEl){if(!el2){el2=new Audio(SRC);el2.preload='auto';el2.onended=function(){on=false;at=0;put('tb_sat','0');ui();};}
+      try{el2.currentTime=off}catch(e){}el2.volume=1;var pr=el2.play();if(pr&&pr.catch)pr.catch(function(){on=false;ui();});on=true;ui();return;}
+    if(!ctx){ctx=new AC();gain=ctx.createGain();gain.connect(ctx.destination);
+      try{var sb=ctx.createBuffer(1,1,22050),s0=ctx.createBufferSource();s0.buffer=sb;s0.connect(ctx.destination);s0.start(0);}catch(e){}}  // unlocks iOS inside the tap
+    if(ctx.state!=='running')ctx.resume();
+    on=true;ui();var t0=ctx.currentTime;gain.gain.cancelScheduledValues(t0);gain.gain.setValueAtTime(off>0?0:1,t0);if(off>0)gain.gain.linearRampToValueAtTime(1,t0+.6);
+    prefetch();var asked=performance.now();
+    var go=function(b){if(!on)return;buf=b;stopSrc();var late=(performance.now()-asked)/1000,o=Math.min(off+late,b.duration-.05);
+      src=ctx.createBufferSource();src.buffer=b;src.connect(gain);base=ctx.currentTime-o;src.onended=function(){if(src&&on){on=false;at=0;put('tb_sat','0');src=null;ui();}};src.start(0,o);};
+    // decoding that fails (or never answers) falls back to a plain audio element
+    if(buf)go(buf);else data.then(function(ab){return new Promise(function(r,j){ctx.decodeAudioData(ab,r,j);setTimeout(function(){j('slow')},8000)})}).then(go,function(){if(buf)return;useEl=true;on=false;playFrom(off);});}
+  function stop(){at=pos();if(useEl){if(el2)el2.pause();on=false;ui();return;}
+    if(ctx&&on){var t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+.35);var s1=src;src=null;setTimeout(function(){if(s1){try{s1.onended=null;s1.stop()}catch(e){}}},380);}
+    on=false;ui();}
+  function toggle(){if(on){stop();put('tb_snd','0');}else{playFrom(at);put('tb_snd','1');}}
+  // a still tab goes quiet; it comes back where it was when the visitor returns
+  var hid=false;document.addEventListener('visibilitychange',function(){if(document.hidden&&on){hid=true;stop();}else if(!document.hidden&&hid){hid=false;playFrom(at);}});
+  addEventListener('pagehide',function(){put('tb_sat',String(pos().toFixed(2)));});
+  // the switch itself (shown once the page is open)
+  function mount(){if(btn)return;btn=document.createElement('button');btn.id='snd';btn.type='button';btn.setAttribute('aria-label',(window.T&&T.music)||'Music');
+    btn.innerHTML='<i></i><i></i><i></i><i></i>';btn.addEventListener('click',toggle);document.body.appendChild(btn);ui();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){btn.classList.add('show')})});}
+  at=parseFloat(get('tb_sat')||'0')||0;
+  return {prefetch:prefetch,start:function(){at=0;playFrom(0);put('tb_snd','1');},mount:mount,toggle:toggle,
+    state:function(){return {on:on,ctx:ctx?ctx.state:(useEl?'element':'none'),pos:+pos().toFixed(2),playing:!!(src||(el2&&!el2.paused))}}};})();
+var M=window.__music;
+// the switch appears once the page has opened, on every page (an earlier choice cannot restart sound by itself)
+(function sw(){var l=document.getElementById('loader');if(document.body&&document.body.classList.contains('ready')&&(!l||getComputedStyle(l).display==='none'))M.mount();else setTimeout(sw,300);})();
 if(d.classList.contains('deep')||matchMedia('(prefers-reduced-motion: reduce)').matches||!el)return;
 d.classList.add('nm');
 // Japanese, German, Russian, Chinese, Spanish, Arabic, Korean, Turkish, Hindi, Greek, Lithuanian, Hebrew, Albanian, Thai,
@@ -773,14 +830,26 @@ function run(){var i=0;
     // the last word stays a moment; the photo must be ready before the black lifts (waits at most 1.5 s more)
     var w0=performance.now();(function wait(){if(photoReady()||performance.now()-w0>1500)setTimeout(fly,HOLD);else setTimeout(wait,60);})();})();}
 // the letters of every spelling are fetched first (at most 0.9 s), so no word shows in a fallback font
-var F=document.fonts;
-if(F&&F.load){var go=false,start=function(){if(!go){go=true;run();}};
-  Promise.all(WORDS.map(function(w){return F.load('400 100px Anton',w).catch(function(){})})).then(start);setTimeout(start,900);}
-else run();
+var F=document.fonts,fontsOk=false,entered=false,ran=false;
+function begin(){if(ran||!fontsOk||!entered)return;ran=true;run();
+  // safety net: whatever happens, the page opens (counted from the start of the intro)
+  setTimeout(function(){if(!opened){d.classList.remove('nm-hold');el.style.opacity='0';open();}},7000);
+  setTimeout(function(){var l=document.getElementById('loader');d.classList.remove('nm-hold');if(l)l.style.display='none';},10000);}
+if(F&&F.load){var fdone=function(){fontsOk=true;begin();};
+  Promise.all(WORDS.map(function(w){return F.load('400 100px Anton',w).catch(function(){})})).then(fdone);setTimeout(fdone,900);}
+else fontsOk=true;
+// "Tap to enter": only on the first page of a visit. One tap (or Enter / Space) starts the music and the intro at the
+// same moment. Later pages (another language, a reload) open straight away, without sound until the switch is tapped.
+var first=true;try{first=!sessionStorage.getItem('tb_in')}catch(e){}
+if(first){M.prefetch();var g=document.createElement('button');g.id='gate';g.type='button';
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,tx=fine?((window.T&&T.enterClick)||'Click to enter'):((window.T&&T.enterTap)||'Tap to enter');
+  g.setAttribute('aria-label',tx);g.innerHTML='<span></span>';g.firstChild.textContent=tx;
+  var enter=function(e){if(entered)return;entered=true;try{sessionStorage.setItem('tb_in','1')}catch(x){}M.start();
+    g.classList.add('out');setTimeout(function(){g.remove()},400);begin();};
+  g.addEventListener('click',enter);(document.body||d).appendChild(g);
+  addEventListener('keydown',function k(e){if(e.key==='Enter'||e.key===' '){removeEventListener('keydown',k);e.preventDefault();enter();}});}
+else{entered=true;begin();}
 addEventListener('resize',function(){if(!flying&&el.textContent)center();});
-// safety net: whatever happens, the page opens
-setTimeout(function(){if(!opened){d.classList.remove('nm-hold');el.style.opacity='0';open();}},7000);
-setTimeout(function(){var l=document.getElementById('loader');d.classList.remove('nm-hold');if(l)l.style.display='none';},10000);
 })()</script>
 
 <nav id="nav" aria-label="Main">
@@ -1395,7 +1464,10 @@ const STL=!RM&&window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scrol
 (()=>{const head=document.querySelector('.reel-head'),strip=document.querySelector('.strip');if(!head||!strip)return;
   const mq=matchMedia('(max-width:900px)');
   const h=document.createElement('span');h.className='swh';h.setAttribute('aria-hidden','true');
-  h.innerHTML='<span>'+'SWIPE'.split('').map((c,k)=>'<i style="animation-delay:'+(k*.07).toFixed(2)+'s">'+c+'</i>').join('')+'<i class="ar">→</i></span>';
+  // the words come from the page's own (translated) hint, e.g. "Suring →", "スワイプ →", "اسحب ←"
+  const raw=(getComputedStyle(head,'::after').content||'').replace(/^["']|["']$/g,'')||'Swipe →',m=raw.match(/^(.*?)\s*([→←])$/),word=m?m[1]:raw,arw=m?m[2]:'';
+  const joined=/[\u0600-\u06FF]/.test(word);   // Arabic letters must stay joined: the word lights up as one
+  h.innerHTML='<span>'+(joined?['<i>'+word+'</i>']:[...word].map((c,k)=>'<i style="animation-delay:'+(k*.07).toFixed(2)+'s">'+(c===' '?'&nbsp;':c)+'</i>')).join('')+(arw?'<i class="ar'+(arw==='←'?' rtl':'')+'">'+arw+'</i>':'')+'</span>';
   const sync=()=>{const on=mq.matches;if(on&&!h.isConnected){head.appendChild(h);head.classList.add('swh-on');}else if(!on&&h.isConnected){h.remove();head.classList.remove('swh-on');}};
   sync();(mq.addEventListener?mq.addEventListener('change',sync):mq.addListener(sync));
   let g=false;strip.addEventListener('scroll',()=>{const x=Math.abs(strip.scrollLeft)>8;if(x!==g){g=x;h.classList.toggle('gone',x);}},{passive:true});
