@@ -26,7 +26,9 @@ function s(){w=innerWidth;var h=innerHeight,m=sv();if(m>200&&m<h)h=m;d.style.set
 <meta property="og:image:alt" content="Turgunboev Bekhzod at sunset by the sea in Japan">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://turgunboev.com/img/og-2026.jpg">
-<script>document.documentElement.classList.add('js');setTimeout(function(){var b=document.body;if(b&&b.classList.contains('loading')){b.classList.remove('loading');b.classList.add('ready');var l=document.getElementById('loader');if(l)l.classList.add('done');document.querySelectorAll('.rv,.clip,.sr').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.media img,.hero .bg img').forEach(function(i){i.classList.add('ok')})}},8000)</script>
+<script>document.documentElement.classList.add('js');setTimeout(function chk(){var g=document.getElementById('gate'),t=window.__tbEnter;
+// the safety net waits while 'Tap to enter' is on screen, and gives the intro 8 s from the tap
+if(g&&!t){setTimeout(chk,400);return}if(t&&performance.now()-t<8000){setTimeout(chk,8000-(performance.now()-t));return}var b=document.body;if(b&&b.classList.contains('loading')){b.classList.remove('loading');b.classList.add('ready');var l=document.getElementById('loader');if(l)l.classList.add('done');document.querySelectorAll('.rv,.clip,.sr').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.media img,.hero .bg img').forEach(function(i){i.classList.add('ok')})}},8000)</script>
 <noscript><style>.wr .w{opacity:1}.ph-btn{opacity:1!important;transform:none!important}.ph-btn .media{transform:none!important}#loader{display:none}body.loading{overflow:auto}.rv,.media img,.hero .bg img,.hero .meta{opacity:1!important;transform:none!important}.clip{clip-path:none!important}.line>span,.ln>span{transform:none!important;opacity:1!important}</style></noscript>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070707'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='28' fill='%23F3F1EC'%3EB.T.%3C/text%3E%3C/svg%3E">
@@ -584,6 +586,9 @@ html.nm #loader .lh,html.nm #loader .hz,html.nm #dawn{display:none}
 #nmw .nmb{display:inline-block;width:0;height:0}
 /* the way in: one tap starts the music and the name intro together (first visit of the session only) */
 #gate{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;margin:0;color:var(--fg,#f3f1ec);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s ease}
+#gate{flex-direction:column}
+#gate img{display:block;width:clamp(92px,25vw,124px);height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:10px;opacity:0;transition:opacity .5s ease}
+#gate img.ok{opacity:1}
 #gate span{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;padding:18px 0 18px .42em;animation:gateP 2.2s ease-in-out infinite}
 #gate.out{opacity:0;pointer-events:none}
 #gate:focus-visible span{outline:1px solid currentColor;outline-offset:8px}
@@ -830,8 +835,9 @@ else fontsOk=true;
 var first=true;try{first=!sessionStorage.getItem('tb_in')}catch(e){}
 if(first){M.prefetch();var g=document.createElement('button');g.id='gate';g.type='button';
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,tx=fine?((window.T&&T.enterClick)||'Click to enter'):((window.T&&T.enterTap)||'Tap to enter');
-  g.setAttribute('aria-label',tx);g.innerHTML='<span></span>';g.firstChild.textContent=tx;
-  var enter=function(e){if(entered)return;entered=true;try{sessionStorage.setItem('tb_in','1')}catch(x){}M.start();
+  g.setAttribute('aria-label',tx);g.innerHTML='<img src="/img/gate.webp" width="400" height="400" alt="" decoding="async" fetchpriority="high"><span></span>';g.lastChild.textContent=tx;
+  var gi=g.firstChild,gok=function(){gi.classList.add('ok')};if(gi.complete&&gi.naturalWidth)gok();else{gi.addEventListener('load',gok);gi.addEventListener('error',function(){gi.remove()});}
+  var enter=function(e){if(entered)return;entered=true;window.__tbEnter=performance.now();try{sessionStorage.setItem('tb_in','1')}catch(x){}M.start();
     g.classList.add('out');setTimeout(function(){g.remove()},400);begin();};
   g.addEventListener('click',enter);(document.body||d).appendChild(g);
   addEventListener('keydown',function k(e){if(e.key==='Enter'||e.key===' '){removeEventListener('keydown',k);e.preventDefault();enter();}});}
