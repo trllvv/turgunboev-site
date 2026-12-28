@@ -52,13 +52,13 @@ SWIPE = {'ja': 'スワイプ →', 'uz': 'Suring →', 'ru': 'Листайте �
 SCRIPT_KEYS = {  # window.T keys used by the page's script
     'copy': 'Copy', 'copied': 'Copied ✓', 'copyLabel': 'Copy email address', 'copiedLabel': 'Email address copied',
     'online': 'Back online', 'slow': 'Slow connection · photos are on the way', 'offline': "You're offline · showing the saved version",
-    'enterTap': 'Tap to enter', 'enterClick': 'Click to enter', 'music': 'Music',
+    'enterTap': 'Tap to enter', 'enterClick': 'Click to enter', 'music': 'Music', 'loading': 'Loading',
 }
 SKIP = {'CTO · Japan Universal Store', 'Updated November 2026', 'Tashkent · 13:07 · GMT+5', 'Live at japanuniversal.com',
         '404 · Lost at sea.', 'This page drifted past the horizon.', 'Back home →', 'Calm · No signal.',
         "You're offline. The site will come back the moment you reconnect.", 'Try again →', 'Copied ✓', 'Email address copied',
         'Back online', 'Slow connection · photos are on the way', "You're offline · showing the saved version",
-        'Tap to enter', 'Click to enter', 'Music'}
+        'Tap to enter', 'Click to enter', 'Music', 'Loading'}
 
 
 def t_text(s):  # text node content

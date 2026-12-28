@@ -595,6 +595,11 @@ html[lang=ar] #gate span{letter-spacing:0;padding-left:0}
 #gate .gl{position:relative;display:block;width:min(88vw,720px);height:2px;margin-top:4px;background:rgba(243,241,236,.12);overflow:hidden}
 #gate .gl b{position:absolute;inset:0;background:rgba(243,241,236,.82);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 html[dir=rtl] #gate .gl b{transform-origin:100% 50%}
+/* "Loading" under the line: shows only if loading takes a moment, and fades away once everything is in */
+#gate .gtx{display:block;margin-top:12px;font:500 10px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase;opacity:0;animation:gtxIn .5s ease .35s forwards}
+#gate.ld .gtx{animation:none;opacity:0;transition:opacity .5s ease}
+html[lang=ar] #gate .gtx{letter-spacing:0;padding-left:0}
+@keyframes gtxIn{to{opacity:.45}}
 #gate.out{opacity:0;pointer-events:none}
 #gate:focus-visible span{outline:1px solid currentColor;outline-offset:8px}
 @keyframes gateP{0%,100%{opacity:.38}50%{opacity:1}}
@@ -847,13 +852,13 @@ else fontsOk=true;
 var first=true;try{first=!sessionStorage.getItem('tb_in')}catch(e){}
 if(first){M.prefetch();var g=document.createElement('button');g.id='gate';g.type='button';
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,tx=fine?((window.T&&T.enterClick)||'Click to enter'):((window.T&&T.enterTap)||'Tap to enter');
-  g.setAttribute('aria-label',tx);g.innerHTML='<img src="/img/gate.webp" width="640" height="640" alt="" decoding="async" fetchpriority="high"><span></span><i class="gl" aria-hidden="true"><b></b></i>';g.children[1].textContent=tx;
+  g.setAttribute('aria-label',tx);g.innerHTML='<img src="/img/gate.webp" width="640" height="640" alt="" decoding="async" fetchpriority="high"><span></span><i class="gl" aria-hidden="true"><b></b></i><em class="gtx" aria-hidden="true"></em>';g.children[1].textContent=tx;g.lastChild.textContent=(window.T&&T.loading)||'Loading';
   // the picture comes in only once it is fully decoded, so it never paints half way
   var gi=g.firstChild,gok=function(){if(gi.decode)gi.decode().then(function(){requestAnimationFrame(function(){gi.classList.add('ok')})},function(){gi.classList.add('ok')});else gi.classList.add('ok');};
   if(gi.complete&&gi.naturalWidth)gok();else{gi.addEventListener('load',gok);gi.addEventListener('error',function(){gi.remove();});}
   // the line under the words fills as the page really loads: the song (counted byte by byte), the main photo and the letters.
   // On a fast connection it fills at once; on a slow phone it stretches slowly.
-  var gb=g.lastChild.firstChild,lp=0,ldT=setInterval(function(){var h=document.querySelector('.hero .bg picture img'),hp=h&&h.complete&&h.naturalWidth?1:0,
+  var gb=g.querySelector('.gl b'),lp=0,ldT=setInterval(function(){var h=document.querySelector('.hero .bg picture img'),hp=h&&h.complete&&h.naturalWidth?1:0,
     p=.6*(window.__ldm||0)+.25*hp+.15*(fontsOk?1:0);if(p>lp){lp=p;gb.style.transform='scaleX('+p.toFixed(3)+')';}if(p>=1){clearInterval(ldT);g.classList.add('ld');}},100);
   var enter=function(e){if(entered)return;entered=true;window.__tbEnter=performance.now();try{sessionStorage.setItem('tb_in','1')}catch(x){}M.start();
     g.classList.add('out');setTimeout(function(){g.remove()},400);begin();};
