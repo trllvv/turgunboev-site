@@ -587,7 +587,7 @@ html.nm #loader .lh,html.nm #loader .hz,html.nm #dawn{display:none}
 /* the way in: one tap starts the music and the name intro together (first visit of the session only) */
 #gate{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;margin:0;color:var(--fg,#f3f1ec);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s ease}
 #gate{flex-direction:column}
-#gate img{display:block;width:clamp(92px,25vw,124px);height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:10px;opacity:0;transition:opacity .5s ease}
+#gate img{display:block;width:min(200px,52vw);height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:6px;opacity:0;transition:opacity .5s ease}
 #gate img.ok{opacity:1}
 #gate span{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;padding:18px 0 18px .42em;animation:gateP 2.2s ease-in-out infinite}
 #gate.out{opacity:0;pointer-events:none}
@@ -835,11 +835,26 @@ else fontsOk=true;
 var first=true;try{first=!sessionStorage.getItem('tb_in')}catch(e){}
 if(first){M.prefetch();var g=document.createElement('button');g.id='gate';g.type='button';
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,tx=fine?((window.T&&T.enterClick)||'Click to enter'):((window.T&&T.enterTap)||'Tap to enter');
-  g.setAttribute('aria-label',tx);g.innerHTML='<img src="/img/gate.webp" width="400" height="400" alt="" decoding="async" fetchpriority="high"><span></span>';g.lastChild.textContent=tx;
-  var gi=g.firstChild,gok=function(){gi.classList.add('ok')};if(gi.complete&&gi.naturalWidth)gok();else{gi.addEventListener('load',gok);gi.addEventListener('error',function(){gi.remove()});}
+  g.setAttribute('aria-label',tx);g.innerHTML='<img src="/img/gate.webp" width="640" height="640" alt="" decoding="async" fetchpriority="high"><span></span>';g.lastChild.textContent=tx;
+  var gi=g.firstChild,gok=function(){gi.classList.add('ok')};if(gi.complete&&gi.naturalWidth)gok();else{gi.addEventListener('load',gok);gi.addEventListener('error',function(){gi.remove();lay();});}
+  // the words sit under the picture and are spread so that only the first two and last two letters reach past its edges
+  // ("TA" and "ER" in Tap to enter); joined scripts (Arabic) are not spread, they are sized instead
+  var gs=g.lastChild,lay=function(){gs.style.cssText='';if(gs.firstChild.data!==tx)gs.firstChild.data=tx;if(!g.isConnected||!gi.isConnected)return;var W=Math.min(200,innerWidth*.52),tn=gs.firstChild,ch=Array.from(tx),n=ch.length;
+    var cs=getComputedStyle(gs),fs0=parseFloat(cs.fontSize),ls0=parseFloat(cs.letterSpacing)||0,r=document.createRange();
+    var at=function(i){var o=0;for(var j=0;j<i;j++)o+=ch[j].length;r.setStart(tn,o);r.setEnd(tn,o+ch[i].length);return r.getBoundingClientRect();};
+    if(/[\u0600-\u06FF]/.test(tx)){gs.style.letterSpacing='0';gs.style.paddingLeft='0';// Arabic is stretched the Arabic way, with the joining stroke (tatweel) inside each word, so the letters stay joined
+      gs.style.fontSize='20px';var NJ='\u0627\u062F\u0630\u0631\u0632\u0648\u0629\u0621\u0622\u0623\u0625\u0624',isA=function(c){return /[\u0620-\u064A]/.test(c)};
+      var mk=function(m){return tx.split(' ').map(function(w){var cs=Array.from(w),p=-1;for(var i=0;i<cs.length-1;i++)if(isA(cs[i])&&isA(cs[i+1])&&NJ.indexOf(cs[i])<0)p=i;if(p<0||!m)return w;cs.splice(p+1,0,new Array(m+1).join('\u0640'));return cs.join('');}).join(' ');};
+      for(var m=0;m<14;m++){tn.data=mk(m);if(gs.getBoundingClientRect().width>=W+40)break;}return;}
+    var e=n>=8?2:1,k=n-2*e;if(k<2)return;
+    // letters keep a calm spacing (about half a letter); the size grows to fill the width, up to 20 px
+    var G=at(n-e).left-at(e).left-ls0*k,fs=Math.max(fs0,Math.min(20,W/(G/fs0+.45*(k-1)))),ls=(W-G*fs/fs0)/(k-1);
+    ls=Math.max(fs*.2,ls);gs.style.fontSize=fs+'px';gs.style.letterSpacing=ls+'px';gs.style.paddingLeft=ls+'px';
+    var a=at(e),b=at(n-e),ic=(a.left+b.left-ls)/2,pr=gi.getBoundingClientRect(),dx=(pr.left+pr.width/2)-ic;gs.style.transform='translateX('+dx.toFixed(1)+'px)';};
+  lay();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);addEventListener('resize',lay);
   var enter=function(e){if(entered)return;entered=true;window.__tbEnter=performance.now();try{sessionStorage.setItem('tb_in','1')}catch(x){}M.start();
     g.classList.add('out');setTimeout(function(){g.remove()},400);begin();};
-  g.addEventListener('click',enter);(document.body||d).appendChild(g);
+  g.addEventListener('click',enter);(document.body||d).appendChild(g);lay();if(document.fonts&&document.fonts.load)document.fonts.load('600 11px Inter',tx).then(lay,function(){});
   addEventListener('keydown',function k(e){if(e.key==='Enter'||e.key===' '){removeEventListener('keydown',k);e.preventDefault();enter();}});}
 else{entered=true;begin();}
 addEventListener('resize',function(){if(!flying&&el.textContent)center();});
