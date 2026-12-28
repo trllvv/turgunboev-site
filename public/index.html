@@ -26,7 +26,12 @@ function s(){w=innerWidth;var h=innerHeight,m=sv();if(m>200&&m<h)h=m;d.style.set
 <meta property="og:image:alt" content="Turgunboev Bekhzod at sunset by the sea in Japan">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://turgunboev.com/img/og-2026.jpg">
-<script>document.documentElement.classList.add('js');setTimeout(function chk(){var g=document.getElementById('gate'),t=window.__tbEnter;
+<script>document.documentElement.classList.add('js');
+// first page of a visit: everything behind the black cover stays unpainted until the visitor taps in, so a slow phone
+// can never flash the page for a frame before the cover is drawn (seen in Telegram on iPhone)
+try{if(!sessionStorage.getItem('tb_in'))document.documentElement.classList.add('pre')}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){if(!document.getElementById('gate'))document.documentElement.classList.remove('pre')});
+setTimeout(function chk(){var g=document.getElementById('gate'),t=window.__tbEnter;
 // the safety net waits while 'Tap to enter' is on screen, and gives the intro 8 s from the tap
 if(g&&!t){setTimeout(chk,400);return}if(t&&performance.now()-t<8000){setTimeout(chk,8000-(performance.now()-t));return}var b=document.body;if(b&&b.classList.contains('loading')){b.classList.remove('loading');b.classList.add('ready');var l=document.getElementById('loader');if(l)l.classList.add('done');document.querySelectorAll('.rv,.clip,.sr').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.media img,.hero .bg img').forEach(function(i){i.classList.add('ok')})}},8000)</script>
 <noscript><style>.wr .w{opacity:1}.ph-btn{opacity:1!important;transform:none!important}.ph-btn .media{transform:none!important}#loader{display:none}body.loading{overflow:auto}.rv,.media img,.hero .bg img,.hero .meta{opacity:1!important;transform:none!important}.clip{clip-path:none!important}.line>span,.ln>span{transform:none!important;opacity:1!important}</style></noscript>
@@ -155,12 +160,13 @@ img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:auto}
 .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 
 /* intro: the horizon opens */
+html.pre body>*:not(#loader):not(#gate):not(script){visibility:hidden!important}
 #loader{position:fixed;inset:0;z-index:100;pointer-events:none}
 body.loading #loader{pointer-events:auto}
 #loader .lh{position:absolute;left:0;right:0;background:var(--bg);overflow:hidden;transition:transform 1.25s cubic-bezier(.76,0,.24,1)}
-#loader .top{top:0;height:var(--hy)}
-#loader .bot{top:var(--hy);bottom:0}
-#loader .hz{position:absolute;left:0;right:0;top:var(--hy);height:1px;margin-top:-.5px;background:linear-gradient(90deg,rgba(223,188,160,0) 0%,rgba(223,188,160,.5) 14%,rgba(244,218,186,.8) 45%,#fff3df var(--sx,92%),rgba(254,215,155,.85) 100%);transform:scaleX(0);box-shadow:0 0 18px 1px rgba(244,168,119,.55);animation:hzdraw .6s cubic-bezier(.65,0,.35,1) .05s forwards;transition:opacity .5s ease .3s}
+#loader .top{top:0;height:var(--hy,65%)}
+#loader .bot{top:var(--hy,65%);bottom:0}
+#loader .hz{position:absolute;left:0;right:0;top:var(--hy,65%);height:1px;margin-top:-.5px;background:linear-gradient(90deg,rgba(223,188,160,0) 0%,rgba(223,188,160,.5) 14%,rgba(244,218,186,.8) 45%,#fff3df var(--sx,92%),rgba(254,215,155,.85) 100%);transform:scaleX(0);box-shadow:0 0 18px 1px rgba(244,168,119,.55);animation:hzdraw .6s cubic-bezier(.65,0,.35,1) .05s forwards;transition:opacity .5s ease .3s}
 #loader .top::after,#loader .bot::before{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,226,196,.7) 25%,rgba(255,240,225,.9) 50%,rgba(255,226,196,.7) 75%,transparent);opacity:0;transition:opacity .2s}
 #loader .top::after{bottom:0}#loader .bot::before{top:0}
 #loader.done .top::after,#loader.done .bot::before{opacity:1}
@@ -878,7 +884,7 @@ if(first){M.prefetch();var g=document.createElement('button');g.id='gate';g.type
     gb.style.transform='scaleX('+shown.toFixed(4)+')';var pc=Math.round(shown*100);if(pc!==lastPct){lastPct=pc;gtn.textContent=pc+'%';}
     if(shown>=1){g.classList.add('ld');return;}if(g.isConnected||!entered)requestAnimationFrame(ldF);};
   requestAnimationFrame(ldF);
-  var enter=function(e){if(entered)return;entered=true;window.__tbEnter=performance.now();try{sessionStorage.setItem('tb_in','1')}catch(x){}M.start();
+  var enter=function(e){if(entered)return;entered=true;document.documentElement.classList.remove('pre');window.__tbEnter=performance.now();try{sessionStorage.setItem('tb_in','1')}catch(x){}M.start();
     g.classList.add('out');setTimeout(function(){g.remove()},400);begin();};
   g.addEventListener('click',enter);(document.body||d).appendChild(g);
   addEventListener('keydown',function k(e){if(e.key==='Enter'||e.key===' '){removeEventListener('keydown',k);e.preventDefault();enter();}});}
