@@ -745,6 +745,12 @@ var d=document.documentElement,el=document.getElementById('nmw');
 // the file is fetched while the gate waits. It never starts without a tap: browsers forbid that, and so do we.
 window.__music=window.__music||(function(){var SRC='audio/intro-music.mp3',AC=window.AudioContext||window.webkitAudioContext,ss=sessionStorage;
   var ctx=null,gain=null,buf=null,data=null,src=null,on=false,at=0,base=0,btn=null,el2=null,useEl=!AC;
+  // iPhone: Web Audio goes silent when the ring/silent switch is on silent. iOS 17+ lets a page ask to be treated as
+  // media playback (like a video), which plays through the switch; older iPhones get a plain audio element instead,
+  // which also ignores the switch.
+  var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+    AS=('audioSession' in navigator);if(IOS&&!AS)useEl=true;
+  function asPlay(){try{if(AS&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch(e){}}
   function get(k){try{return ss.getItem(k)}catch(e){return null}}function put(k,v){try{ss.setItem(k,v)}catch(e){}}
   function prefetch(){if(useEl||data){window.__ldm=1;return;}
     // read in pieces so the gate's loading line can show how much of the song has arrived (window.__ldm, 0 to 1)
@@ -755,9 +761,9 @@ window.__music=window.__music||(function(){var SRC='audio/intro-music.mp3',AC=wi
         parts.push(x.value);got+=x.value.length;window.__ldm=Math.min(.99,got/tot);return pump();});})();});
       data.catch(function(){useEl=true;window.__ldm=1;});}catch(e){useEl=true;window.__ldm=1;}}
   function ui(){if(!btn)return;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
-  function pos(){return on&&ctx?Math.max(0,ctx.currentTime-base):at}
+  function pos(){return on&&useEl&&el2?el2.currentTime:on&&ctx?Math.max(0,ctx.currentTime-base):at}
   function stopSrc(){if(src){try{src.onended=null;src.stop()}catch(e){}src.disconnect();src=null;}}
-  function playFrom(off){if(useEl){if(!el2){el2=new Audio(SRC);el2.preload='auto';el2.onended=function(){on=false;at=0;put('tb_sat','0');ui();};}
+  function playFrom(off){asPlay();if(useEl){if(!el2){el2=new Audio(SRC);el2.preload='auto';el2.onended=function(){on=false;at=0;put('tb_sat','0');ui();};}
       try{el2.currentTime=off}catch(e){}el2.volume=1;var pr=el2.play();if(pr&&pr.catch)pr.catch(function(){on=false;ui();});on=true;ui();return;}
     if(!ctx){ctx=new AC();gain=ctx.createGain();gain.connect(ctx.destination);
       try{var sb=ctx.createBuffer(1,1,22050),s0=ctx.createBufferSource();s0.buffer=sb;s0.connect(ctx.destination);s0.start(0);}catch(e){}}  // unlocks iOS inside the tap
