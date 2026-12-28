@@ -587,23 +587,34 @@ html.nm #loader .lh,html.nm #loader .hz,html.nm #dawn{display:none}
 /* the way in: one tap starts the music and the name intro together (first visit of the session only) */
 #gate{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;margin:0;color:var(--fg,#f3f1ec);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s ease}
 #gate{flex-direction:column}
-#gate img{display:block;width:min(200px,52vw);height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:6px;opacity:0;transform:translateY(10px) scale(1.08);clip-path:inset(16% 16% 16% 16%);
- transition:opacity .9s cubic-bezier(.2,.7,.2,1) .1s,transform 1.4s cubic-bezier(.16,.84,.24,1) .1s,clip-path 1.3s cubic-bezier(.16,.84,.24,1) .1s}
-#gate img.ok{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+/* the picture switches on like the old phone screen in it: a thin line of light opens across, then top to bottom,
+   with a flash that settles; a soft gleam passes once at the end */
+#gate .gp{position:relative;display:block;width:min(200px,52vw);aspect-ratio:1;margin-bottom:6px;overflow:hidden;visibility:hidden;clip-path:inset(49.6% 50% 49.6% 50%)}
+#gate .gp img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+#gate .gp::before{content:"";position:absolute;inset:0;z-index:1;background:#f3f1ec;opacity:.9;pointer-events:none}
+#gate .gp::after{content:"";position:absolute;inset:-20% -60%;z-index:2;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-70%);pointer-events:none}
+#gate .gp.ok{visibility:visible;animation:gpOpen 1.25s cubic-bezier(.7,0,.2,1) .05s both}
+#gate .gp.ok img{animation:gpSettle 2s cubic-bezier(.16,.84,.24,1) .25s both}
+#gate .gp.ok::before{animation:gpFlash 1.3s cubic-bezier(.3,.6,.2,1) .05s both}
+#gate .gp.ok::after{animation:gpGleam 1.4s cubic-bezier(.4,0,.2,1) 1.35s both}
+@keyframes gpOpen{0%{clip-path:inset(49.6% 50% 49.6% 50%)}38%{clip-path:inset(49.6% 0 49.6% 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes gpFlash{0%,38%{opacity:.9}100%{opacity:0}}
+@keyframes gpSettle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes gpGleam{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
 #gate span{font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;padding:18px 0 18px .42em;animation:gateP 2.2s ease-in-out infinite}
 html[lang=ar] #gate span{letter-spacing:0;padding-left:0}
 #gate .gl{position:relative;display:block;width:min(88vw,720px);height:2px;margin-top:4px;background:rgba(243,241,236,.12);overflow:hidden}
-#gate .gl b{position:absolute;inset:0;background:rgba(243,241,236,.82);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#gate .gl b{position:absolute;inset:0;background:rgba(243,241,236,.82);transform:scaleX(0);transform-origin:0 50%}
 html[dir=rtl] #gate .gl b{transform-origin:100% 50%}
-/* "Loading" under the line: shows only if loading takes a moment, and fades away once everything is in */
-#gate .gtx{display:block;margin-top:12px;font:500 10px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase;opacity:0;animation:gtxIn .5s ease .35s forwards}
-#gate.ld .gtx{animation:none;opacity:0;transition:opacity .5s ease}
+/* "Loading 42%" under the line, counting with it; fades away a moment after it reaches 100% */
+#gate .gtx{display:block;margin-top:12px;font:500 10px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase;opacity:.5;transition:opacity .6s ease;white-space:nowrap}
+#gate .gtx i{display:inline-block;min-width:4.2em;font-style:normal;font-variant-numeric:tabular-nums;text-align:end;letter-spacing:.12em}
+#gate.ld .gtx{opacity:0;transition-delay:.45s}
 html[lang=ar] #gate .gtx{letter-spacing:0;padding-left:0}
-@keyframes gtxIn{to{opacity:.45}}
 #gate.out{opacity:0;pointer-events:none}
 #gate:focus-visible span{outline:1px solid currentColor;outline-offset:8px}
 @keyframes gateP{0%,100%{opacity:.38}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#gate span{animation:none;opacity:.8}#gate img{transform:none;clip-path:none}}
+@media (prefers-reduced-motion:reduce){#gate span{animation:none;opacity:.8}#gate .gp,#gate .gp.ok{clip-path:none;animation:none}#gate .gp.ok img,#gate .gp.ok::before,#gate .gp.ok::after{animation:none;transform:none;opacity:0}#gate .gp.ok img{opacity:1}}
 /* while the word flies, its place in the heading is held open (already in its final position, just not drawn) */
 html.nm-hold #name .line:nth-child(2)>span{transform:none!important;transition:none!important;visibility:hidden}
 html.deep #loader .lh,html.deep #loader .hz,html.deep #dawn{display:none}
@@ -852,14 +863,21 @@ else fontsOk=true;
 var first=true;try{first=!sessionStorage.getItem('tb_in')}catch(e){}
 if(first){M.prefetch();var g=document.createElement('button');g.id='gate';g.type='button';
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,tx=fine?((window.T&&T.enterClick)||'Click to enter'):((window.T&&T.enterTap)||'Tap to enter');
-  g.setAttribute('aria-label',tx);g.innerHTML='<img src="/img/gate.webp" width="640" height="640" alt="" decoding="async" fetchpriority="high"><span></span><i class="gl" aria-hidden="true"><b></b></i><em class="gtx" aria-hidden="true"></em>';g.children[1].textContent=tx;g.lastChild.textContent=(window.T&&T.loading)||'Loading';
-  // the picture comes in only once it is fully decoded, so it never paints half way
-  var gi=g.firstChild,gok=function(){if(gi.decode)gi.decode().then(function(){requestAnimationFrame(function(){gi.classList.add('ok')})},function(){gi.classList.add('ok')});else gi.classList.add('ok');};
-  if(gi.complete&&gi.naturalWidth)gok();else{gi.addEventListener('load',gok);gi.addEventListener('error',function(){gi.remove();});}
-  // the line under the words fills as the page really loads: the song (counted byte by byte), the main photo and the letters.
-  // On a fast connection it fills at once; on a slow phone it stretches slowly.
-  var gb=g.querySelector('.gl b'),lp=0,ldT=setInterval(function(){var h=document.querySelector('.hero .bg picture img'),hp=h&&h.complete&&h.naturalWidth?1:0,
-    p=.6*(window.__ldm||0)+.25*hp+.15*(fontsOk?1:0);if(p>lp){lp=p;gb.style.transform='scaleX('+p.toFixed(3)+')';}if(p>=1){clearInterval(ldT);g.classList.add('ld');}},100);
+  g.setAttribute('aria-label',tx);g.innerHTML='<i class="gp" aria-hidden="true"><img src="/img/gate.webp" width="640" height="640" alt="" decoding="async" fetchpriority="high"></i><span></span><i class="gl" aria-hidden="true"><b></b></i><em class="gtx" aria-hidden="true"><s></s> <i>0%</i></em>';
+  g.children[1].textContent=tx;var gtw=g.querySelector('.gtx s'),gtn=g.querySelector('.gtx i');gtw.textContent=(window.T&&T.loading)||'Loading';gtw.style.textDecoration='none';
+  // the picture switches on only once it is fully decoded, so it never paints half way
+  var gp=g.firstChild,gi=gp.firstChild,gok=function(){if(gi.decode)gi.decode().then(function(){requestAnimationFrame(function(){gp.classList.add('ok')})},function(){gp.classList.add('ok')});else gp.classList.add('ok');};
+  if(gi.complete&&gi.naturalWidth)gok();else{gi.addEventListener('load',gok);gi.addEventListener('error',function(){gp.remove();});}
+  // the line and the number follow what has really arrived: the song (byte by byte), the main photo and the letters.
+  // They never run ahead of it, and never jump: on a fast connection they still take about a second and a half to fill,
+  // so "Loading" can be read; on a slow phone they stretch for as long as it takes.
+  var gb=g.querySelector('.gl b'),shown=0,t0=performance.now(),lastPct=-1,ldF=function(now){
+    var h=document.querySelector('.hero .bg picture img'),hp=h&&h.complete&&h.naturalWidth?1:0,
+      real=.6*(window.__ldm||0)+.25*hp+.15*(fontsOk?1:0),k=Math.min(1,(now-t0)/1500),cap=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,
+      want=Math.min(real,cap);shown+=(want-shown)*.16;if(want-shown<.002)shown=want;
+    gb.style.transform='scaleX('+shown.toFixed(4)+')';var pc=Math.round(shown*100);if(pc!==lastPct){lastPct=pc;gtn.textContent=pc+'%';}
+    if(shown>=1){g.classList.add('ld');return;}if(g.isConnected||!entered)requestAnimationFrame(ldF);};
+  requestAnimationFrame(ldF);
   var enter=function(e){if(entered)return;entered=true;window.__tbEnter=performance.now();try{sessionStorage.setItem('tb_in','1')}catch(x){}M.start();
     g.classList.add('out');setTimeout(function(){g.remove()},400);begin();};
   g.addEventListener('click',enter);(document.body||d).appendChild(g);
@@ -1444,7 +1462,7 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
    e.preventDefault();a[j].focus();});
   list.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{try{localStorage.setItem('tb_lang',a.dataset.l);}catch(_){}
     // while the music plays, the language changes in place (no new page), so the song carries on
-    if(window.__music&&__music.state().playing&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.button){e.preventDefault();set(false);langSwap(a.getAttribute('href').split('#')[0],true);return;}
+    if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.button&&window.fetch&&window.DOMParser&&Element.prototype.animate){e.preventDefault();set(false);langSwap(a.getAttribute('href').split('#')[0],true);return;}
     const base=a.getAttribute('href').split('#')[0];
     const sp=window.__scat&&__scat.prog();
     if(sp!=null){a.href=base;try{sessionStorage.setItem('tb_pos',JSON.stringify({p:new URL(base,location.href).pathname,sc:sp,t:Date.now()}));}catch(_){}return;}
@@ -1482,6 +1500,17 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     const fr=sec?(-sec.getBoundingClientRect().top)/sec.offsetHeight:0,atTop=scrollY<innerHeight*0.6;
     const sp=window.__scat&&__scat.prog();   // the name's letters are mid-flight: keep them at that point
     const tm=new Map(),am=new Map();pairWalk(cur.body,nxt.body,tm,am);
+    // 0. the words that are about to change fade out first (only those on screen), so no letter ever jumps to a new
+    //    shape or size in front of the visitor. When the page also turns direction (to or from Arabic), the whole view
+    //    dims for a moment instead, since everything moves to the other side.
+    const changed=new Set([...document.querySelectorAll('h2.sr,#about .wr,#clock')]);changed.add(btn);
+    {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(SKIP+',#scat,.swh')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let n;(n=w.nextNode());)if(tm.has(n.nodeValue))changed.add(n.parentElement);}
+    const onScreen=()=>{const v=[...changed].filter(el=>{if(!el.isConnected)return false;if(el.closest('#nav'))return true;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>-60&&r.top<innerHeight+60;});return v.filter(el=>!v.some(o=>o!==el&&o.contains(el)));};
+    const turn=(H.getAttribute('dir')||'ltr')!==dir,veil=turn?document.createElement('div'):null;let outs=[];
+    if(veil){veil.style.cssText='position:fixed;inset:0;z-index:99;pointer-events:none;background:var(--bg,#0b0b0b);opacity:0';document.body.appendChild(veil);veil.animate([{opacity:0},{opacity:1}],{duration:260,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});}
+    else outs=onScreen().map(el=>el.animate([{opacity:1},{opacity:0}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
+    // wait for the fade itself to end (not just a timer: a busy phone can start it a few frames late)
+    await Promise.race([Promise.all((veil?[veil.getAnimations()[0]]:outs).filter(Boolean).map(x=>x.finished.catch(()=>{}))),new Promise(r=>setTimeout(r,600))]);
     // 1. head: language, direction, title, description, address
     H.setAttribute('lang',lang);if(nxt.documentElement.hasAttribute('dir'))H.setAttribute('dir',dir);else H.removeAttribute('dir');window.RTL=dir==='rtl';
     document.title=nxt.title;
@@ -1506,11 +1535,21 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     sizeReel();measure();placeName();
     if(sp!=null)__scat.goTo(sp);
     else if(sec&&!atTop){const y=Math.round(sec.getBoundingClientRect().top+scrollY+fr*sec.offsetHeight);if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'});}
+    // 6. wait until the new language's letters are loaded (Arabic, Chinese, Japanese and Korean use their own fonts),
+    //    so they appear once, already in their final shape, then fade them in from the top of the screen down
+    void document.body.offsetHeight;
+    await Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,900))]);
+    measure();
+    const ins=onScreen(),top0=Math.min(...ins.map(el=>el.getBoundingClientRect().top).filter(isFinite),0);
+    ins.forEach(el=>{const t=el.getBoundingClientRect().top,d=Math.max(0,Math.min(1,(t-top0)/innerHeight))*160;
+      el.animate([{opacity:0,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:520,delay:turn?120+d:d,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});
+    outs.forEach(a=>a.cancel());
+    if(veil)veil.animate([{opacity:1},{opacity:0}],{duration:460,delay:60,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).finished.then(()=>veil.remove(),()=>veil.remove());
     requestAnimationFrame(()=>{measure();dispatchEvent(new Event('scroll'));busy=false;});
   }
   window.__langSwap=langSwap;
   try{if(!history.state||!history.state.tbl)history.replaceState(Object.assign({},history.state,{tbl:location.pathname}),'');}catch(_){}
-  addEventListener('popstate',e=>{const st=e.state;if(!st||!st.tbl||st.tbl===shown)return;if(window.__music&&__music.state().playing)langSwap(st.tbl,false);else location.reload();});
+  addEventListener('popstate',e=>{const st=e.state;if(!st||!st.tbl||st.tbl===shown)return;langSwap(st.tbl,false);});
   // load the other language's page in the background as soon as a finger or cursor reaches it, so switching is instant
   const warm=a=>{if(a.dataset.pf)return;a.dataset.pf=1;const l=document.createElement('link');l.rel='prefetch';l.href=a.getAttribute('href').split('#')[0];document.head.appendChild(l);};
   list.querySelectorAll('a').forEach(a=>{a.addEventListener('pointerenter',()=>warm(a));a.addEventListener('touchstart',()=>warm(a),{passive:true});a.addEventListener('focus',()=>warm(a));});
