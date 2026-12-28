@@ -587,13 +587,18 @@ html.nm #loader .lh,html.nm #loader .hz,html.nm #dawn{display:none}
 /* the way in: one tap starts the music and the name intro together (first visit of the session only) */
 #gate{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;margin:0;color:var(--fg,#f3f1ec);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s ease}
 #gate{flex-direction:column}
-#gate img{display:block;width:min(200px,52vw);height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:6px;opacity:0;transition:opacity .5s ease}
-#gate img.ok{opacity:1}
+#gate img{display:block;width:min(200px,52vw);height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:6px;opacity:0;transform:translateY(12px) scale(.94);filter:blur(14px) brightness(.6);
+ transition:opacity 1.1s cubic-bezier(.2,.7,.2,1) .1s,transform 1.4s cubic-bezier(.16,.84,.24,1) .1s,filter 1.2s cubic-bezier(.2,.7,.2,1) .1s}
+#gate img.ok{opacity:1;transform:none;filter:none}
 #gate span{font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;padding:18px 0 18px .42em;animation:gateP 2.2s ease-in-out infinite}
+html[lang=ar] #gate span{letter-spacing:0;padding-left:0}
+#gate .gl{position:relative;display:block;width:min(88vw,720px);height:2px;margin-top:4px;background:rgba(243,241,236,.12);overflow:hidden}
+#gate .gl b{position:absolute;inset:0;background:rgba(243,241,236,.82);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+html[dir=rtl] #gate .gl b{transform-origin:100% 50%}
 #gate.out{opacity:0;pointer-events:none}
 #gate:focus-visible span{outline:1px solid currentColor;outline-offset:8px}
 @keyframes gateP{0%,100%{opacity:.38}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#gate span{animation:none;opacity:.8}}
+@media (prefers-reduced-motion:reduce){#gate span{animation:none;opacity:.8}#gate img{transform:none;filter:none}}
 /* while the word flies, its place in the heading is held open (already in its final position, just not drawn) */
 html.nm-hold #name .line:nth-child(2)>span{transform:none!important;transition:none!important;visibility:hidden}
 html.deep #loader .lh,html.deep #loader .hz,html.deep #dawn{display:none}
@@ -719,7 +724,14 @@ var d=document.documentElement,el=document.getElementById('nmw');
 window.__music=window.__music||(function(){var SRC='audio/intro-music.mp3',AC=window.AudioContext||window.webkitAudioContext,ss=sessionStorage;
   var ctx=null,gain=null,buf=null,data=null,src=null,on=false,at=0,base=0,btn=null,el2=null,useEl=!AC;
   function get(k){try{return ss.getItem(k)}catch(e){return null}}function put(k,v){try{ss.setItem(k,v)}catch(e){}}
-  function prefetch(){if(useEl||data)return;try{data=fetch(SRC).then(function(r){return r.arrayBuffer()});data.catch(function(){useEl=true});}catch(e){useEl=true}}
+  function prefetch(){if(useEl||data){window.__ldm=1;return;}
+    // read in pieces so the gate's loading line can show how much of the song has arrived (window.__ldm, 0 to 1)
+    try{data=fetch(SRC).then(function(r){if(!r.ok)throw 0;var tot=+r.headers.get('content-length')||643651;
+      if(!r.body||!r.body.getReader)return r.arrayBuffer().then(function(b){window.__ldm=1;return b;});
+      var rd=r.body.getReader(),parts=[],got=0;
+      return (function pump(){return rd.read().then(function(x){if(x.done){var u=new Uint8Array(got),o=0;for(var i=0;i<parts.length;i++){u.set(parts[i],o);o+=parts[i].length;}window.__ldm=1;return u.buffer;}
+        parts.push(x.value);got+=x.value.length;window.__ldm=Math.min(.99,got/tot);return pump();});})();});
+      data.catch(function(){useEl=true;window.__ldm=1;});}catch(e){useEl=true;window.__ldm=1;}}
   function ui(){if(!btn)return;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
   function pos(){return on&&ctx?Math.max(0,ctx.currentTime-base):at}
   function stopSrc(){if(src){try{src.onended=null;src.stop()}catch(e){}src.disconnect();src=null;}}
@@ -835,25 +847,17 @@ else fontsOk=true;
 var first=true;try{first=!sessionStorage.getItem('tb_in')}catch(e){}
 if(first){M.prefetch();var g=document.createElement('button');g.id='gate';g.type='button';
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,tx=fine?((window.T&&T.enterClick)||'Click to enter'):((window.T&&T.enterTap)||'Tap to enter');
-  g.setAttribute('aria-label',tx);g.innerHTML='<img src="/img/gate.webp" width="640" height="640" alt="" decoding="async" fetchpriority="high"><span></span>';g.lastChild.textContent=tx;
-  var gi=g.firstChild,gok=function(){gi.classList.add('ok')};if(gi.complete&&gi.naturalWidth)gok();else{gi.addEventListener('load',gok);gi.addEventListener('error',function(){gi.remove();lay();});}
-  // the words sit under the picture and are spread so that only the first two and last two letters reach past its edges
-  // ("TA" and "ER" in Tap to enter); joined scripts (Arabic) are not spread
-  var gs=g.lastChild,lay=function(){gs.style.cssText='';if(gs.firstChild.data!==tx)gs.firstChild.data=tx;if(!g.isConnected||!gi.isConnected)return;var W=Math.min(200,innerWidth*.52),tn=gs.firstChild,ch=Array.from(tx),n=ch.length;
-    var cs=getComputedStyle(gs),fs0=parseFloat(cs.fontSize),ls0=parseFloat(cs.letterSpacing)||0,r=document.createRange();
-    var at=function(i){var o=0;for(var j=0;j<i;j++)o+=ch[j].length;r.setStart(tn,o);r.setEnd(tn,o+ch[i].length);return r.getBoundingClientRect();};
-    if(/[\u0600-\u06FF]/.test(tx)){gs.style.letterSpacing='0';gs.style.paddingLeft='0';// Arabic letters are joined, so they are never spread: the words stay as written, centred under the picture
-      return;}
-    var e=n>=8?2:1,k=n-2*e;if(k<2)return;
-    // the letters are the same size in every language (13 px); only the spacing changes. Very short words (Chinese, Korean,
-    // Japanese) would need huge gaps, so their spacing stops at 1.6 letters and they simply sit centred under the picture
-    var G=at(n-e).left-at(e).left-ls0*k,ls=Math.min(fs0*1.6,Math.max(fs0*.1,(W-G)/(k-1)));
-    gs.style.letterSpacing=ls+'px';gs.style.paddingLeft=ls+'px';
-    var a=at(e),b=at(n-e),ic=(a.left+b.left-ls)/2,pr=gi.getBoundingClientRect(),dx=(pr.left+pr.width/2)-ic;gs.style.transform='translateX('+dx.toFixed(1)+'px)';};
-  lay();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);addEventListener('resize',lay);
+  g.setAttribute('aria-label',tx);g.innerHTML='<img src="/img/gate.webp" width="640" height="640" alt="" decoding="async" fetchpriority="high"><span></span><i class="gl" aria-hidden="true"><b></b></i>';g.children[1].textContent=tx;
+  // the picture comes in only once it is fully decoded, so it never paints half way
+  var gi=g.firstChild,gok=function(){if(gi.decode)gi.decode().then(function(){requestAnimationFrame(function(){gi.classList.add('ok')})},function(){gi.classList.add('ok')});else gi.classList.add('ok');};
+  if(gi.complete&&gi.naturalWidth)gok();else{gi.addEventListener('load',gok);gi.addEventListener('error',function(){gi.remove();});}
+  // the line under the words fills as the page really loads: the song (counted byte by byte), the main photo and the letters.
+  // On a fast connection it fills at once; on a slow phone it stretches slowly.
+  var gb=g.lastChild.firstChild,lp=0,ldT=setInterval(function(){var h=document.querySelector('.hero .bg picture img'),hp=h&&h.complete&&h.naturalWidth?1:0,
+    p=.6*(window.__ldm||0)+.25*hp+.15*(fontsOk?1:0);if(p>lp){lp=p;gb.style.transform='scaleX('+p.toFixed(3)+')';}if(p>=1){clearInterval(ldT);g.classList.add('ld');}},100);
   var enter=function(e){if(entered)return;entered=true;window.__tbEnter=performance.now();try{sessionStorage.setItem('tb_in','1')}catch(x){}M.start();
     g.classList.add('out');setTimeout(function(){g.remove()},400);begin();};
-  g.addEventListener('click',enter);(document.body||d).appendChild(g);lay();if(document.fonts&&document.fonts.load)document.fonts.load('600 11px Inter',tx).then(lay,function(){});
+  g.addEventListener('click',enter);(document.body||d).appendChild(g);
   addEventListener('keydown',function k(e){if(e.key==='Enter'||e.key===' '){removeEventListener('keydown',k);e.preventDefault();enter();}});}
 else{entered=true;begin();}
 addEventListener('resize',function(){if(!flying&&el.textContent)center();});
