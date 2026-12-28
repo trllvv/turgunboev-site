@@ -587,9 +587,9 @@ html.nm #loader .lh,html.nm #loader .hz,html.nm #dawn{display:none}
 /* the way in: one tap starts the music and the name intro together (first visit of the session only) */
 #gate{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;margin:0;color:var(--fg,#f3f1ec);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s ease}
 #gate{flex-direction:column}
-#gate img{display:block;width:min(200px,52vw);height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:6px;opacity:0;transform:translateY(12px) scale(.94);filter:blur(14px) brightness(.6);
- transition:opacity 1.1s cubic-bezier(.2,.7,.2,1) .1s,transform 1.4s cubic-bezier(.16,.84,.24,1) .1s,filter 1.2s cubic-bezier(.2,.7,.2,1) .1s}
-#gate img.ok{opacity:1;transform:none;filter:none}
+#gate img{display:block;width:min(200px,52vw);height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:6px;opacity:0;transform:translateY(10px) scale(1.08);clip-path:inset(16% 16% 16% 16%);
+ transition:opacity .9s cubic-bezier(.2,.7,.2,1) .1s,transform 1.4s cubic-bezier(.16,.84,.24,1) .1s,clip-path 1.3s cubic-bezier(.16,.84,.24,1) .1s}
+#gate img.ok{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
 #gate span{font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;padding:18px 0 18px .42em;animation:gateP 2.2s ease-in-out infinite}
 html[lang=ar] #gate span{letter-spacing:0;padding-left:0}
 #gate .gl{position:relative;display:block;width:min(88vw,720px);height:2px;margin-top:4px;background:rgba(243,241,236,.12);overflow:hidden}
@@ -603,7 +603,7 @@ html[lang=ar] #gate .gtx{letter-spacing:0;padding-left:0}
 #gate.out{opacity:0;pointer-events:none}
 #gate:focus-visible span{outline:1px solid currentColor;outline-offset:8px}
 @keyframes gateP{0%,100%{opacity:.38}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#gate span{animation:none;opacity:.8}#gate img{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){#gate span{animation:none;opacity:.8}#gate img{transform:none;clip-path:none}}
 /* while the word flies, its place in the heading is held open (already in its final position, just not drawn) */
 html.nm-hold #name .line:nth-child(2)>span{transform:none!important;transition:none!important;visibility:hidden}
 html.deep #loader .lh,html.deep #loader .hz,html.deep #dawn{display:none}
