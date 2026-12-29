@@ -594,19 +594,16 @@ html.nm #loader .lh,html.nm #loader .hz,html.nm #dawn{display:none}
 #gate{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;margin:0;color:var(--fg,#f3f1ec);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s ease}
 #gate{flex-direction:column}
 /* the picture switches on like the old phone screen in it: a thin line of light opens across, then top to bottom,
-   with a flash that settles; a soft gleam passes once at the end */
+   with a flash that settles */
 #gate .gp{position:relative;display:block;width:min(200px,52vw);aspect-ratio:1;margin-bottom:6px;overflow:hidden;visibility:hidden;clip-path:inset(49.6% 50% 49.6% 50%)}
 #gate .gp img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
 #gate .gp::before{content:"";position:absolute;inset:0;z-index:1;background:#f3f1ec;opacity:.9;pointer-events:none}
-#gate .gp::after{content:"";position:absolute;inset:-20% -60%;z-index:2;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-70%);pointer-events:none}
 #gate .gp.ok{visibility:visible;animation:gpOpen 1.25s cubic-bezier(.7,0,.2,1) .05s both}
 #gate .gp.ok img{animation:gpSettle 2s cubic-bezier(.16,.84,.24,1) .25s both}
 #gate .gp.ok::before{animation:gpFlash 1.3s cubic-bezier(.3,.6,.2,1) .05s both}
-#gate .gp.ok::after{animation:gpGleam 1.4s cubic-bezier(.4,0,.2,1) 1.35s both}
 @keyframes gpOpen{0%{clip-path:inset(49.6% 50% 49.6% 50%)}38%{clip-path:inset(49.6% 0 49.6% 0)}100%{clip-path:inset(0 0 0 0)}}
 @keyframes gpFlash{0%,38%{opacity:.9}100%{opacity:0}}
 @keyframes gpSettle{from{transform:scale(1.14)}to{transform:scale(1)}}
-@keyframes gpGleam{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
 #gate span{font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;padding:18px 0 18px .42em;animation:gateP 2.2s ease-in-out infinite}
 html[lang=ar] #gate span{letter-spacing:0;padding-left:0}
 #gate .gl{position:relative;display:block;width:min(88vw,720px);height:2px;margin-top:4px;background:rgba(243,241,236,.12);overflow:hidden}
@@ -620,7 +617,7 @@ html[lang=ar] #gate .gtx{letter-spacing:0;padding-left:0}
 #gate.out{opacity:0;pointer-events:none}
 #gate:focus-visible span{outline:1px solid currentColor;outline-offset:8px}
 @keyframes gateP{0%,100%{opacity:.38}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#gate span{animation:none;opacity:.8}#gate .gp,#gate .gp.ok{clip-path:none;animation:none}#gate .gp.ok img,#gate .gp.ok::before,#gate .gp.ok::after{animation:none;transform:none;opacity:0}#gate .gp.ok img{opacity:1}}
+@media (prefers-reduced-motion:reduce){#gate span{animation:none;opacity:.8}#gate .gp,#gate .gp.ok{clip-path:none;animation:none}#gate .gp.ok img,#gate .gp.ok::before{animation:none;transform:none;opacity:0}#gate .gp.ok img{opacity:1}}
 /* while the word flies, its place in the heading is held open (already in its final position, just not drawn) */
 html.nm-hold #name .line:nth-child(2)>span{transform:none!important;transition:none!important;visibility:hidden}
 html.deep #loader .lh,html.deep #loader .hz,html.deep #dawn{display:none}
@@ -882,9 +879,16 @@ else fontsOk=true;
 // "Tap to enter": only on the first page of a visit. One tap (or Enter / Space) starts the music and the intro at the
 // same moment. Later pages (another language, a reload) open straight away, without sound until the switch is tapped.
 var first=true;try{first=!sessionStorage.getItem('tb_in')}catch(e){}
-if(first){M.prefetch();var g=document.createElement('button');g.id='gate';g.type='button';
+if(first){M.prefetch();
+  // a different picture on each new visit: all five come once, in a shuffled order, before any repeats (the 6th visit
+  // starts a new round, never with the picture just seen)
+  var pick=1;try{var N=5,bag=JSON.parse(localStorage.getItem('tb_gb')||'[]'),last=+localStorage.getItem('tb_gl')||0;
+    bag=bag.filter(function(v){return v>=1&&v<=N;});
+    if(!bag.length){for(var q=1;q<=N;q++)bag.push(q);for(var q2=N-1;q2>0;q2--){var r=Math.floor(Math.random()*(q2+1)),tmp=bag[q2];bag[q2]=bag[r];bag[r]=tmp;}if(bag[0]===last&&N>1){var t0b=bag[0];bag[0]=bag[1];bag[1]=t0b;}}
+    pick=bag.shift();localStorage.setItem('tb_gb',JSON.stringify(bag));localStorage.setItem('tb_gl',String(pick));}catch(e){pick=1+Math.floor(Math.random()*5);}
+  var g=document.createElement('button');g.id='gate';g.type='button';
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,tx=fine?((window.T&&T.enterClick)||'Click to enter'):((window.T&&T.enterTap)||'Tap to enter');
-  g.setAttribute('aria-label',tx);g.innerHTML='<i class="gp" aria-hidden="true"><img src="/img/gate.webp" width="640" height="640" alt="" decoding="async" fetchpriority="high"></i><span></span><i class="gl" aria-hidden="true"><b></b></i><em class="gtx" aria-hidden="true"><s></s> <i>0%</i></em>';
+  g.setAttribute('aria-label',tx);g.innerHTML='<i class="gp" aria-hidden="true"><img src="/img/gate'+pick+'.webp" width="640" height="640" alt="" decoding="async" fetchpriority="high"></i><span></span><i class="gl" aria-hidden="true"><b></b></i><em class="gtx" aria-hidden="true"><s></s> <i>0%</i></em>';
   g.children[1].textContent=tx;var gtw=g.querySelector('.gtx s'),gtn=g.querySelector('.gtx i');gtw.textContent=(window.T&&T.loading)||'Loading';gtw.style.textDecoration='none';
   // the picture switches on only once it is fully decoded, so it never paints half way
   var gp=g.firstChild,gi=gp.firstChild,gok=function(){if(gi.decode)gi.decode().then(function(){requestAnimationFrame(function(){gp.classList.add('ok')})},function(){gp.classList.add('ok')});else gp.classList.add('ok');};
