@@ -752,28 +752,35 @@ window.__music=window.__music||(function(){var SRC='audio/intro-music-v2.mp3',AC
     AS=('audioSession' in navigator);if(IOS&&!AS)useEl=true;
   function asPlay(){try{if(AS&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch(e){}}
   function get(k){try{return ss.getItem(k)}catch(e){return null}}function put(k,v){try{ss.setItem(k,v)}catch(e){}}
-  function prefetch(){if(useEl||data){window.__ldm=1;return;}
+  // everything is made ready before the tap, so the tap only has to press play: the audio session is asked for,
+  // the song is decoded in advance (Web Audio) or buffered (audio element), and the tap starts it at once
+  function ready(){if(!AC||useEl||ctx)return;try{ctx=new AC();gain=ctx.createGain();gain.connect(ctx.destination);}catch(e){ctx=null;useEl=true;}}
+  function predecode(){if(useEl||!data||buf||window.__mDec)return;ready();if(!ctx)return;
+    window.__mDec=data.then(function(ab){return new Promise(function(r,j){try{ctx.decodeAudioData(ab.slice(0),r,j)}catch(e){j(e)}})}).then(function(b){buf=b;},function(){});}
+  function prefetch(){asPlay();if(useEl){window.__ldm=1;if(!el2){el2=new Audio(SRC);el2.preload='auto';try{el2.load()}catch(e){}el2.onended=function(){on=false;at=0;put('tb_sat','0');ui();};}return;}
+    if(data){window.__ldm=1;return;}
     // read in pieces so the gate's loading line can show how much of the song has arrived (window.__ldm, 0 to 1)
     try{data=fetch(SRC).then(function(r){if(!r.ok)throw 0;var tot=+r.headers.get('content-length')||643651;
       if(!r.body||!r.body.getReader)return r.arrayBuffer().then(function(b){window.__ldm=1;return b;});
       var rd=r.body.getReader(),parts=[],got=0;
       return (function pump(){return rd.read().then(function(x){if(x.done){var u=new Uint8Array(got),o=0;for(var i=0;i<parts.length;i++){u.set(parts[i],o);o+=parts[i].length;}window.__ldm=1;return u.buffer;}
         parts.push(x.value);got+=x.value.length;window.__ldm=Math.min(.99,got/tot);return pump();});})();});
-      data.catch(function(){useEl=true;window.__ldm=1;});}catch(e){useEl=true;window.__ldm=1;}}
+      data.catch(function(){useEl=true;window.__ldm=1;});predecode();}catch(e){useEl=true;window.__ldm=1;}}
   function ui(){if(!btn)return;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
   function pos(){return on&&useEl&&el2?el2.currentTime:on&&ctx?Math.max(0,ctx.currentTime-base):at}
   function stopSrc(){if(src){try{src.onended=null;src.stop()}catch(e){}src.disconnect();src=null;}}
   function playFrom(off){asPlay();if(useEl){if(!el2){el2=new Audio(SRC);el2.preload='auto';el2.onended=function(){on=false;at=0;put('tb_sat','0');ui();};}
       try{el2.currentTime=off}catch(e){}el2.volume=1;var pr=el2.play();if(pr&&pr.catch)pr.catch(function(){on=false;ui();});on=true;ui();return;}
-    if(!ctx){ctx=new AC();gain=ctx.createGain();gain.connect(ctx.destination);
-      try{var sb=ctx.createBuffer(1,1,22050),s0=ctx.createBufferSource();s0.buffer=sb;s0.connect(ctx.destination);s0.start(0);}catch(e){}}  // unlocks iOS inside the tap
+    ready();if(!ctx){useEl=true;return playFrom(off);}
+    try{var sb=ctx.createBuffer(1,1,22050),s0=ctx.createBufferSource();s0.buffer=sb;s0.connect(ctx.destination);s0.start(0);}catch(e){}  // unlocks iOS inside the tap
     if(ctx.state!=='running')ctx.resume();
     on=true;ui();var t0=ctx.currentTime;gain.gain.cancelScheduledValues(t0);gain.gain.setValueAtTime(off>0?0:1,t0);if(off>0)gain.gain.linearRampToValueAtTime(1,t0+.6);
     prefetch();var asked=performance.now();
     var go=function(b){if(!on)return;buf=b;stopSrc();var late=(performance.now()-asked)/1000,o=Math.min(off+late,b.duration-.05);
-      src=ctx.createBufferSource();src.buffer=b;src.connect(gain);base=ctx.currentTime-o;src.onended=function(){if(src&&on){on=false;at=0;put('tb_sat','0');src=null;ui();}};src.start(0,o);};
+      src=ctx.createBufferSource();src.buffer=b;src.connect(gain);base=ctx.currentTime-o;src.onended=function(){if(src&&on){on=false;at=0;put('tb_sat','0');src=null;ui();}};src.start(0,o);window.__mLag=Math.round(performance.now()-asked);};
     // decoding that fails (or never answers) falls back to a plain audio element
-    if(buf)go(buf);else data.then(function(ab){return new Promise(function(r,j){ctx.decodeAudioData(ab,r,j);setTimeout(function(){j('slow')},8000)})}).then(go,function(){if(buf)return;useEl=true;on=false;playFrom(off);});}
+    if(buf)go(buf);else{predecode();Promise.race([window.__mDec||Promise.reject(),new Promise(function(r,j){setTimeout(j,8000)})])
+      .then(function(){if(!buf)throw 0;go(buf);}).catch(function(){if(buf)return;useEl=true;on=false;playFrom(off);});}}
   function stop(){at=pos();if(useEl){if(el2)el2.pause();on=false;ui();return;}
     if(ctx&&on){var t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+.35);var s1=src;src=null;setTimeout(function(){if(s1){try{s1.onended=null;s1.stop()}catch(e){}}},380);}
     on=false;ui();}
