@@ -880,12 +880,12 @@ else fontsOk=true;
 // same moment. Later pages (another language, a reload) open straight away, without sound until the switch is tapped.
 var first=true;try{first=!sessionStorage.getItem('tb_in')}catch(e){}
 if(first){M.prefetch();
-  // a different picture on each new visit: all five come once, in a shuffled order, before any repeats (the 6th visit
-  // starts a new round, never with the picture just seen)
-  var pick=1;try{var N=5,bag=JSON.parse(localStorage.getItem('tb_gb')||'[]'),last=+localStorage.getItem('tb_gl')||0;
-    bag=bag.filter(function(v){return v>=1&&v<=N;});
-    if(!bag.length){for(var q=1;q<=N;q++)bag.push(q);for(var q2=N-1;q2>0;q2--){var r=Math.floor(Math.random()*(q2+1)),tmp=bag[q2];bag[q2]=bag[r];bag[r]=tmp;}if(bag[0]===last&&N>1){var t0b=bag[0];bag[0]=bag[1];bag[1]=t0b;}}
-    pick=bag.shift();localStorage.setItem('tb_gb',JSON.stringify(bag));localStorage.setItem('tb_gl',String(pick));}catch(e){pick=1+Math.floor(Math.random()*5);}
+  // a different picture on each new visit: every picture comes once, in a shuffled order, before any repeats (a new
+  // round never starts with the picture just seen)
+  var PICS=[2,3,4,5,6,7,8,9],pick=PICS[0];try{var N=PICS.length,bag=JSON.parse(localStorage.getItem('tb_gb')||'[]'),last=+localStorage.getItem('tb_gl')||0;
+    bag=bag.filter(function(v){return PICS.indexOf(v)>=0;});
+    if(!bag.length){bag=PICS.slice();for(var q2=N-1;q2>0;q2--){var r=Math.floor(Math.random()*(q2+1)),tmp=bag[q2];bag[q2]=bag[r];bag[r]=tmp;}if(bag[0]===last&&N>1){var t0b=bag[0];bag[0]=bag[1];bag[1]=t0b;}}
+    pick=bag.shift();localStorage.setItem('tb_gb',JSON.stringify(bag));localStorage.setItem('tb_gl',String(pick));}catch(e){pick=PICS[Math.floor(Math.random()*PICS.length)];}
   var g=document.createElement('button');g.id='gate';g.type='button';
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,tx=fine?((window.T&&T.enterClick)||'Click to enter'):((window.T&&T.enterTap)||'Tap to enter');
   g.setAttribute('aria-label',tx);g.innerHTML='<i class="gp" aria-hidden="true"><img src="/img/gate'+pick+'.webp" width="640" height="640" alt="" decoding="async" fetchpriority="high"></i><span></span><i class="gl" aria-hidden="true"><b></b></i><em class="gtx" aria-hidden="true"><s></s> <i>0%</i></em>';
@@ -1523,8 +1523,20 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     // where the visitor is: the section at the top of the screen and how far into it
     const sec=[...document.querySelectorAll('main>section')].filter(x=>x.getBoundingClientRect().top<innerHeight*0.4).pop();
     const fr=sec?(-sec.getBoundingClientRect().top)/sec.offsetHeight:0,atTop=scrollY<innerHeight*0.6;
+    // anchor: the photo (or block) nearest the middle of the screen keeps its exact place on screen through the switch,
+    // so nothing the visitor is looking at moves even when the new words are longer or shorter
+    const anc=(()=>{let best=null,bd=1e9;document.querySelectorAll('main img,main h2,main p,main figure').forEach(el=>{const r=el.getBoundingClientRect();if(r.width<40||r.bottom<0||r.top>innerHeight||el.closest('#nav'))return;const d=Math.abs((r.top+r.bottom)/2-innerHeight*0.45)+(el.tagName==='IMG'?0:120);if(d<bd){bd=d;best=el;}});return best;})();
+    const ancTop=anc?anc.getBoundingClientRect().top:0;
+    const keep=()=>{if(!anc||!anc.isConnected||atTop||(window.__scat&&__scat.prog()!=null))return;const dy=anc.getBoundingClientRect().top-ancTop;if(Math.abs(dy)<0.5)return;const y=Math.round(scrollY+dy);scrollTo({top:y,behavior:'instant'});if(lenis)lenis.scrollTo(y,{immediate:true,force:true});};   // the page moves in this very frame, together with the photos' glide
     const sp=window.__scat&&__scat.prog();   // the name's letters are mid-flight: keep them at that point
     const tm=new Map(),am=new Map();pairWalk(cur.body,nxt.body,tm,am);
+    // photos on screen: where they are now, so any small shift from longer or shorter words glides instead of jumping
+    const pics=[...document.querySelectorAll('main img')].filter(i=>{const r=i.getBoundingClientRect();return r.width>40&&r.bottom>-80&&r.top<innerHeight+80;});
+    const flips=new Map();
+    // each photo glides from where it is seen now to its new place; called right after every layout change, in the same frame
+    const seenAt=new Map(pics.map(i=>[i,i.getBoundingClientRect()]));
+    const glideFromStart=()=>{if(turn)return;pics.forEach(i=>{if(!i.isConnected)return;const r0=seenAt.get(i),r1=i.getBoundingClientRect(),dx=r0.left-r1.left,dy=r0.top-r1.top;
+      if((Math.abs(dy)>0.5||Math.abs(dx)>0.5)&&Math.abs(dy)<innerHeight&&Math.abs(dx)<innerWidth)flips.set(i,i.animate([{translate:dx.toFixed(1)+'px '+dy.toFixed(1)+'px'},{translate:'0 0'}],{duration:620,easing:'cubic-bezier(.2,.7,.2,1)'}));});};
     // 0. the words that are about to change fade out first (only those on screen), so no letter ever jumps to a new
     //    shape or size in front of the visitor. When the page also turns direction (to or from Arabic), the whole view
     //    dims for a moment instead, since everything moves to the other side.
@@ -1534,8 +1546,13 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     const turn=(H.getAttribute('dir')||'ltr')!==dir,veil=turn?document.createElement('div'):null;let outs=[];
     if(veil){veil.style.cssText='position:fixed;inset:0;z-index:99;pointer-events:none;background:var(--bg,#0b0b0b);opacity:0';document.body.appendChild(veil);veil.animate([{opacity:0},{opacity:1}],{duration:260,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});}
     else outs=onScreen().map(el=>el.animate([{opacity:1},{opacity:0}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
+    // meanwhile, fetch the new language's letters (Cyrillic, Arabic, CJK...) so the text never reflows after it is in place
+    const fontsIn=(()=>{try{const sample=[...new Set((nxt.body.textContent||'').replace(/\s+/g,''))].join('').slice(0,4000),combos=new Set();
+      document.fonts.forEach(f=>combos.add(f.weight+' 16px "'+f.family.replace(/"/g,'')+'"'));
+      return Promise.all([...combos].map(c=>document.fonts.load(c,sample).catch(()=>{})));}catch(_){return Promise.resolve();}})();
     // wait for the fade itself to end (not just a timer: a busy phone can start it a few frames late)
     await Promise.race([Promise.all((veil?[veil.getAnimations()[0]]:outs).filter(Boolean).map(x=>x.finished.catch(()=>{}))),new Promise(r=>setTimeout(r,600))]);
+    await Promise.race([fontsIn,new Promise(r=>setTimeout(r,900))]);
     // 1. head: language, direction, title, description, address
     H.setAttribute('lang',lang);if(nxt.documentElement.hasAttribute('dir'))H.setAttribute('dir',dir);else H.removeAttribute('dir');window.RTL=dir==='rtl';
     document.title=nxt.title;
@@ -1559,12 +1576,17 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     // 5. measure again and put the visitor back where they were
     sizeReel();measure();placeName();
     if(sp!=null)__scat.goTo(sp);
+    else if(anc&&!atTop)keep();
     else if(sec&&!atTop){const y=Math.round(sec.getBoundingClientRect().top+scrollY+fr*sec.offsetHeight);if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'});}
+    glideFromStart();
     // 6. wait until the new language's letters are loaded (Arabic, Chinese, Japanese and Korean use their own fonts),
     //    so they appear once, already in their final shape, then fade them in from the top of the screen down
     void document.body.offsetHeight;
     await Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,900))]);
-    measure();
+    {const vis=new Map(pics.map(i=>[i,i.getBoundingClientRect()]));
+    measure();if(sp==null)keep();   // the new letters may have changed line lengths once more
+    if(!turn)pics.forEach(i=>{if(!i.isConnected)return;const v=vis.get(i),old=flips.get(i);if(old)old.cancel();const r1=i.getBoundingClientRect(),dx=v.left-r1.left,dy=v.top-r1.top;
+      if((Math.abs(dy)>0.5||Math.abs(dx)>0.5)&&Math.abs(dy)<innerHeight&&Math.abs(dx)<innerWidth)flips.set(i,i.animate([{translate:dx.toFixed(1)+'px '+dy.toFixed(1)+'px'},{translate:'0 0'}],{duration:560,easing:'cubic-bezier(.2,.7,.2,1)'}));});}
     const ins=onScreen(),top0=Math.min(...ins.map(el=>el.getBoundingClientRect().top).filter(isFinite),0);
     ins.forEach(el=>{const t=el.getBoundingClientRect().top,d=Math.max(0,Math.min(1,(t-top0)/innerHeight))*160;
       el.animate([{opacity:0,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:520,delay:turn?120+d:d,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});
