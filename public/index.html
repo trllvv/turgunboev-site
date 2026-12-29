@@ -33,7 +33,7 @@ try{if(!sessionStorage.getItem('tb_in'))document.documentElement.classList.add('
 document.addEventListener('DOMContentLoaded',function(){if(!document.getElementById('gate'))document.documentElement.classList.remove('pre')});
 setTimeout(function chk(){var g=document.getElementById('gate'),t=window.__tbEnter;
 // the safety net waits while 'Tap to enter' is on screen, and gives the intro 8 s from the tap
-if(g&&!t){setTimeout(chk,400);return}if(t&&performance.now()-t<8000){setTimeout(chk,8000-(performance.now()-t));return}var b=document.body;if(b&&b.classList.contains('loading')){b.classList.remove('loading');b.classList.add('ready');var l=document.getElementById('loader');if(l)l.classList.add('done');document.querySelectorAll('.rv,.clip,.sr').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.media img,.hero .bg img').forEach(function(i){i.classList.add('ok')})}},8000)</script>
+if(g&&!t){setTimeout(chk,400);return}if(t&&performance.now()-t<10000){setTimeout(chk,10000-(performance.now()-t));return}var b=document.body;if(b&&b.classList.contains('loading')){b.classList.remove('loading');b.classList.add('ready');var l=document.getElementById('loader');if(l)l.classList.add('done');document.querySelectorAll('.rv,.clip,.sr').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.media img,.hero .bg img').forEach(function(i){i.classList.add('ok')})}},8000)</script>
 <noscript><style>.wr .w{opacity:1}.ph-btn{opacity:1!important;transform:none!important}.ph-btn .media{transform:none!important}#loader{display:none}body.loading{overflow:auto}.rv,.media img,.hero .bg img,.hero .meta{opacity:1!important;transform:none!important}.clip{clip-path:none!important}.line>span,.ln>span{transform:none!important;opacity:1!important}</style></noscript>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070707'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='28' fill='%23F3F1EC'%3EB.T.%3C/text%3E%3C/svg%3E">
@@ -743,7 +743,7 @@ var d=document.documentElement,el=document.getElementById('nmw');
 // then from 1:14 of the song slowly sinks to a quiet end, so nobody notices it going.
 // Played through Web Audio so it can start at the exact moment of the tap (and stay in step with the intro);
 // the file is fetched while the gate waits. It never starts without a tap: browsers forbid that, and so do we.
-window.__music=window.__music||(function(){var SRC='audio/intro-music-v2.mp3',AC=window.AudioContext||window.webkitAudioContext,ss=sessionStorage;
+window.__music=window.__music||(function(){var SRC='audio/intro-music-v3.mp3',AC=window.AudioContext||window.webkitAudioContext,ss=sessionStorage;
   var ctx=null,gain=null,buf=null,data=null,src=null,on=false,at=0,base=0,btn=null,el2=null,useEl=!AC;
   // iPhone: Web Audio goes silent when the ring/silent switch is on silent. iOS 17+ lets a page ask to be treated as
   // media playback (like a video), which plays through the switch; older iPhones get a plain audio element instead,
@@ -862,18 +862,20 @@ function fly(){var t=target();if(!t){open();return;}
     if(k<1)requestAnimationFrame(step);else finish(false);})(s0);
   open();}
 var t0=performance.now();
+// the name goes round all its spellings twice before it lands
+var SEQ=WORDS.concat(WORDS);
 function run(){var i=0;
-  (function next(){show(WORDS[i],i===WORDS.length-1,i===0);
+  (function next(){show(SEQ[i],i===SEQ.length-1,i===0);
     // each word stays at least STEP ms and at least two drawn frames, so none is skipped while the page is still busy loading
-    if(i<WORDS.length-1){i++;var t1=performance.now(),fr=0;(function tick(now){fr++;if(fr>=3&&now-t1>=STEP)next();else requestAnimationFrame(tick);})(t1);return;}
+    if(i<SEQ.length-1){i++;var t1=performance.now(),fr=0;(function tick(now){fr++;if(fr>=3&&now-t1>=STEP)next();else requestAnimationFrame(tick);})(t1);return;}
     // the last word stays a moment; the photo must be ready before the black lifts (waits at most 1.5 s more)
     var w0=performance.now();(function wait(){if(photoReady()||performance.now()-w0>1500)setTimeout(fly,HOLD);else setTimeout(wait,60);})();})();}
 // the letters of every spelling are fetched first (at most 0.9 s), so no word shows in a fallback font
 var F=document.fonts,fontsOk=false,entered=false,ran=false;
 function begin(){if(ran||!fontsOk||!entered)return;ran=true;run();
   // safety net: whatever happens, the page opens (counted from the start of the intro)
-  setTimeout(function(){if(!opened){d.classList.remove('nm-hold');el.style.opacity='0';open();}},7000);
-  setTimeout(function(){var l=document.getElementById('loader');d.classList.remove('nm-hold');if(l)l.style.display='none';},10000);}
+  setTimeout(function(){if(!opened){d.classList.remove('nm-hold');el.style.opacity='0';open();}},9000);
+  setTimeout(function(){var l=document.getElementById('loader');d.classList.remove('nm-hold');if(l)l.style.display='none';},12000);}
 if(F&&F.load){var fdone=function(){fontsOk=true;begin();};
   Promise.all(WORDS.map(function(w){return F.load('400 100px Anton',w).catch(function(){})})).then(fdone);setTimeout(fdone,900);}
 else fontsOk=true;
