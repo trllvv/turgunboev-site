@@ -1562,7 +1562,7 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     // and place are all changed behind it, then the old words fade out and the new ones melt in, the photos and
     // background stay exactly still. Nothing moves, nothing goes dark. Browsers without this fade just the words on screen.
     const changed=new Set([...document.querySelectorAll('h2.sr,#about .wr,#clock')]);changed.add(btn);
-    {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(SKIP+',#scat,.swh')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let n;(n=w.nextNode());)if(tm.has(n.nodeValue))changed.add(n.parentElement);}
+    {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(SKIP+',#scat,.swh,#lxov')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let n;(n=w.nextNode());)if(tm.has(n.nodeValue))changed.add(n.parentElement);}
     // the letters load and the language menu finishes closing before the still picture is taken
     await Promise.all([wait(fontsIn,700),new Promise(r=>setTimeout(r,150))]);
     const apply=async()=>{
@@ -1574,9 +1574,9 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     // 2. pictures and files keep pointing at the same place once the address is /xx/
     if(push&&url!=='/'){document.querySelectorAll('[src],[srcset],[data-src],[data-srcset],[poster]').forEach(el=>{for(const k of ['src','srcset','data-src','data-srcset','poster']){const v=el.getAttribute(k);if(v){const w=absAssets(v);if(w!==v)el.setAttribute(k,w);}}});}
     // 3. every text and label that differs
-    const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(SKIP+',#scat,.swh')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(SKIP+',#scat,.swh,#lxov')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
     for(let n;(n=tw.nextNode());){const v=tm.get(n.nodeValue);if(v!==undefined)n.nodeValue=v;}
-    if(am.size)document.body.querySelectorAll('*').forEach(el=>{for(const at of [...el.attributes]){const v=am.get(at.name+'\u0000'+at.value);if(v!==undefined)el.setAttribute(at.name,v);}});
+    if(am.size)document.body.querySelectorAll('*').forEach(el=>{if(el.closest('#lxov'))return;for(const at of [...el.attributes]){const v=am.get(at.name+'\u0000'+at.value);if(v!==undefined)el.setAttribute(at.name,v);}});
     // 4. the parts the page builds itself: headings split in lines, About words, the clock, the menu
     const oh=document.querySelectorAll('h2.sr'),nh=nxt.querySelectorAll('h2.sr');oh.forEach((h,i)=>{if(nh[i])srSplit(h,nh[i].innerHTML);});
     const nw=nxt.querySelectorAll('#about .wr');wrEls.forEach((p,i)=>{if(nw[i])p.textContent=nw[i].textContent;});wrSplit();wrKey=null;
@@ -1599,16 +1599,42 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     };
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     try{
-      if(document.startViewTransition&&!reduce){
+      // Safari and every iPhone browser (WebKit) take the still picture a few pixels off and scaled for a frame, which
+      // shows as a jolt, so there the words themselves fade instead; Chrome and Android keep the picture dissolve
+      const webkit=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|CriOS|Android|Edg/.test(navigator.userAgent)||/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      if(document.startViewTransition&&!reduce&&!webkit&&!window.__noVT){
         H.classList.add('lxv');const vt=document.startViewTransition(apply);await vt.finished.catch(()=>{});await vt.updateCallbackDone.catch(()=>{});}
       else{
-        // without that (older phones): only the words on screen fade out and back in; photos and the page stay put
-        const vis=[...changed].filter(el=>{if(!el.isConnected)return false;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight;}),top=vis.filter(el=>!vis.some(o=>o!==el&&o.contains(el)));
-        const outs=reduce?[]:top.map(el=>el.animate([{opacity:1},{opacity:0}],{duration:180,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
-        await wait(Promise.all(outs.map(x=>x.finished.catch(()=>{}))),500);
+        // A copy of every visible block of words and buttons (in the parts of the page that change) is laid over the
+        // page exactly where it is, the real page changes language underneath unseen, then the copy melts away while
+        // the new words melt in on the same spot. Photos, the sky and the big name are never touched, so nothing goes
+        // dark and nothing jumps.
+        const MEDIA='img,picture,video,canvas',STAY=MEDIA+',#scat,#name,.bg,.shade,.swh,#lxov,#langList',isOn=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;};
+        const collect=()=>{const out=[];const pick=el=>{if(el.matches(STAY)||!isOn(el))return;if(!el.querySelector(STAY)){out.push(el);return;}[...el.children].forEach(pick);};
+          document.querySelectorAll('#nav,.hero,main>section,footer').forEach(sec=>{if(isOn(sec)&&[...changed].some(c=>sec.contains(c)))pick(sec);});return out;};
+        // a block counts as seen only if nothing covers it (the hero words go under the About page as it slides over)
+        const seen=el=>{const r=el.getBoundingClientRect(),x0=Math.max(r.left,1),x1=Math.min(r.right,innerWidth-1),y0=Math.max(r.top,1),y1=Math.min(r.bottom,innerHeight-1);if(x1<=x0||y1<=y0)return false;
+          return [[.5,.5],[.1,.1],[.9,.1],[.1,.9],[.9,.9]].every(([a,b])=>{for(const h of document.elementsFromPoint(x0+(x1-x0)*a,y0+(y1-y0)*b)){if(el.contains(h)||h.contains(el))return true;if(h.closest('main>section,.hero,footer'))return false;}return true;});};
+        const all=collect(),top=all.filter(seen),DUR=440;
+        const styleOf=(cs,skip)=>{let t='';for(let k=0;k<cs.length;k++){const n=cs[k];if(n!==skip)t+=n+':'+cs.getPropertyValue(n)+';';}return t+'animation:none;transition:none;';};
+        const copyStyle=(o,c)=>{const oc=[...o.children],cc=[...c.children];c.setAttribute('style',styleOf(getComputedStyle(o)));c.removeAttribute('class');
+          oc.forEach((x,k)=>{if(cc[k])copyStyle(x,cc[k]);});
+          for(const ps of ['::before','::after']){const p=getComputedStyle(o,ps),ct=p.content;if(ct&&ct!=='none'&&ct!=='normal'){const sp=document.createElement('span');sp.setAttribute('style',styleOf(p,'content'));
+            let tx='';try{tx=JSON.parse(ct);}catch(_){}sp.textContent=tx;ps==='::before'?c.prepend(sp):c.append(sp);}}};
+        let ov=null,holds=[];const tc=performance.now();
+        if(!reduce&&top.length){try{
+          // two layers: the page's words just under the top bar (so the bar still covers what it covers), the bar's words above it
+          const nav=document.getElementById('nav'),nz=parseInt(getComputedStyle(nav).zIndex)||50,mk=z=>{const d=document.createElement('div');d.className='lxov';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:'+z;return d;};
+          const lo=mk(nz-1),hi=mk(nz+1);ov=document.createElement('div');ov.id='lxov';ov.append(lo,hi);
+          top.forEach(el=>{const r=el.getBoundingClientRect(),c=el.cloneNode(true);copyStyle(el,c);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.removeAttribute('id');
+            Object.assign(c.style,{position:'absolute',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',transform:'none',translate:'none',scale:'none',rotate:'none',boxSizing:'border-box'});(nav.contains(el)?hi:lo).appendChild(c);});
+          document.body.appendChild(ov);window.__lxCopy=Math.round(performance.now()-tc);holds=top.map(el=>el.animate([{opacity:0},{opacity:0}],{duration:1e7,fill:'forwards'}));}catch(_){if(ov)ov.remove();ov=null;holds.forEach(h=>h.cancel());holds=[];}}
         H.classList.add('lxv');await apply();H.classList.remove('lxv');
-        if(!reduce)top.forEach(el=>{if(el.isConnected)el.animate([{opacity:0},{opacity:1}],{duration:320,easing:'cubic-bezier(0,0,.2,1)',fill:'backwards'});});
-        outs.forEach(x=>x.cancel());}
+        if(ov){const fresh=new Set(collect());top.forEach(el=>{if(el.isConnected&&isOn(el))fresh.add(el);});
+          // the old words leave a little ahead of the new ones arriving, so the two languages barely overlap
+          fresh.forEach(el=>el.animate([{opacity:0},{opacity:1}],{duration:DUR*.7,delay:DUR*.3,easing:'cubic-bezier(.2,0,.2,1)',fill:'backwards'}));holds.forEach(h=>h.cancel());
+          const o2=ov;Promise.all([...o2.children].map(l=>l.animate([{opacity:1},{opacity:0}],{duration:DUR*.42,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).finished)).then(()=>o2.remove(),()=>o2.remove());}
+        else holds.forEach(h=>h.cancel());}
     }catch(_){}
     H.classList.remove('lxv');
     requestAnimationFrame(()=>{measure();dispatchEvent(new Event('scroll'));busy=false;});
