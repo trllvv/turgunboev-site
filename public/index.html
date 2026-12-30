@@ -742,7 +742,7 @@ var d=document.documentElement,el=document.getElementById('nmw');
 // then from 1:14 of the song slowly sinks to a quiet end, so nobody notices it going.
 // Played through Web Audio so it can start at the exact moment of the tap (and stay in step with the intro);
 // the file is fetched while the gate waits. It never starts without a tap: browsers forbid that, and so do we.
-window.__music=window.__music||(function(){var SRC='audio/intro-music-v7.mp3',AC=window.AudioContext||window.webkitAudioContext,ss=sessionStorage;
+window.__music=window.__music||(function(){var SRC='audio/intro-music-v8.mp3',AC=window.AudioContext||window.webkitAudioContext,ss=sessionStorage;
   var ctx=null,gain=null,buf=null,data=null,src=null,on=false,at=0,base=0,btn=null,el2=null,useEl=!AC;
   // iPhone: Web Audio goes silent when the ring/silent switch is on silent. iOS 17+ lets a page ask to be treated as
   // media playback (like a video), which plays through the switch; older iPhones get a plain audio element instead,
