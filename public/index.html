@@ -162,9 +162,13 @@ img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:auto}
 
 /* intro: the horizon opens */
 html.pre body>*:not(#loader):not(#gate):not(script){visibility:hidden!important}
-/* language switch: the old page dissolves into the new one, with no movement */
-::view-transition-old(root){animation:lxOut .42s cubic-bezier(.4,0,.2,1) both}
-::view-transition-new(root){animation:lxIn .52s cubic-bezier(.4,0,.2,1) both}
+/* language switch: one even dissolve. Both pictures use the same curve and add up (plus-lighter), so every pixel that
+   is the same in both languages (photos, sky, background, bars) stays exactly as it is: nothing dims, nothing flickers;
+   only the words themselves melt from one language into the other */
+::view-transition-group(root){animation-duration:.4s}
+::view-transition-image-pair(root){isolation:isolate}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:cubic-bezier(.45,0,.55,1);animation-fill-mode:both;mix-blend-mode:plus-lighter}
+::view-transition-old(root){animation-name:lxOut}::view-transition-new(root){animation-name:lxIn}
 @keyframes lxOut{to{opacity:0}}@keyframes lxIn{from{opacity:0}}
 #loader{position:fixed;inset:0;z-index:100;pointer-events:none}
 body.loading #loader{pointer-events:auto}
@@ -1516,6 +1520,10 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
   // The other language's page is the same page with its words translated, so its text is laid over this one node by node:
   // the page this visitor opened and the new one are read side by side, and every text that differs is replaced here.
   // Everything else (the music, the scroll place, the motions) keeps running.
+  // the letters a page needs (each weight, only the characters it uses), loaded once per page
+  const fontsDone=new WeakMap(),fontsFor=d=>{if(fontsDone.has(d))return fontsDone.get(d);let pr;try{const sample=[...new Set((d.body.textContent||'').replace(/\s+/g,''))].join('').slice(0,4000),combos=new Set();
+      document.fonts.forEach(f=>combos.add(f.weight+' 16px "'+f.family.replace(/"/g,'')+'"'));
+      pr=Promise.all([...combos].map(c=>document.fonts.load(c,sample).catch(()=>{})));}catch(_){pr=Promise.resolve();}fontsDone.set(d,pr);return pr;};
   const docs={},getDoc=u=>docs[u]||(docs[u]=fetch(u,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>new DOMParser().parseFromString(t,'text/html')));
   let shown=location.pathname,busy=false;
   const SKIP='script,style,noscript,template,h2.sr,#about .wr,#clock,.stats b';
@@ -1548,15 +1556,15 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     const sp=window.__scat&&__scat.prog();   // the name's letters are mid-flight: keep them at that point
     const tm=new Map(),am=new Map();pairWalk(cur.body,nxt.body,tm,am);
     // the new language's letters (Cyrillic, Arabic, CJK...) start loading at once, so nothing reflows after it is shown
-    const fontsIn=(()=>{try{const sample=[...new Set((nxt.body.textContent||'').replace(/\s+/g,''))].join('').slice(0,4000),combos=new Set();
-      document.fonts.forEach(f=>combos.add(f.weight+' 16px "'+f.family.replace(/"/g,'')+'"'));
-      return Promise.all([...combos].map(c=>document.fonts.load(c,sample).catch(()=>{})));}catch(_){return Promise.resolve();}})();
+    const fontsIn=fontsFor(nxt);
     const wait=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
     // The whole change happens unseen: the browser keeps showing a still picture of the page as it was, the words, layout
-    // and place are all changed behind it, then the old picture dissolves into the new page. Nothing moves, nothing jumps,
-    // the letters never change shape in view. Browsers without this (older iPhones) get a soft dim instead.
+    // and place are all changed behind it, then the old words fade out and the new ones melt in, the photos and
+    // background stay exactly still. Nothing moves, nothing goes dark. Browsers without this fade just the words on screen.
+    const changed=new Set([...document.querySelectorAll('h2.sr,#about .wr,#clock')]);changed.add(btn);
+    {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(SKIP+',#scat,.swh')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let n;(n=w.nextNode());)if(tm.has(n.nodeValue))changed.add(n.parentElement);}
     // the letters load and the language menu finishes closing before the still picture is taken
-    await Promise.all([wait(fontsIn,900),new Promise(r=>setTimeout(r,260))]);
+    await Promise.all([wait(fontsIn,700),new Promise(r=>setTimeout(r,150))]);
     const apply=async()=>{
     // 1. head: language, direction, title, description, address
     H.setAttribute('lang',lang);if(nxt.documentElement.hasAttribute('dir'))H.setAttribute('dir',dir);else H.removeAttribute('dir');window.RTL=dir==='rtl';
@@ -1591,11 +1599,16 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     };
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     try{
-      if(document.startViewTransition&&!reduce){H.classList.add('lxv');const vt=document.startViewTransition(apply);await vt.finished.catch(()=>{});await vt.updateCallbackDone.catch(()=>{});}
-      else{const veil=document.createElement('div');veil.style.cssText='position:fixed;inset:0;z-index:99;pointer-events:none;background:var(--bg,#0b0b0b);opacity:0';document.body.appendChild(veil);
-        if(!reduce)await wait(veil.animate([{opacity:0},{opacity:1}],{duration:240,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished,500);else veil.style.opacity='1';
-        await apply();
-        veil.animate([{opacity:1},{opacity:0}],{duration:reduce?1:440,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).finished.then(()=>veil.remove(),()=>veil.remove());}
+      if(document.startViewTransition&&!reduce){
+        H.classList.add('lxv');const vt=document.startViewTransition(apply);await vt.finished.catch(()=>{});await vt.updateCallbackDone.catch(()=>{});}
+      else{
+        // without that (older phones): only the words on screen fade out and back in; photos and the page stay put
+        const vis=[...changed].filter(el=>{if(!el.isConnected)return false;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight;}),top=vis.filter(el=>!vis.some(o=>o!==el&&o.contains(el)));
+        const outs=reduce?[]:top.map(el=>el.animate([{opacity:1},{opacity:0}],{duration:180,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
+        await wait(Promise.all(outs.map(x=>x.finished.catch(()=>{}))),500);
+        H.classList.add('lxv');await apply();H.classList.remove('lxv');
+        if(!reduce)top.forEach(el=>{if(el.isConnected)el.animate([{opacity:0},{opacity:1}],{duration:320,easing:'cubic-bezier(0,0,.2,1)',fill:'backwards'});});
+        outs.forEach(x=>x.cancel());}
     }catch(_){}
     H.classList.remove('lxv');
     requestAnimationFrame(()=>{measure();dispatchEvent(new Event('scroll'));busy=false;});
@@ -1604,6 +1617,11 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
   try{if(!history.state||!history.state.tbl)history.replaceState(Object.assign({},history.state,{tbl:location.pathname}),'');}catch(_){}
   addEventListener('popstate',e=>{const st=e.state;if(!st||!st.tbl||st.tbl===shown)return;langSwap(st.tbl,false);});
   // load the other language's page in the background as soon as a finger or cursor reaches it, so switching is instant
+  // the menu opening is the cue: every language's page is fetched and read in the background (small, and only once),
+  // and the Arabic and Cyrillic letters loaded, so whichever is tapped switches without any wait
+  let preAll=false;const preloadAll=()=>{if(preAll)return;preAll=true;const hs=[...list.querySelectorAll('a')].map(a=>a.getAttribute('href').split('#')[0]).filter(h=>h!==shown);
+    let i=0;const next=()=>{if(i>=hs.length)return;getDoc(hs[i++]).then(d=>fontsFor(d)).catch(()=>{}).finally(()=>(window.requestIdleCallback||setTimeout)(next,{timeout:400}));};next();};
+  btn.addEventListener('click',preloadAll);btn.addEventListener('pointerenter',preloadAll);btn.addEventListener('touchstart',preloadAll,{passive:true});
   const warm=a=>{if(a.dataset.pf)return;a.dataset.pf=1;const l=document.createElement('link');l.rel='prefetch';l.href=a.getAttribute('href').split('#')[0];document.head.appendChild(l);};
   list.querySelectorAll('a').forEach(a=>{a.addEventListener('pointerenter',()=>warm(a));a.addEventListener('touchstart',()=>warm(a),{passive:true});a.addEventListener('focus',()=>warm(a));});
  }}
