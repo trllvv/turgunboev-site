@@ -747,7 +747,7 @@ var d=document.documentElement,el=document.getElementById('nmw');
 // then from 1:14 of the song slowly sinks to a quiet end, so nobody notices it going.
 // Played through Web Audio so it can start at the exact moment of the tap (and stay in step with the intro);
 // the file is fetched while the gate waits. It never starts without a tap: browsers forbid that, and so do we.
-window.__music=window.__music||(function(){var SRC='audio/intro-music-v8.mp3',AC=window.AudioContext||window.webkitAudioContext,ss=sessionStorage;
+window.__music=window.__music||(function(){var SRC='audio/intro-music-v9.mp3',AC=window.AudioContext||window.webkitAudioContext,ss=sessionStorage;
   var ctx=null,gain=null,buf=null,data=null,src=null,on=false,at=0,base=0,btn=null,el2=null,useEl=!AC;
   // iPhone: Web Audio goes silent when the ring/silent switch is on silent. iOS 17+ lets a page ask to be treated as
   // media playback (like a video), which plays through the switch; older iPhones get a plain audio element instead,
@@ -801,7 +801,7 @@ if(d.classList.contains('deep')||matchMedia('(prefers-reduced-motion: reduce)').
 d.classList.add('nm');
 // Japanese, German, Russian, Chinese, Spanish, Arabic, Korean, Turkish, Hindi, Greek, Lithuanian, Hebrew, Albanian, Thai,
 // Hungarian, Georgian, Polish, Amharic, Latvian, Tamazight, Uzbek, Persian, and the name as it stands on the page
-var WORDS=['ベグゾド','Bechsod','Бехзод','别赫佐德','Bejzod','بهزود','베흐조드','Behzat','बेहज़ोद','ΜΠΕΧΖΟΝΤ','Bechzodas','בהזוד','Behzodi','เบห์ซอด','Behzód','ბეჰზოდ','Bechzod','ቤህዞድ','Behzods','ⴱⴻⵀⵣⵓⴷ','Behzod','بهزاد','Bekhzod'],STEP=72,HOLD=520,FLY=1400;
+var WORDS=['ベグゾド','Bechsod','Бехзод','别赫佐德','Bejzod','بهزود','베흐조드','Behzat','बेहज़ोद','ΜΠΕΧΖΟΝΤ','Bechzodas','בהזוד','Behzodi','เบห์ซอด','Behzód','ბეჰზოდ','Bechzod','ቤህዞድ','Behzods','ⴱⴻⵀⵣⵓⴷ','Behzod','بهزاد','Bekhzod'],STEP=72,HOLD=420,FLY=1250;
 var opened=false;function open(){if(opened)return;opened=true;if(window.__skyOpen)window.__skyOpen();else window.__skyOpened=1;}
 function target(){return document.querySelector('#name .line:nth-child(2)>span')}
 // size of the heading's letters (the word appears at the same size it will land at)
@@ -856,15 +856,25 @@ function fly(){var t=target();if(!t){open();return;}
     removeEventListener('scroll',onScroll);removeEventListener('wheel',cut);removeEventListener('touchmove',cut);removeEventListener('keydown',onKey);
     var l=document.getElementById('loader');
     if(fade){el.style.transition='opacity .18s ease';el.style.opacity='0';setTimeout(function(){el.textContent='';el.style.transition='';if(l)l.style.display='none';},200);}
-    else{el.style.opacity='0';el.textContent='';requestAnimationFrame(function(){if(l)l.style.display='none';});}}
+    // landed: the heading's own word is shown underneath and the flying copy melts into it over 0.14 s, so the
+    // change from the moving copy to the still text can never be seen as a tick
+    else{el.style.transition='opacity .14s linear';el.style.opacity='0';setTimeout(function(){el.textContent='';el.style.transition='';if(l)l.style.display='none';},170);}}
   function cut(){finish(true)}
   function onScroll(){if(Math.abs(scrollY-sy0)>2)finish(true)}
   function onKey(e){if(/^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| )$/.test(e.key))finish(true)}
   addEventListener('scroll',onScroll,{passive:true});addEventListener('wheel',cut,{passive:true});addEventListener('touchmove',cut,{passive:true});addEventListener('keydown',onKey);
-  (function step(now){if(done)return;var k=Math.min(1,(now-s0)/FLY),e=ez(k),tb=box(t),x1=tb.left-b0.left,y1=tb.top-b0.top;
-    el.style.transform='translate3d('+(x0+(x1-x0)*e)+'px,'+(y0+(y1-y0)*e)+'px,0)';
-    if(k<1)requestAnimationFrame(step);else finish(false);})(s0);
-  open();}
+  // The flight runs on the graphics chip (a Web Animation), so it stays perfectly smooth even while the page underneath
+  // is opening; the landing spot is measured once at the start, then checked at the end and, if the page moved by a
+  // hair meanwhile, the last few pixels are taken in 0.12 s. The real heading word then takes over without a seam.
+  open();
+  var tb=box(t),x1=tb.left-b0.left,y1=tb.top-b0.top;
+  if(!el.animate){(function step(now){if(done)return;var k=Math.min(1,(now-s0)/FLY),e=ez(k),q=box(t),xx=q.left-b0.left,yy=q.top-b0.top;
+    el.style.transform='translate3d('+(x0+(xx-x0)*e)+'px,'+(y0+(yy-y0)*e)+'px,0)';if(k<1)requestAnimationFrame(step);else finish(false);})(s0);return;}
+  var an=el.animate([{transform:'translate3d('+x0+'px,'+y0+'px,0)'},{transform:'translate3d('+x1+'px,'+y1+'px,0)'}],{duration:FLY,easing:'cubic-bezier(.55,0,.1,1)',fill:'forwards'});
+  an.finished.then(function(){if(done)return;var q=box(t),dx=q.left-b0.left-x1,dy=q.top-b0.top-y1;
+    if(Math.abs(dx)>0.4||Math.abs(dy)>0.4){var a2=el.animate([{transform:'translate3d('+x1+'px,'+y1+'px,0)'},{transform:'translate3d('+(x1+dx)+'px,'+(y1+dy)+'px,0)'}],{duration:120,easing:'ease-out',fill:'forwards'});a2.finished.then(function(){finish(false)},function(){});}
+    else finish(false);},function(){});
+  var fin0=finish;finish=function(fade){if(fade){try{an.commitStyles();an.cancel();}catch(_){}}fin0(fade);};}
 var t0=performance.now();
 // the name goes round all its spellings twice before it lands
 var SEQ=WORDS.concat(WORDS);
