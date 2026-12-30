@@ -78,9 +78,10 @@ if(g&&!t){setTimeout(chk,400);return}if(t&&performance.now()-t<10000){setTimeout
 @keyframes ring{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3.4);opacity:0}}
 /* touch screens: no sticky hover zoom after a tap, no tap delay, no accidental back-swipe on the photo reel */
 a,button,.ph-btn,.shot{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media (hover:none){
+@media (hover:none),(pointer:coarse){
   .ph-btn:hover .media img,.feat-media:hover .media img{transform:none!important}
-  .shot:hover .media img{transform:none}
+  .shot:hover .media img{transform:none!important}
+  .ph-btn:hover .media::before{opacity:0}
 }
 @media (max-width:900px){.strip{overscroll-behavior-x:contain}}
 
@@ -244,7 +245,7 @@ section{padding:clamp(90px,14vw,180px) 0}
 .feat-media{grid-column:span 7;display:block}
 .feat-media .media{aspect-ratio:4/5;border-radius:4px}
 .feat-media .media img{transform:none!important;transition:transform 1.4s var(--ease),opacity 1s var(--ease)!important}
-.feat-media:hover .media img{transform:scale(1.04)!important}
+@media (hover:hover) and (pointer:fine){.feat-media:hover .media img{transform:scale(1.04)!important}}
 .feat-txt{grid-column:span 5}
 .feat-txt h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,4.4vw,64px);line-height:1;margin-top:12px}
 .feat-txt p{margin-top:18px;font-size:16px;line-height:1.75;color:#C9C5BC}
@@ -310,14 +311,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:
 .ph-btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .ph-btn .media{aspect-ratio:4/5;border-radius:3px}
 .ph-btn .media img{transform:none!important;transition:opacity 1s var(--ease),transform 1.2s var(--ease)!important}
-.ph-btn:hover .media img{transform:scale(1.06)!important}
+@media (hover:hover) and (pointer:fine){.ph-btn:hover .media img{transform:scale(1.06)!important}}
 .ph-btn .tilt{transition:transform .5s var(--ease);transform-style:preserve-3d}
 .btn .mlab{display:inline-flex;align-items:center;gap:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .feat-media{perspective:1100px}
 .media .sheen{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.22),transparent 48%);mix-blend-mode:soft-light}
 .media.lit .sheen{opacity:1}
 .ph-btn .media::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 60%,rgba(7,7,7,.35));opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
-.ph-btn:hover .media::before{opacity:1}
+@media (hover:hover) and (pointer:fine){.ph-btn:hover .media::before{opacity:1}}
 /* Now grid fits its photo count on wide screens: 1-2 photos get two large columns, 8 travel photos sit in two clean rows of four */
 @media (min-width:901px){
   .now-pics:has(>.ph-btn:only-child),.now-pics:has(>.ph-btn:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -363,7 +364,7 @@ body::after{content:"";position:fixed;inset:-8%;z-index:90;pointer-events:none;o
 .label::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
 .hero .scroll.label::before{display:none}
 .shot .media img{transition:transform 1.2s var(--ease),opacity 1s var(--ease)}
-.shot:hover .media img{transform:scale(1.05)}
+@media (hover:hover) and (pointer:fine){.shot:hover .media img{transform:scale(1.05)}}
 #cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:95;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),opacity .3s;opacity:0}
 #cur.on{opacity:1}
 #cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
@@ -1575,6 +1576,8 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     void document.body.offsetHeight;
     await wait(document.fonts?document.fonts.ready:Promise.resolve(),900);
     measure();restore();dispatchEvent(new Event('scroll'));
+    // anything the new layout brings onto the screen is shown in its final state at once, not revealed afterwards
+    document.querySelectorAll('.rv:not(.in),.sr:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.width>0){el.style.transition='none';el.querySelectorAll('*').forEach(c=>c.style.transition='none');el.classList.add('in');void el.offsetHeight;el.style.transition='';el.querySelectorAll('*').forEach(c=>c.style.transition='');}});
     };
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     try{
