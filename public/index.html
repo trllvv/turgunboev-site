@@ -1814,11 +1814,19 @@ if(from&&/^[a-z0-9]{1,12}$/i.test(from))ss.setItem('tb_src',from.toLowerCase());
 // both marks leave the address at once, so a copied link never carries them on
 if(me!==null||from!==null){q.delete('me');q.delete('s');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);}
 if(ls.getItem('tb_me')==='1'||navigator.webdriver||location.hostname!=='turgunboev.com'||!navigator.sendBeacon)return;
+// back after 30 minutes or more in the same tab: that is a new visit, with its own time and its own seconds
+var GAP=18e5,newSid=function(){return (Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'')},la=+ss.getItem('tb_la')||0;
+if(la&&Date.now()-la>=GAP){['tb_sid','tb_ls','tb_lc','tb_pg','tb_se','tb_st','tb_du','tb_ck','tb_ph','tb_pf','tb_gt'].forEach(function(k){ss.removeItem(k)});if(!from)ss.removeItem('tb_src');
+var ext='';try{ext=document.referrer&&new URL(document.referrer).hostname}catch(e){}
+if(((performance.getEntriesByType('navigation')[0]||{}).type)==='navigate'&&ext&&ext!==location.hostname)ss.removeItem('tb_rf');else ss.setItem('tb_rf','same-tab');}
 var sid=ss.getItem('tb_sid');if(!sid){sid=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'');ss.setItem('tb_sid',sid);}
 var J=function(k,d){try{return JSON.parse(ss.getItem(k))||d}catch(e){return d}};
 // languages read in this visit, in order (a switch reloads the page, the visit carries on)
-var lang=document.documentElement.lang||'en',langs=J('tb_ls',[]);if(langs[langs.length-1]!==lang)langs.push(lang);ss.setItem('tb_ls',JSON.stringify(langs));
-document.addEventListener('tb:lang',function(e){lang=e.detail.lang;if(langs[langs.length-1]!==lang){langs.push(lang);ss.setItem('tb_ls',JSON.stringify(langs));}});
+var lang=document.documentElement.lang||'en',langs=J('tb_ls',[]),lc=J('tb_lc',[]);
+// and the section that was on screen when the language was changed ("uz@about")
+if(langs.length&&langs[langs.length-1]!==lang){lc.push(lang+'@'+(ss.getItem('tb_cu')||'top'));ss.setItem('tb_lc',JSON.stringify(lc));}
+if(langs[langs.length-1]!==lang)langs.push(lang);ss.setItem('tb_ls',JSON.stringify(langs));
+document.addEventListener('tb:lang',function(e){lang=e.detail.lang;if(langs[langs.length-1]!==lang){lc.push(lang+'@'+cur);ss.setItem('tb_lc',JSON.stringify(lc));langs.push(lang);ss.setItem('tb_ls',JSON.stringify(langs));}});
 var pages=(+ss.getItem('tb_pg')||0)+1;ss.setItem('tb_pg',pages);
 if(ss.getItem('tb_rf')===null){var r='';try{var h=document.referrer&&new URL(document.referrer).hostname;if(h&&h!==location.hostname)r=h;}catch(e){}ss.setItem('tb_rf',r);}
 // new or returning: a random number, nothing about the person or the device
@@ -1829,12 +1837,17 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 ORDER.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}
 // time spent in each section: the section crossing the middle of the screen gets the seconds while the page is on screen
 var st=J('tb_st',{}),cur='top',tl=Date.now();
-var tick=function(){var n=Date.now();if(!document.hidden)st[cur]=(st[cur]||0)+Math.min(n-tl,60000)/1000;tl=n;ss.setItem('tb_st',JSON.stringify(st));};
+// (last = the page is just being left: the seconds up to now still count)
+var tick=function(last){var n=Date.now();if(last===true||!document.hidden)st[cur]=(st[cur]||0)+Math.min(n-tl,60000)/1000;tl=n;ss.setItem('tb_st',JSON.stringify(st));};
 if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.id!==cur){tick();cur=e.target.id;}});},{rootMargin:'-50% 0px -50% 0px'});
 ORDER.forEach(function(id){var el=document.getElementById(id);if(el)io2.observe(el);});}
 // time on the site: only while the page is actually on screen, added up across language switches
 var base=+ss.getItem('tb_du')||0,t0=document.hidden?0:Date.now(),shown=!document.hidden||base>0;
 var dur=function(){return base+(t0?(Date.now()-t0)/1000:0)};
+// 'Tap to enter': was it pressed, and how many ms after the page began to open ('no' until then, empty when it was not shown)
+var gt=ss.getItem('tb_gt')||'';if(document.getElementById('gate')||window.__tbEnter)gt='no';
+var gate=function(){if(gt==='no'&&window.__tbEnter)gt=String(Math.round(window.__tbEnter));ss.setItem('tb_gt',gt);return gt;};
+if(gt==='no')document.addEventListener('click',function k(e){if(e.target.closest&&e.target.closest('#gate')){document.removeEventListener('click',k,true);setTimeout(function(){send()},1500);}},true);
 // links pressed
 var ck=J('tb_ck',{});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href],#copyMail');if(!a)return;var h=a.getAttribute('href')||'';
@@ -1846,17 +1859,19 @@ var ptick=function(k){var n=Date.now();if(on[k]&&!document.hidden)ph[k]=(ph[k]||
 if('IntersectionObserver' in window){var io3=new IntersectionObserver(function(es){es.forEach(function(e){var k=e.target.__k;if(e.intersectionRatio>=.6){if(!on[k])on[k]=Date.now();}else if(on[k]){ptick(k);delete on[k];}});},{threshold:.6});
 document.querySelectorAll('main .media img').forEach(function(im){var m=(im.getAttribute('data-src')||im.getAttribute('src')||'').match(/\/([a-z0-9-]{1,24})\.webp/);if(!m)return;var b=im.closest('.media');b.__k=m[1].replace(/-\d{3}$/,'');io3.observe(b);});}
 // how fast the first page of the visit opened: first content and biggest content on screen, in ms
-var pf=J('tb_pf',{});
-if(pages===1&&!document.hidden){try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){pf.lcp=Math.round(e.startTime);});}).observe({type:'largest-contentful-paint',buffered:true});}catch(e){}}
-var perf=function(){if(pages===1&&!pf.fcp){var f=performance.getEntriesByName('first-contentful-paint')[0];if(f)pf.fcp=Math.round(f.startTime);}ss.setItem('tb_pf',JSON.stringify(pf));return ['fcp','lcp'].filter(function(k){return pf[k]>0}).map(function(k){return k+':'+pf[k]}).join(',');};
+var pf=J('tb_pf',{}),p1=pages===1;
+if(p1&&!document.hidden){try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(p1)pf.lcp=Math.round(e.startTime);});}).observe({type:'largest-contentful-paint',buffered:true});}catch(e){}}
+var perf=function(){if(p1&&!pf.fcp){var f=performance.getEntriesByName('first-contentful-paint')[0];if(f)pf.fcp=Math.round(f.startTime);}ss.setItem('tb_pf',JSON.stringify(pf));return ['fcp','lcp'].filter(function(k){return pf[k]>0}).map(function(k){return k+':'+pf[k]}).join(',');};
 var pairs=function(o,min){return Object.keys(o).filter(function(k){return o[k]>=min}).map(function(k){return k+':'+Math.round(o[k])}).join(',')};
 var model='';try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(['model','platformVersion']).then(function(v){model=[v.model,v.platformVersion&&navigator.userAgentData.platform==='Android'?'Android '+v.platformVersion.split('.')[0]:''].filter(Boolean).join(' · ');}).catch(function(){});}catch(e){}
 // a page the browser loaded in the background and that was never on screen (e.g. Safari's preloading) is not a visit
-var send=function(){if(!shown)return;tick();Object.keys(on).forEach(ptick);ss.setItem('tb_ph',JSON.stringify(ph));var stx=ORDER.filter(function(id){return st[id]>=1}).map(function(id){return id+':'+Math.round(st[id])}).join(',');var mx='top';ORDER.forEach(function(id){if(seen.indexOf(id)>=0)mx=id;});
-navigator.sendBeacon('/api/v',JSON.stringify({s:sid,ls:langs,se:seen,mx:mx,du:Math.round(dur()),pg:pages,st:stx,v:vid,sr:ss.getItem('tb_src')||'',ck:pairs(ck,1),ph:pairs(ph,1),pf:perf(),r:ss.getItem('tb_rf')||'',mo:model,sc:screen.width+'x'+screen.height+'@'+(window.devicePixelRatio||1),tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')}));};
-document.addEventListener('visibilitychange',function(){if(document.hidden){tick();Object.keys(on).forEach(function(k){if(on[k]){ph[k]=(ph[k]||0)+Math.min(Date.now()-on[k],60000)/1000;on[k]=Date.now();}});if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();}else{t0=Date.now();tl=t0;Object.keys(on).forEach(function(k){on[k]=t0;});shown=true;}});
+var fresh=function(){sid=newSid();ss.setItem('tb_sid',sid);langs=[lang];lc=[];pages=1;p1=false;seen=[cur];st={};base=0;ck={};ph={};pf={};if(gt!=='no')gt='';
+ss.setItem('tb_ls',JSON.stringify(langs));ss.setItem('tb_pg',1);ss.setItem('tb_se',JSON.stringify(seen));ss.setItem('tb_du','0');ss.setItem('tb_rf','same-tab');['tb_lc','tb_ck','tb_ph','tb_pf','tb_st','tb_src'].forEach(function(k){ss.removeItem(k)});};
+var send=function(){if(!shown)return;tick();ss.setItem('tb_la',String(Date.now()));ss.setItem('tb_cu',cur);Object.keys(on).forEach(ptick);ss.setItem('tb_ph',JSON.stringify(ph));var stx=ORDER.filter(function(id){return st[id]>=1}).map(function(id){return id+':'+Math.round(st[id])}).join(',');var mx='top';ORDER.forEach(function(id){if(seen.indexOf(id)>=0)mx=id;});
+navigator.sendBeacon('/api/v',JSON.stringify({s:sid,ls:langs,se:seen,mx:mx,du:Math.round(dur()),pg:pages,st:stx,v:vid,sr:ss.getItem('tb_src')||'',ck:pairs(ck,1),ph:pairs(ph,1),pf:perf(),gt:gate(),lc:lc,r:ss.getItem('tb_rf')||'',mo:model,sc:screen.width+'x'+screen.height+'@'+(window.devicePixelRatio||1),tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')}));};
+document.addEventListener('visibilitychange',function(){if(document.hidden){tick(!!t0);Object.keys(on).forEach(function(k){if(on[k]){ph[k]=(ph[k]||0)+Math.min(Date.now()-on[k],60000)/1000;on[k]=Date.now();}});if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();}else{var lb=+ss.getItem('tb_la')||0;if(shown&&lb&&Date.now()-lb>=GAP)fresh();t0=Date.now();tl=t0;Object.keys(on).forEach(function(k){on[k]=t0;});shown=true;}});
 addEventListener('pagehide',function(){if(t0){base+=(Date.now()-t0)/1000;t0=0;}ss.setItem('tb_du',String(Math.round(base)));send();});
-setTimeout(send,4000);setInterval(function(){if(!document.hidden)send();},20000);
+setTimeout(send,4000);setTimeout(function(){if(!document.hidden)send();},10000);setInterval(function(){if(!document.hidden)send();},20000);
 }catch(e){}})();
 </script>
 </body>

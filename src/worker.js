@@ -83,7 +83,10 @@ async function logVisit(request, env, url) {
     // new or returning (random number), link mark (?s=tg), links pressed, photos looked at (seconds), opening speed (ms)
     vid: /^[a-z0-9]{12,24}$/.test(d.v || '') ? d.v : '',
     src: /^[a-z0-9]{1,12}$/.test(d.sr || '') ? d.sr : '',
-    clicks: pairs(d.ck, 6), photos: pairs(d.ph, 60), perf: pairs(d.pf, 2)
+    clicks: pairs(d.ck, 6), photos: pairs(d.ph, 60), perf: pairs(d.pf, 2),
+    // 'Tap to enter' (ms until it was pressed, or 'no'), and the section each language change was made in
+    gate: /^(no|\d{1,8})$/.test(d.gt || '') ? d.gt : '',
+    lsec: (Array.isArray(d.lc) ? d.lc : []).filter(x => /^[a-z]{2}@[a-z]{1,12}$/.test(x)).slice(0, 12).join(',')
   };
   await store(env).fetch('https://do/log', { method: 'POST', body: JSON.stringify(row) });
   return new Response(null, { status: 204, headers: nocache });
@@ -117,9 +120,10 @@ function parseUA(ua) {
   return { os, osv, browser, bver, device };
 }
 
-const EXTRA = ['vid', 'src', 'clicks', 'photos', 'perf'];
+const EXTRA = ['vid', 'src', 'clicks', 'photos', 'perf', 'gate', 'lsec'];
 
-// The visit log: one row per visit (a visit continues across language switches in the same tab)
+// The visit log: one row per visit (a visit continues across language switches in the same tab;
+// coming back after 30 minutes away starts a new one)
 export class VisitLog {
   constructor(state) {
     this.sql = state.storage.sql;
