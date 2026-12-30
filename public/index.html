@@ -903,7 +903,7 @@ var first=true;try{first=!sessionStorage.getItem('tb_in')}catch(e){}
 if(first){M.prefetch();
   // a different picture on each new visit: every picture comes once, in a shuffled order, before any repeats (a new
   // round never starts with the picture just seen)
-  var PICS=[2,3,4,5,6,7,8,9],pick=PICS[0];try{var N=PICS.length,bag=JSON.parse(localStorage.getItem('tb_gb')||'[]'),last=+localStorage.getItem('tb_gl')||0;
+  var PICS=[20,3,22,23,24,25,26,27,28,29,30],pick=PICS[0];try{var N=PICS.length,bag=JSON.parse(localStorage.getItem('tb_gb')||'[]'),last=+localStorage.getItem('tb_gl')||0;
     bag=bag.filter(function(v){return PICS.indexOf(v)>=0;});
     if(!bag.length){bag=PICS.slice();for(var q2=N-1;q2>0;q2--){var r=Math.floor(Math.random()*(q2+1)),tmp=bag[q2];bag[q2]=bag[r];bag[r]=tmp;}if(bag[0]===last&&N>1){var t0b=bag[0];bag[0]=bag[1];bag[1]=t0b;}}
     pick=bag.shift();localStorage.setItem('tb_gb',JSON.stringify(bag));localStorage.setItem('tb_gl',String(pick));}catch(e){pick=PICS[Math.floor(Math.random()*PICS.length)];}
