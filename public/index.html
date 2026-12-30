@@ -161,6 +161,10 @@ img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:auto}
 
 /* intro: the horizon opens */
 html.pre body>*:not(#loader):not(#gate):not(script){visibility:hidden!important}
+/* language switch: the old page dissolves into the new one, with no movement */
+::view-transition-old(root){animation:lxOut .42s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:lxIn .52s cubic-bezier(.4,0,.2,1) both}
+@keyframes lxOut{to{opacity:0}}@keyframes lxIn{from{opacity:0}}
 #loader{position:fixed;inset:0;z-index:100;pointer-events:none}
 body.loading #loader{pointer-events:auto}
 #loader .lh{position:absolute;left:0;right:0;background:var(--bg);overflow:hidden;transition:transform 1.25s cubic-bezier(.76,0,.24,1)}
@@ -1532,29 +1536,17 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     const keep=()=>{if(!anc||!anc.isConnected||atTop||(window.__scat&&__scat.prog()!=null))return;const dy=anc.getBoundingClientRect().top-ancTop;if(Math.abs(dy)<0.5)return;const y=Math.round(scrollY+dy);scrollTo({top:y,behavior:'instant'});if(lenis)lenis.scrollTo(y,{immediate:true,force:true});};   // the page moves in this very frame, together with the photos' glide
     const sp=window.__scat&&__scat.prog();   // the name's letters are mid-flight: keep them at that point
     const tm=new Map(),am=new Map();pairWalk(cur.body,nxt.body,tm,am);
-    // photos on screen: where they are now, so any small shift from longer or shorter words glides instead of jumping
-    const pics=[...document.querySelectorAll('main img')].filter(i=>{const r=i.getBoundingClientRect();return r.width>40&&r.bottom>-80&&r.top<innerHeight+80;});
-    const flips=new Map();
-    // each photo glides from where it is seen now to its new place; called right after every layout change, in the same frame
-    const seenAt=new Map(pics.map(i=>[i,i.getBoundingClientRect()]));
-    const glideFromStart=()=>{if(turn)return;pics.forEach(i=>{if(!i.isConnected)return;const r0=seenAt.get(i),r1=i.getBoundingClientRect(),dx=r0.left-r1.left,dy=r0.top-r1.top;
-      if((Math.abs(dy)>0.5||Math.abs(dx)>0.5)&&Math.abs(dy)<innerHeight&&Math.abs(dx)<innerWidth)flips.set(i,i.animate([{translate:dx.toFixed(1)+'px '+dy.toFixed(1)+'px'},{translate:'0 0'}],{duration:620,easing:'cubic-bezier(.2,.7,.2,1)'}));});};
-    // 0. the words that are about to change fade out first (only those on screen), so no letter ever jumps to a new
-    //    shape or size in front of the visitor. When the page also turns direction (to or from Arabic), the whole view
-    //    dims for a moment instead, since everything moves to the other side.
-    const changed=new Set([...document.querySelectorAll('h2.sr,#about .wr,#clock')]);changed.add(btn);
-    {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(SKIP+',#scat,.swh')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let n;(n=w.nextNode());)if(tm.has(n.nodeValue))changed.add(n.parentElement);}
-    const onScreen=()=>{const v=[...changed].filter(el=>{if(!el.isConnected)return false;if(el.closest('#nav'))return true;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>-60&&r.top<innerHeight+60;});return v.filter(el=>!v.some(o=>o!==el&&o.contains(el)));};
-    const turn=(H.getAttribute('dir')||'ltr')!==dir,veil=turn?document.createElement('div'):null;let outs=[];
-    if(veil){veil.style.cssText='position:fixed;inset:0;z-index:99;pointer-events:none;background:var(--bg,#0b0b0b);opacity:0';document.body.appendChild(veil);veil.animate([{opacity:0},{opacity:1}],{duration:260,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});}
-    else outs=onScreen().map(el=>el.animate([{opacity:1},{opacity:0}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
-    // meanwhile, fetch the new language's letters (Cyrillic, Arabic, CJK...) so the text never reflows after it is in place
+    // the new language's letters (Cyrillic, Arabic, CJK...) start loading at once, so nothing reflows after it is shown
     const fontsIn=(()=>{try{const sample=[...new Set((nxt.body.textContent||'').replace(/\s+/g,''))].join('').slice(0,4000),combos=new Set();
       document.fonts.forEach(f=>combos.add(f.weight+' 16px "'+f.family.replace(/"/g,'')+'"'));
       return Promise.all([...combos].map(c=>document.fonts.load(c,sample).catch(()=>{})));}catch(_){return Promise.resolve();}})();
-    // wait for the fade itself to end (not just a timer: a busy phone can start it a few frames late)
-    await Promise.race([Promise.all((veil?[veil.getAnimations()[0]]:outs).filter(Boolean).map(x=>x.finished.catch(()=>{}))),new Promise(r=>setTimeout(r,600))]);
-    await Promise.race([fontsIn,new Promise(r=>setTimeout(r,900))]);
+    const wait=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
+    // The whole change happens unseen: the browser keeps showing a still picture of the page as it was, the words, layout
+    // and place are all changed behind it, then the old picture dissolves into the new page. Nothing moves, nothing jumps,
+    // the letters never change shape in view. Browsers without this (older iPhones) get a soft dim instead.
+    // the letters load and the language menu finishes closing before the still picture is taken
+    await Promise.all([wait(fontsIn,900),new Promise(r=>setTimeout(r,260))]);
+    const apply=async()=>{
     // 1. head: language, direction, title, description, address
     H.setAttribute('lang',lang);if(nxt.documentElement.hasAttribute('dir'))H.setAttribute('dir',dir);else H.removeAttribute('dir');window.RTL=dir==='rtl';
     document.title=nxt.title;
@@ -1577,23 +1569,22 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     document.dispatchEvent(new CustomEvent('tb:lang',{detail:{lang,dir,url,swipe:sw?sw[1]:''}}));
     // 5. measure again and put the visitor back where they were
     sizeReel();measure();placeName();
-    if(sp!=null)__scat.goTo(sp);
-    else if(anc&&!atTop)keep();
-    else if(sec&&!atTop){const y=Math.round(sec.getBoundingClientRect().top+scrollY+fr*sec.offsetHeight);if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'});}
-    glideFromStart();
-    // 6. wait until the new language's letters are loaded (Arabic, Chinese, Japanese and Korean use their own fonts),
-    //    so they appear once, already in their final shape, then fade them in from the top of the screen down
+    const restore=()=>{if(sp!=null)__scat.goTo(sp);else if(anc&&!atTop)keep();
+      else if(sec&&!atTop){const y=Math.round(sec.getBoundingClientRect().top+scrollY+fr*sec.offsetHeight);scrollTo({top:y,behavior:'instant'});if(lenis)lenis.scrollTo(y,{immediate:true,force:true});}};
+    restore();
     void document.body.offsetHeight;
-    await Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,900))]);
-    {const vis=new Map(pics.map(i=>[i,i.getBoundingClientRect()]));
-    measure();if(sp==null)keep();   // the new letters may have changed line lengths once more
-    if(!turn)pics.forEach(i=>{if(!i.isConnected)return;const v=vis.get(i),old=flips.get(i);if(old)old.cancel();const r1=i.getBoundingClientRect(),dx=v.left-r1.left,dy=v.top-r1.top;
-      if((Math.abs(dy)>0.5||Math.abs(dx)>0.5)&&Math.abs(dy)<innerHeight&&Math.abs(dx)<innerWidth)flips.set(i,i.animate([{translate:dx.toFixed(1)+'px '+dy.toFixed(1)+'px'},{translate:'0 0'}],{duration:560,easing:'cubic-bezier(.2,.7,.2,1)'}));});}
-    const ins=onScreen(),top0=Math.min(...ins.map(el=>el.getBoundingClientRect().top).filter(isFinite),0);
-    ins.forEach(el=>{const t=el.getBoundingClientRect().top,d=Math.max(0,Math.min(1,(t-top0)/innerHeight))*160;
-      el.animate([{opacity:0,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:520,delay:turn?120+d:d,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});
-    outs.forEach(a=>a.cancel());
-    if(veil)veil.animate([{opacity:1},{opacity:0}],{duration:460,delay:60,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).finished.then(()=>veil.remove(),()=>veil.remove());
+    await wait(document.fonts?document.fonts.ready:Promise.resolve(),900);
+    measure();restore();dispatchEvent(new Event('scroll'));
+    };
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{
+      if(document.startViewTransition&&!reduce){H.classList.add('lxv');const vt=document.startViewTransition(apply);await vt.finished.catch(()=>{});await vt.updateCallbackDone.catch(()=>{});}
+      else{const veil=document.createElement('div');veil.style.cssText='position:fixed;inset:0;z-index:99;pointer-events:none;background:var(--bg,#0b0b0b);opacity:0';document.body.appendChild(veil);
+        if(!reduce)await wait(veil.animate([{opacity:0},{opacity:1}],{duration:240,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished,500);else veil.style.opacity='1';
+        await apply();
+        veil.animate([{opacity:1},{opacity:0}],{duration:reduce?1:440,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).finished.then(()=>veil.remove(),()=>veil.remove());}
+    }catch(_){}
+    H.classList.remove('lxv');
     requestAnimationFrame(()=>{measure();dispatchEvent(new Event('scroll'));busy=false;});
   }
   window.__langSwap=langSwap;
