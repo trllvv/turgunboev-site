@@ -123,7 +123,7 @@ function parseUA(ua) {
 const EXTRA = ['vid', 'src', 'clicks', 'photos', 'perf', 'gate', 'lsec'];
 
 // The visit log: one row per visit (a visit continues across language switches in the same tab;
-// coming back after 30 minutes away starts a new one)
+// coming back after a minute or more away starts a new one)
 export class VisitLog {
   constructor(state) {
     this.sql = state.storage.sql;
