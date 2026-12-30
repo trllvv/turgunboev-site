@@ -1550,7 +1550,13 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
     const fr=sec?(-sec.getBoundingClientRect().top)/sec.offsetHeight:0,atTop=scrollY<innerHeight*0.6;
     // anchor: the photo (or block) nearest the middle of the screen keeps its exact place on screen through the switch,
     // so nothing the visitor is looking at moves even when the new words are longer or shorter
-    const anc=(()=>{let best=null,bd=1e9;document.querySelectorAll('main img,main h2,main p,main figure').forEach(el=>{const r=el.getBoundingClientRect();if(r.width<40||r.bottom<0||r.top>innerHeight||el.closest('#nav'))return;const d=Math.abs((r.top+r.bottom)/2-innerHeight*0.45)+(el.tagName==='IMG'?0:120);if(d<bd){bd=d;best=el;}});return best;})();
+    // what stays put is what the eye is on: the photo that fills the most of the screen if there is one, otherwise the
+    // first line of words at the top of the screen (so the screen never seems to slide; only the words change)
+    const anc=(()=>{const nb=Math.max(0,(document.getElementById('nav').getBoundingClientRect().bottom)||0);let img=null,id=1e9,txt=null,td=1e9;
+      document.querySelectorAll('main img,main h2,main h3,main p,main figure,main li,main .eyebrow,main [class*="lab"]').forEach(el=>{const r=el.getBoundingClientRect();if(r.width<40||r.height<4||r.bottom<nb+8||r.top>innerHeight||el.closest('#nav,#lxov'))return;
+        if(el.tagName==='IMG'){const vis=(Math.min(r.bottom,innerHeight)-Math.max(r.top,nb))*(Math.min(r.right,innerWidth)-Math.max(r.left,0));if(vis>70*70&&-vis<id){id=-vis;img=el;}return;}
+        if(el.querySelector('p,h2,h3,li,figure,img'))return;const d=Math.abs(r.top-nb);if(r.top>=nb-r.height*.5&&d<td){td=d;txt=el;}});
+      return img||txt;})();
     const ancTop=anc?anc.getBoundingClientRect().top:0;
     const keep=()=>{if(!anc||!anc.isConnected||atTop||(window.__scat&&__scat.prog()!=null))return;const dy=anc.getBoundingClientRect().top-ancTop;if(Math.abs(dy)<0.5)return;const y=Math.round(scrollY+dy);scrollTo({top:y,behavior:'instant'});if(lenis)lenis.scrollTo(y,{immediate:true,force:true});};   // the page moves in this very frame, together with the photos' glide
     const sp=window.__scat&&__scat.prog();   // the name's letters are mid-flight: keep them at that point
@@ -1615,25 +1621,36 @@ if(cm)cm.addEventListener('click',async()=>{const m='turgunboevbekhzodbek@gmail.
         // a block counts as seen only if nothing covers it (the hero words go under the About page as it slides over)
         const seen=el=>{const r=el.getBoundingClientRect(),x0=Math.max(r.left,1),x1=Math.min(r.right,innerWidth-1),y0=Math.max(r.top,1),y1=Math.min(r.bottom,innerHeight-1);if(x1<=x0||y1<=y0)return false;
           return [[.5,.5],[.1,.1],[.9,.1],[.1,.9],[.9,.9]].every(([a,b])=>{for(const h of document.elementsFromPoint(x0+(x1-x0)*a,y0+(y1-y0)*b)){if(el.contains(h)||h.contains(el))return true;if(h.closest('main>section,.hero,footer'))return false;}return true;});};
-        const all=collect(),top=all.filter(seen),DUR=440;
+        const all=collect(),top=all.filter(seen),DUR=340;
         const styleOf=(cs,skip)=>{let t='';for(let k=0;k<cs.length;k++){const n=cs[k];if(n!==skip)t+=n+':'+cs.getPropertyValue(n)+';';}return t+'animation:none;transition:none;';};
         const copyStyle=(o,c)=>{const oc=[...o.children],cc=[...c.children];c.setAttribute('style',styleOf(getComputedStyle(o)));c.removeAttribute('class');
           oc.forEach((x,k)=>{if(cc[k])copyStyle(x,cc[k]);});
           for(const ps of ['::before','::after']){const p=getComputedStyle(o,ps),ct=p.content;if(ct&&ct!=='none'&&ct!=='normal'){const sp=document.createElement('span');sp.setAttribute('style',styleOf(p,'content'));
             let tx='';try{tx=JSON.parse(ct);}catch(_){}sp.textContent=tx;ps==='::before'?c.prepend(sp):c.append(sp);}}};
-        let ov=null,holds=[];const tc=performance.now();
+        let ov=null,holds=[],pics=[],lo=null,hi=null;const tc=performance.now();
         if(!reduce&&top.length){try{
           // two layers: the page's words just under the top bar (so the bar still covers what it covers), the bar's words above it
           const nav=document.getElementById('nav'),nz=parseInt(getComputedStyle(nav).zIndex)||50,mk=z=>{const d=document.createElement('div');d.className='lxov';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:'+z;return d;};
-          const lo=mk(nz-1),hi=mk(nz+1);ov=document.createElement('div');ov.id='lxov';ov.append(lo,hi);
+          const pl=mk(nz-1);lo=mk(nz-1);hi=mk(nz+1);lo.style.mixBlendMode=hi.style.mixBlendMode='plus-lighter';  // the copy adds onto the page, so mid-fade the words never dim
+          ov=document.createElement('div');ov.id='lxov';ov.append(pl,lo,hi);
           top.forEach(el=>{const r=el.getBoundingClientRect(),c=el.cloneNode(true);copyStyle(el,c);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.removeAttribute('id');
             Object.assign(c.style,{position:'absolute',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',transform:'none',translate:'none',scale:'none',rotate:'none',boxSizing:'border-box'});(nav.contains(el)?hi:lo).appendChild(c);});
+          // photos on screen: a copy sits on top too; if the new words push a photo a little, the copy glides there
+          // smoothly instead of the photo jumping
+          document.querySelectorAll('main img').forEach(im=>{const box=im.closest('.media,.gi')||im;if(pics.some(x=>x.box===box))return;const r=box.getBoundingClientRect();
+            if(r.width<40||r.height<40||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth||!seen(box))return;
+            const c=box.cloneNode(true);copyStyle(box,c);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+            Object.assign(c.style,{position:'absolute',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',transform:'none',translate:'none',scale:'none',rotate:'none',boxSizing:'border-box'});
+            pl.appendChild(c);pics.push({box,c,r,h:box.animate([{opacity:0},{opacity:0}],{duration:1e7,fill:'forwards'})});});
           document.body.appendChild(ov);window.__lxCopy=Math.round(performance.now()-tc);holds=top.map(el=>el.animate([{opacity:0},{opacity:0}],{duration:1e7,fill:'forwards'}));}catch(_){if(ov)ov.remove();ov=null;holds.forEach(h=>h.cancel());holds=[];}}
         H.classList.add('lxv');await apply();H.classList.remove('lxv');
         if(ov){const fresh=new Set(collect());top.forEach(el=>{if(el.isConnected&&isOn(el))fresh.add(el);});
-          // the old words leave a little ahead of the new ones arriving, so the two languages barely overlap
-          fresh.forEach(el=>el.animate([{opacity:0},{opacity:1}],{duration:DUR*.7,delay:DUR*.3,easing:'cubic-bezier(.2,0,.2,1)',fill:'backwards'}));holds.forEach(h=>h.cancel());
-          const o2=ov;Promise.all([...o2.children].map(l=>l.animate([{opacity:1},{opacity:0}],{duration:DUR*.42,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).finished)).then(()=>o2.remove(),()=>o2.remove());}
+          // old and new words melt into each other at the same pace, so the screen never goes dark in between
+          const glides=pics.map(({box,c,r,h})=>{const n=box.getBoundingClientRect(),dx=n.left-r.left,dy=n.top-r.top,done=()=>{h.cancel();c.remove();};
+            if(!box.isConnected||(Math.abs(dx)<1&&Math.abs(dy)<1)){done();return Promise.resolve();}
+            return c.animate([{transform:'none'},{transform:`translate3d(${dx}px,${dy}px,0)`}],{duration:DUR,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished.then(done,done);});
+          fresh.forEach(el=>el.animate([{opacity:0},{opacity:1}],{duration:DUR,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'}));holds.forEach(h=>h.cancel());
+          const o2=ov;Promise.all([...glides,...[lo,hi].map(l=>l.animate([{opacity:1},{opacity:0}],{duration:DUR,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished)]).then(()=>o2.remove(),()=>o2.remove());}
         else holds.forEach(h=>h.cancel());}
     }catch(_){}
     H.classList.remove('lxv');
